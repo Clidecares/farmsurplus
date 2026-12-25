@@ -8,7 +8,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Lexend:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&family=Fira+Sans+Condensed:wght@500;600;700&family=Lexend:wght@700&display=swap">
 <style>
 /* Layout: app shell — sticky top bar with role switch, centered 1180px workspace, cart as a slide-in sheet */
 :root{
@@ -18,8 +18,8 @@
   --good:#23824F; --warn:#A8670F; --warn-soft:#FBEBD3; --danger:#BE3E2B; --danger-soft:#F9E1DC;
   --t-veg:#DCEFD9; --t-fruit:#FBE3D6; --t-dairy:#E4ECF6; --t-bakery:#F6E9D4; --t-meat:#F5DEDD; --t-honey:#FBF0C9;
   --shadow:0 1px 2px rgba(19,32,26,.06),0 8px 24px rgba(19,32,26,.08);
-  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
-  --f-body:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-display:"Raleway",Arial,Helvetica,sans-serif;
+  --f-body:"Raleway",Arial,Helvetica,sans-serif;
   --r-sm:10px; --r-md:16px; --r-lg:22px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -292,7 +292,7 @@ tr:last-child td{border-bottom:0}
   --hdr:#0C1A10; --hdr-2:#13261A; --hdr-ink:#EEF4EA; --hdr-muted:#A9BCA9;
   --lime:#8DC63F; --lime-ink:#122008; --deal:#D63A2A; --on-banner:#FFFFFF;
   --b1:#7A2316; --b2:#5A3A12; --b3:#7A5A0E;
-  --f-banner:"Oswald","Arial Narrow","Segoe UI",sans-serif;
+  --f-banner:"Fira Sans Condensed","Arial Narrow",Arial,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hdr:#07100A; --hdr-2:#0E1C13; --lime:#9AD24C; --deal:#F0644F}}
 :root[data-theme="dark"]{--hdr:#07100A; --hdr-2:#0E1C13; --lime:#9AD24C; --deal:#F0644F}
@@ -493,6 +493,15 @@ main{padding-block:0 120px}
   html[lang="fr"] .nav button{font-size:clamp(13px, calc(13px + (100vw - 1000px) * 0.008), 14.5px)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Type style modelled on fresherproduce.ca: Raleway throughout, bold uppercase page titles, condensed section headings */
+body{font-size:15.5px;color:#3d3d3d}
+h1,h2,h3,h4{letter-spacing:0}
+.nav button{font-weight:700}
+.modal-cover h2,.signin-card h1,.dash-head h1,.hero h1{font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+.modal-cover h2{font-size:30px}
+.store-head h2{font-weight:500;font-size:36px}
+.pc h3{font-weight:600}
 </style>
 
 <div class="demo-bar" id="demo-bar" hidden>
