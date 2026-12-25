@@ -1,6 +1,6 @@
 # Farm Surplus (prototype)
 
-Clickable prototype of Farm Surplus, a marketplace that connects customers directly to African farmers, with home delivery. The flags in the header switch between English (Nigeria, Ghana, South Africa) and French (Guinea, Benin, Cameroon).
+Clickable prototype of Farm Surplus, a marketplace that connects customers directly to African farmers, with home delivery. The country menu in the header switches the language (English for Nigeria, Ghana and South Africa; French for Guinea, Benin and Cameroon) and shows prices in that country's currency (NGN, GHS, GNF, ZAR, XOF, XAF) at approximate demo exchange rates.
 
 - `index.html`: the customer and farmer app
 - `ops/index.html`: the admin operations console (orders, delivery routes, farmer approvals, refunds)

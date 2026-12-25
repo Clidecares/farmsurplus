@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Farm Surplus</title>
-<meta name="claude:search" content="Clickable prototype of Farm Surplus, an online farm-to-door grocery marketplace for West and Southern Africa. Customers browse deals and produce from local farms, fill a basket and choose a delivery time; farmers manage listings and pack orders. Dark green storefront with a rotating deals banner, product photo cards with ribbons, country flags that switch between English and French, and prices in naira.">
+<meta name="claude:search" content="Clickable prototype of Farm Surplus, an online farm-to-door grocery marketplace for West and Southern Africa. Customers browse deals and produce from local farms, fill a basket and choose a delivery time; farmers manage listings and pack orders. Dark green storefront with a rotating deals banner, product photo cards with ribbons, a country menu with flags that switches language between English and French and prices into each country's currency.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -329,11 +329,17 @@ main{padding-block:0 120px}
 @media (max-width:1120px){.nav{order:3;width:100%;margin-left:0;border-top:1px solid var(--hdr-2);padding-top:6px}.hdr-actions{margin-left:auto}}
 @media (max-width:820px){.flag{display:none}.africa{order:3;width:100%;flex-direction:row;align-items:center;gap:10px}.nav{order:4}}
 .africa{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
-.flags{display:flex;gap:6px}
-.flag-btn{border:0;padding:0;width:26px;height:18px;border-radius:3px;overflow:hidden;opacity:.5;background:none;cursor:pointer;transition:opacity .15s ease;flex:none}
-.flag-btn svg{display:block;width:100%;height:100%}
-.flag-btn:hover{opacity:.9}
-.flag-btn[aria-pressed="true"]{opacity:1;outline:2px solid var(--lime);outline-offset:2px}
+.country{position:relative}
+.country-btn{display:flex;align-items:center;gap:8px;background:var(--hdr-2);border:1px solid rgba(255,255,255,.14);color:var(--hdr-ink);border-radius:10px;padding:6px 10px;font-weight:600;font-size:14px;min-height:40px;white-space:nowrap}
+.country-btn:hover{border-color:var(--lime)}
+.country-btn .caret{opacity:.75;font-size:12px}
+.fl{width:24px;height:16px;border-radius:3px;overflow:hidden;flex:none;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.fl svg{display:block;width:100%;height:100%}
+.country-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:40;min-width:270px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px;list-style:none;margin:0}
+.country-menu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--ink);padding:10px;border-radius:8px;text-align:left;font-size:14.5px;min-height:44px}
+.country-menu button:hover,.country-menu button[aria-selected="true"]{background:var(--surface-2)}
+.country-menu button[aria-selected="true"] .nm{font-weight:700}
+.country-menu .meta{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
 .africa small{font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--hdr-muted);text-transform:uppercase;white-space:nowrap}
 @media (max-width:640px){.strip .sep{display:none}}
 @media (max-width:480px){.login .login-txt{display:none}.login{padding:8px}.logo-word b{font-size:18px}}
@@ -486,7 +492,8 @@ const SLOTS = [
   {id:'sat-am', when:'Sat, Nov 21 · 9 am–1 pm', note:'Not offered in your area yet', open:false, fr:['Sam. 21 nov. · 9 h–13 h', 'Pas encore proposé dans votre quartier']},
 ];
 const STEPS = ['Placed','Packing','Ready','On the way','Delivered'];
-const DELIVERY_FEE = 1500, FREE_OVER = 30000, MIN_BASKET = 10000, COMMISSION = .15;
+let DELIVERY_FEE = 1500, FREE_OVER = 30000, MIN_BASKET = 10000;
+const COMMISSION = .15, BASE_FEES = {fee:1500, free:30000, min:10000};
 const ME = {name:'Tolu', address:'14 Admiralty Way, Lekki Phase 1, Lagos', zone:'Zone A · Lekki, VI & Ikoyi'};
 
 /* Shared orders across roles */
@@ -533,9 +540,28 @@ function photo(p, cls){ const ph = PHOTOS[p.id]; if(!ph) return p.e;
 
 /* ---------- Countries, flags and languages ---------- */
 const COUNTRIES = [
-  {code:'ng', name:'Nigeria', lang:'en'}, {code:'gh', name:'Ghana', lang:'en'}, {code:'gn', name:'Guinée', lang:'fr'},
-  {code:'za', name:'South Africa', lang:'en'}, {code:'bj', name:'Bénin', lang:'fr'}, {code:'cm', name:'Cameroun', lang:'fr'},
+  {code:'ng', name:'Nigeria', fr:'Nigéria', lang:'en'}, {code:'gh', name:'Ghana', fr:'Ghana', lang:'en'}, {code:'gn', name:'Guinea', fr:'Guinée', lang:'fr'},
+  {code:'za', name:'South Africa', fr:'Afrique du Sud', lang:'en'}, {code:'bj', name:'Benin', fr:'Bénin', lang:'fr'}, {code:'cm', name:'Cameroon', fr:'Cameroun', lang:'fr'},
 ];
+/* Demo prices are set in naira and converted at approximate rates (rate = local units per 1 naira), then rounded to a sensible local step */
+const CURRENCIES = {
+  ng:{code:'NGN', sym:'₦', rate:1, step:50, dec:0, loc:'en-NG'},
+  gh:{code:'GHS', sym:'GH₵', rate:0.0075, step:0.5, dec:2, loc:'en-GH'},
+  gn:{code:'GNF', sym:'FG', rate:5.6, step:500, dec:0, loc:'fr-FR', after:true},
+  za:{code:'ZAR', sym:'R', rate:0.0118, step:1, dec:0, loc:'en-ZA'},
+  bj:{code:'XOF', sym:'F CFA', rate:0.37, step:25, dec:0, loc:'fr-FR', after:true},
+  cm:{code:'XAF', sym:'FCFA', rate:0.37, step:25, dec:0, loc:'fr-FR', after:true},
+};
+const cur = () => CURRENCIES[S.country] || CURRENCIES.ng;
+function conv(ngn){ const k = cur(); if(!ngn) return 0; const v = Math.round(ngn * k.rate / k.step) * k.step; return Math.max(k.step, +v.toFixed(2)); }
+function applyCurrency(){
+  PRODUCTS.forEach(p => {
+    if(p.ngn == null){ p.ngn = p.price; p.ngnWas = p.was; }
+    p.price = conv(p.ngn); if(p.ngnWas) p.was = conv(p.ngnWas);
+  });
+  DELIVERY_FEE = conv(BASE_FEES.fee); FREE_OVER = conv(BASE_FEES.free); MIN_BASKET = conv(BASE_FEES.min);
+}
+const cname = co => S.lang === 'fr' ? co.fr : co.name;
 function star(cx, cy, R, fill){
   const pts = []; for(let i = 0; i < 10; i++){ const r = i % 2 ? R * 0.4 : R, a = Math.PI / 5 * i - Math.PI / 2; pts.push((cx + r * Math.cos(a)).toFixed(2) + ',' + (cy + r * Math.sin(a)).toFixed(2)); }
   return `<polygon points="${pts.join(' ')}" fill="${fill}"/>`;
@@ -611,16 +637,20 @@ function t(k, v){
 }
 const tc = cat => S.lang === 'fr' ? (CAT_FR[cat] || cat) : cat;
 function africaHTML(){
-  return `<div class="africa"><div class="flags" role="group" aria-label="Country and language">${COUNTRIES.map(co =>
-    `<button class="flag-btn" data-action="lang" data-c="${co.code}" aria-pressed="${S.country === co.code}" title="${co.name} · ${I18N[co.lang].lang_name}" aria-label="${co.name}, ${I18N[co.lang].lang_name}"><svg viewBox="0 0 30 20" aria-hidden="true">${FLAGS[co.code]}</svg></button>`).join('')}</div>
-    <small>${t('badge')} · ${t('lang_name')}</small></div>`;
+  const now = COUNTRIES.find(x => x.code === S.country) || COUNTRIES[0];
+  const fl = code => `<span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true">${FLAGS[code]}</svg></span>`;
+  return `<div class="africa"><div class="country">
+      <button class="country-btn" data-action="country-toggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="country-menu">${fl(now.code)}<span>${esc(cname(now))}</span><span class="caret" aria-hidden="true">▾</span></button>
+      <ul class="country-menu" id="country-menu" role="listbox" aria-label="Choose your country" hidden>${COUNTRIES.map(co => `<li><button role="option" aria-selected="${co.code === S.country}" data-action="lang" data-c="${co.code}">${fl(co.code)}<span class="nm">${esc(cname(co))}</span><span class="meta">${I18N[co.lang].lang_name} · ${CURRENCIES[co.code].code}</span></button></li>`).join('')}</ul>
+    </div>
+    <small>${t('badge')}</small></div>`;
 }
 function setCountry(code){
   const co = COUNTRIES.find(x => x.code === code); if(!co) return;
-  S.country = code; S.lang = co.lang;
+  S.country = code; S.lang = co.lang; applyCurrency();
   try{ localStorage.setItem('fs-country', code); }catch(e){}
   renderView(); overlays();
-  toast(`${co.name} · ${I18N[co.lang].lang_name}`);
+  toast(`${cname(co)} · ${I18N[co.lang].lang_name} · ${CURRENCIES[code].code}`);
 }
 
 /* ---------- State ---------- */
@@ -631,7 +661,8 @@ const S = {
 };
 const $ = s => document.querySelector(s);
 const app = $('#app');
-const fmt = n => '₦' + Math.round(n).toLocaleString('en-NG');
+const fmt = n => { const k = cur(); const s = (+n).toLocaleString(k.loc, {minimumFractionDigits:k.dec, maximumFractionDigits:k.dec}); return k.after ? `${s} ${k.sym}` : k.sym + s; };
+const fmtShort = n => { const k = cur(); const s = new Intl.NumberFormat(k.loc, {notation:'compact', maximumFractionDigits:1}).format(n); return k.after ? `${s} ${k.sym}` : k.sym + s; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P = id => PRODUCTS.find(p => p.id === id);
 const F = id => FARMS.find(f => f.id === id);
@@ -957,12 +988,12 @@ function viewFarmer(){
   const f = F(S.farmerId);
   const orders = farmerOrders();
   const mineItems = o => o.items.filter(([id]) => P(id).farm === f.id);
-  const weekSales = 168500 + orders.reduce((a,o) => a + mineItems(o).reduce((b,[id,q]) => b + P(id).price * q, 0), 0);
+  const weekSales = conv(168500) + orders.reduce((a,o) => a + mineItems(o).reduce((b,[id,q]) => b + P(id).price * q, 0), 0);
   const fee = weekSales * COMMISSION;
   const totals = {};
   orders.forEach(o => mineItems(o).forEach(([id,q]) => totals[id] = (totals[id] || 0) + q));
   const packedCount = orders.filter(o => S.packed.has(o.id)).length;
-  const weeks = [['Oct 19',121000],['Oct 26',134500],['Nov 2',152000],['Nov 9',161000],['Nov 16',weekSales]];
+  const weeks = [['Oct 19',conv(121000)],['Oct 26',conv(134500)],['Nov 2',conv(152000)],['Nov 9',conv(161000)],['Nov 16',weekSales]];
   const maxW = Math.max(...weeks.map(w => w[1]));
   return `
   <div class="dash-head">
@@ -972,7 +1003,7 @@ function viewFarmer(){
   <section class="section">
     <div class="tiles">
       <div class="tile feature"><span class="k">Your payout this week</span><span class="v num">${fmt(weekSales - fee)}</span><span class="d">Paid to your bank on Monday</span></div>
-      <div class="tile"><span class="k">Sales this week</span><span class="v num">${fmt(weekSales)}</span><span class="d">▲ ${Math.round((weekSales/161000 - 1)*100)}% vs last week</span></div>
+      <div class="tile"><span class="k">Sales this week</span><span class="v num">${fmt(weekSales)}</span><span class="d">▲ ${Math.round((weekSales/conv(161000) - 1)*100)}% vs last week</span></div>
       <div class="tile"><span class="k">Farm Surplus fee (15%)</span><span class="v num">${fmt(fee)}</span><span class="d" style="color:var(--muted)">Includes payments and delivery</span></div>
       <div class="tile"><span class="k">Orders to pack</span><span class="v num">${orders.length - packedCount}</span><span class="d" style="color:var(--muted)">${packedCount} of ${orders.length} packed</span></div>
     </div>
@@ -991,8 +1022,8 @@ function viewFarmer(){
     </div>
     <div class="panel">
       <div class="panel-head"><h2>Weekly sales</h2><span class="hint">Last 5 weeks</span></div>
-      <div class="bar-chart" role="img" aria-label="Weekly sales rising from ₦121,000 to ${fmt(weekSales)}">
-        ${weeks.map((w,i) => `<div class="bar ${i === weeks.length-1 ? 'now' : ''}"><b class="num">₦${Math.round(w[1]/1000)}k</b><span style="height:${Math.round(w[1]/maxW*100)}px"></span>${w[0]}</div>`).join('')}
+      <div class="bar-chart" role="img" aria-label="Weekly sales rising from ${fmt(conv(121000))} to ${fmt(weekSales)}">
+        ${weeks.map((w,i) => `<div class="bar ${i === weeks.length-1 ? 'now' : ''}"><b class="num">${fmtShort(w[1])}</b><span style="height:${Math.round(w[1]/maxW*100)}px"></span>${w[0]}</div>`).join('')}
       </div>
       <div class="li" style="border-top:1px solid var(--line);padding-top:12px"><div class="main"><div class="t"><span class="stars">★ ${f.rating}</span> from ${f.reviews} reviews</div><div class="s">“The ugu stayed fresh all week. Nothing like the market.” — Chiamaka O.</div></div></div>
     </div>
@@ -1012,7 +1043,7 @@ function viewFarmer(){
         <label class="field" for="np-name">New product<input id="np-name" required placeholder="e.g. Garden eggs"></label>
         <label class="field" for="np-cat">Category<select id="np-cat">${CATS.slice(1).map(c => `<option ${c==='Vegetables'?'selected':''}>${c}</option>`).join('')}</select></label>
         <label class="field" for="np-unit">Unit<input id="np-unit" required placeholder="kg, bunch, crate"></label>
-        <label class="field" for="np-price">Price (₦)<input id="np-price" type="number" min="50" step="50" required placeholder="2500"></label>
+        <label class="field" for="np-price">Price (${cur().sym})<input id="np-price" type="number" min="${cur().step}" step="${cur().step}" required placeholder="${conv(2500)}"></label>
         <label class="field" for="np-stock">Stock<input id="np-stock" type="number" min="1" step="1" required placeholder="20"></label>
         <button class="btn" type="submit">Add listing</button>
       </form>
@@ -1083,6 +1114,7 @@ function setRole(r){
 
 /* ---------- Events ---------- */
 document.addEventListener('click', e => {
+  if(!e.target.closest('.country')){ const m = $('#country-menu'); if(m && !m.hidden){ m.hidden = true; const b = document.querySelector('.country-btn'); if(b) b.setAttribute('aria-expanded', 'false'); } }
   const r = e.target.closest('[data-role]');
   if(r){ setRole(r.dataset.role); return; }
   const a = e.target.closest('[data-action]'); if(!a) return;
@@ -1094,6 +1126,7 @@ document.addEventListener('click', e => {
     case 'cat': S.cat = a.dataset.cat; document.querySelectorAll('[data-action="cat"]').forEach(c => c.setAttribute('aria-pressed', c.dataset.cat === S.cat)); renderGrid(); break;
     case 'tab': S.tab = a.dataset.tab; S.modal = null; overlays(); renderView(); window.scrollTo({top:0}); break;
     case 'lang': setCountry(a.dataset.c); break;
+    case 'country-toggle': { const m = $('#country-menu'), open = m.hidden; m.hidden = !open; a.setAttribute('aria-expanded', open); if(open){ const s = m.querySelector('[aria-selected="true"]'); if(s) s.focus(); } break; }
     case 'farm': S.modal = id; overlays(); break;
     case 'nav': {
       const t = a.dataset.tab;
@@ -1167,16 +1200,17 @@ document.addEventListener('submit', e => {
   const price = parseFloat($('#np-price').value), stock = parseInt($('#np-stock').value, 10);
   if(!name || !unit || !(price > 0) || !(stock > 0)){ toast('Fill in every field to add a listing'); return; }
   const icons = {'Vegetables':'🥦','Fruit':'🍌','Tubers & Grains':'🌽','Eggs & Poultry':'🥚','Fish':'🦐','Oils & Pantry':'🥜'};
-  PRODUCTS.push({id:'n' + Date.now(), name, farm:S.farmerId, cat, e:icons[cat], price, unit, stock, organic:true, harvest:'Mon'});
+  PRODUCTS.push({id:'n' + Date.now(), name, farm:S.farmerId, cat, e:icons[cat], price, ngn:price / cur().rate, unit, stock, organic:true, harvest:'Mon'});
   toast(`${name} is now listed in the shop`); renderView();
 });
-document.addEventListener('keydown', e => { if(e.key === 'Escape' && (S.sheet || S.modal)){ S.sheet = null; S.modal = null; overlays(); } });
+document.addEventListener('keydown', e => { const cm = $('#country-menu'); if(e.key === 'Escape' && cm && !cm.hidden){ cm.hidden = true; const b = document.querySelector('.country-btn'); if(b){ b.setAttribute('aria-expanded', 'false'); b.focus(); } return; } if(e.key === 'Escape' && (S.sheet || S.modal)){ S.sheet = null; S.modal = null; overlays(); } });
 
 /* ---------- Boot ---------- */
 const startRole = (location.hash || '').slice(1);
 S.role = ['shop','farmer'].includes(startRole) ? startRole : 'shop';
 S.cart = {p1:2, p6:2, p9:1};
 try{ const sc = localStorage.getItem('fs-country'), co = COUNTRIES.find(x => x.code === sc); if(co){ S.country = sc; S.lang = co.lang; } }catch(e){}
+applyCurrency();
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if(['shop','farmer'].includes(h) && h !== S.role) setRole(h); });
 renderView();
 try{
