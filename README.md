@@ -6,6 +6,7 @@ Clickable prototype of Farm Surplus, a marketplace that connects customers direc
 
 - `index.html`: the customer and farmer app
 - `ops/index.html`: the admin operations console (orders, delivery routes, farmer approvals, refunds)
+- `producesurplus/index.html`: Produce Surplus, the supplier site for home delivery, wholesale and schools (school login: demo / demo)
 
 Both pages run on sample data in the browser. No real orders or payments are made, and the two pages do not share data yet.
 

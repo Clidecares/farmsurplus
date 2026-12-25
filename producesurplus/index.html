@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Produce Surplus</title>
+<meta name="claude:search" content="Prototype website for Produce Surplus, a fresh produce supplier for homes, businesses and schools in Africa. Visitors choose home delivery, wholesale or schools; schools can log in to a demo account, request an account and start a fundraiser that earns credit from family orders. Bold farm-fresh headline on white with a dark green header, produce photo strip, step lists and forms.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=Lexend:wght@700&display=swap">
+<style>
+/* Layout: dark brand bar with centred logo, light menu bar, white pages with a giant headline, full-width bands */
+:root{
+  --bg:#FFFFFF; --soft:#F2F5EF; --line:#DCE3D6; --ink:#0E1A12; --muted:#56655A;
+  --hdr:#0D1F14; --hdr-ink:#F4F7F1; --nav:#EDEFEA; --accent:#F4B400; --accent-ink:#231800; --leaf:#2F8A3E; --tomato:#D9452B;
+  --f-head:"Archivo","Arial Black",system-ui,sans-serif; --f-body:"Inter","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1712;--soft:#17221B;--line:#2A3A30;--ink:#ECF2EC;--muted:#A3B4A8;--nav:#16231B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1712;--soft:#17221B;--line:#2A3A30;--ink:#ECF2EC;--muted:#A3B4A8;--nav:#16231B;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hdr);z-index:30}
+img{max-width:100%;display:block}
+a{color:var(--leaf)}
+h1,h2,h3{font-family:var(--f-head);margin:0;line-height:1.05;text-wrap:balance}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* Brand bar + menu */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+.brand{background:var(--hdr);color:var(--hdr-ink)}
+.brand .wrap{display:flex;justify-content:center;padding-block:14px}
+.logo{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;border:0;background:none;padding:0;cursor:pointer}
+.logo svg{width:40px;height:50px}
+.logo .w{display:flex;flex-direction:column;line-height:1;text-align:left}
+.logo b{font-family:"Lexend",var(--f-head);font-size:23px;color:#FBF6EA;letter-spacing:-.01em}
+.logo b.y{color:#F4C430}
+.menu{background:var(--nav);border-bottom:1px solid var(--line)}
+.menu .wrap{display:flex;justify-content:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+.menu .wrap::-webkit-scrollbar{display:none}
+.menu a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;padding:12px 14px;white-space:nowrap;border-bottom:3px solid transparent;font-size:15.5px}
+.menu a:hover{background:rgba(0,0,0,.04)}
+.menu a[aria-current="page"]{border-bottom-color:var(--accent);font-weight:700}
+@media (max-width:700px){.menu .wrap{justify-content:flex-start}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 26px;border-radius:999px;border:0;background:var(--hdr);color:#fff;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.25)}
+.btn.alt{background:var(--accent);color:var(--accent-ink)}
+.btn.line{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.block{width:100%}
+
+/* Home */
+.hero{text-align:center;padding-block:56px 40px;position:relative;overflow:hidden}
+.hero h1{font-weight:900;text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(44px,8.6vw,112px);line-height:.92}
+.hero h1 span{display:block;color:var(--leaf)}
+.hero p{max-width:560px;margin:22px auto 0;font-size:19px;color:var(--muted)}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:820px;margin:28px auto 0}
+.choices .btn{font-size:17px}
+@media (max-width:640px){.choices{grid-template-columns:1fr}}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(16px,env(safe-area-inset-left,0px)) 24px;scrollbar-width:thin}
+.strip figure{margin:0;flex:0 0 220px;scroll-snap-align:start;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--soft)}
+.strip img{width:100%;height:100%;object-fit:cover}
+.band{background:var(--soft);border-block:1px solid var(--line)}
+.band .wrap{padding-block:56px}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+@media (max-width:860px){.svc{grid-template-columns:1fr}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:24px}
+.card p{color:var(--muted)}
+.card .btn{margin-top:auto;align-self:flex-start}
+.sec-title{font-size:clamp(28px,4vw,44px);font-weight:800}
+.figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;text-align:center}
+.figures b{display:block;font-family:var(--f-head);font-size:clamp(36px,5vw,56px);font-weight:900;color:var(--leaf);line-height:1}
+.figures span{color:var(--muted);font-weight:600}
+@media (max-width:560px){.figures{grid-template-columns:1fr}}
+
+/* Inner page banner */
+.banner{position:relative;height:260px;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+.banner img{width:100%;height:100%;object-fit:cover}
+.banner-title{background:var(--hdr);color:#fff;text-align:center}
+.banner-title h1{font-size:clamp(34px,5vw,48px);font-weight:800;padding-block:18px}
+@media (max-width:640px){.banner{height:160px;grid-template-columns:repeat(2,1fr)}.banner img:nth-child(n+3){display:none}}
+.page{padding-block:44px 64px;display:flex;flex-direction:column;gap:48px}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.prose{display:flex;flex-direction:column;gap:14px;font-size:17px}
+.prose .muted{color:var(--muted)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 16px;counter-increment:s}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--f-head);font-weight:900;font-size:20px}
+.steps b{display:block}
+.steps span{color:var(--muted);font-size:15px}
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.panel h2{font-size:26px}
+.callout{background:var(--hdr);color:#fff;border-radius:20px;padding:26px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.callout b{font-family:var(--f-head);font-size:44px;font-weight:900;color:var(--accent);line-height:1}
+.callout p{flex:1 1 260px;font-size:17px}
+form.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form.grid .full{grid-column:1/-1}
+@media (max-width:640px){form.grid{grid-template-columns:1fr}}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+label.f input,label.f select,label.f textarea{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;font-size:16px;font-weight:400;min-height:48px;width:100%}
+label.f textarea{min-height:110px;resize:vertical}
+.req{color:var(--tomato)}
+.msg{padding:12px 14px;border-radius:12px;font-weight:600}
+.msg.ok{background:#E3F3E2;color:#1C5B26}
+.msg.err{background:#FBE3DE;color:#8E2A18}
+details.faq{border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:var(--bg)}
+details.faq + details.faq{margin-top:10px}
+details.faq summary{font-weight:700;cursor:pointer}
+details.faq p{margin-top:8px;color:var(--muted)}
+.acct{border:2px solid var(--leaf);background:var(--bg)}
+.acct table{width:100%;border-collapse:collapse;font-size:15px}
+.acct td,.acct th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+.acct th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.acct td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tiles div{background:var(--soft);border-radius:14px;padding:12px}
+.tiles b{display:block;font-family:var(--f-head);font-size:22px}
+.tiles span{font-size:13px;color:var(--muted)}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+
+/* Modal */
+.scrim{position:fixed;inset:0;background:rgba(5,12,8,.55);z-index:40;display:grid;place-items:center;padding:16px}
+.modal{background:var(--bg);color:var(--ink);border-radius:20px;width:min(460px,100%);max-height:calc(100% - 32px);overflow:auto;padding:24px;display:flex;flex-direction:column;gap:14px;position:relative}
+.modal h2{font-size:26px}
+.x{position:absolute;top:14px;right:14px;border:0;background:var(--soft);width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer}
+
+footer{background:var(--hdr);color:#C9D6CC;font-size:14px}
+footer .wrap{padding-block:28px;display:flex;flex-direction:column;gap:12px}
+footer a{color:#F4C430}
+footer .cols{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer details summary{cursor:pointer;font-weight:600}
+footer ul{margin:8px 0 0;padding-left:18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand"><div class="wrap">
+    <a class="logo" href="#home" aria-label="Produce Surplus home"><svg aria-hidden="true" viewBox="0 0 64 80" fill="none"><defs><linearGradient id="fs-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B5DE3E"/><stop offset="1" stop-color="#3F9A3A"/></linearGradient></defs><path d="M32 4C43.5 18 47 33 46.2 49 45.5 61 40.5 69.5 32 74 23.5 69.5 18.5 61 17.8 49 17 33 20.5 18 32 4Z" fill="#1F4B2C" stroke="#F0A20B" stroke-width="4.2" stroke-linejoin="round"/><path d="M36.5 12.5C40.8 21 42.8 30 42.8 40" stroke="#FFE08A" stroke-width="1.8" stroke-linecap="round" opacity=".85"/><g fill="#F6C945"><circle cx="29.2" cy="17" r="2.15"/><circle cx="34.8" cy="17" r="2.15"/><circle cx="26.4" cy="23" r="2.15"/><circle cx="32" cy="23" r="2.15"/><circle cx="37.6" cy="23" r="2.15"/><circle cx="26" cy="29" r="2.15"/><circle cx="32" cy="29" r="2.15"/><circle cx="38" cy="29" r="2.15"/><circle cx="26" cy="35" r="2.15"/><circle cx="32" cy="35" r="2.15"/><circle cx="38" cy="35" r="2.15"/><circle cx="26" cy="41" r="2.15"/><circle cx="32" cy="41" r="2.15"/><circle cx="38" cy="41" r="2.15"/><circle cx="26.4" cy="47" r="2.15"/><circle cx="32" cy="47" r="2.15"/><circle cx="37.6" cy="47" r="2.15"/><circle cx="27.2" cy="53" r="2.15"/><circle cx="32" cy="53" r="2.15"/><circle cx="36.8" cy="53" r="2.15"/><circle cx="29.2" cy="59" r="2.15"/><circle cx="34.8" cy="59" r="2.15"/></g><path d="M32 77C21.5 76.5 11.5 67 7.2 52.5 18.5 52.8 28.5 61 32 77Z" fill="url(#fs-leaf)"/><path d="M32 77C42.5 76.5 52.5 67 56.8 52.5 45.5 52.8 35.5 61 32 77Z" fill="url(#fs-leaf)"/><path d="M11.5 55.5C18 57.5 24 62.5 27.8 70" stroke="#fff" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round"/></svg><span class="w"><b>Produce</b><b class="y">Surplus</b></span></a>
+  </div></div>
+  <nav class="menu" aria-label="Main"><div class="wrap" id="menu"></div></nav>
+</div>
+<main id="app"></main>
+<footer><div class="wrap">
+  <div class="cols">
+    <div><b style="color:#fff">Produce Surplus</b><br>Fresh produce for homes, businesses and schools across Africa.</div>
+    <div>Home delivery: <a href="https://clidecares.github.io/farmsurplus/" target="_blank" rel="noopener">Farm Surplus</a></div>
+  </div>
+  <p>Demo prototype with sample content. Forms and logins do not send or store anything.</p>
+  <details><summary>Photo credits</summary><ul id="credits"></ul></details>
+</div></footer>
+<div class="scrim" id="scrim" hidden></div>
+
+<script>
+{
+const SHOP = 'https://clidecares.github.io/farmsurplus/';
+const PHOTOS = {"p1": {"t": "Roma tomatoes (509115549).jpg", "u": "https://commons.wikimedia.org/wiki/File:Roma_tomatoes_(509115549).jpg", "l": "CC BY-SA 2.0", "a": "Simon Law from Montréal, QC, Canada"}, "p6": {"t": "Fresh Pineapples on Display.jpg", "u": "https://commons.wikimedia.org/wiki/File:Fresh_Pineapples_on_Display.jpg", "l": "CC BY-SA 4.0", "a": "PAULIX04"}, "p7": {"t": "Vietnam 08 - 163 - oranges and fruit at the market (3187498170).jpg", "u": "https://commons.wikimedia.org/wiki/File:Vietnam_08_-_163_-_oranges_and_fruit_at_the_market_(3187498170).jpg", "l": "CC BY 2.0", "a": "McKay Savage from London, UK"}, "p9": {"t": "Chicken eggs in tray.jpg", "u": "https://commons.wikimedia.org/wiki/File:Chicken_eggs_in_tray.jpg", "l": "CC BY-SA 4.0", "a": "Maksym Kozlenko"}, "x1": {"t": "Red Apple.jpg", "u": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg", "l": "CC BY 2.0", "a": "Abhijit Tembhekar from Mumbai, India"}, "x9": {"t": "Mangos - single and halved.jpg", "u": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg", "l": "CC BY-SA 4.0", "a": "Ivar Leidus"}, "p4": {"t": "Fresh okra (1).jpg", "u": "https://commons.wikimedia.org/wiki/File:Fresh_okra_(1).jpg", "l": "CC0", "a": "Fumikas Sagisavas"}, "x3": {"t": "Cucurbita moschata Butternut 2012 G2.jpg", "u": "https://commons.wikimedia.org/wiki/File:Cucurbita_moschata_Butternut_2012_G2.jpg", "l": "Public domain", "a": "George Chernilevsky"}};
+const NAMES = {p1:'Tomatoes', p6:'Pineapples', p7:'Oranges', p9:'Eggs', x1:'Apples', x9:'Mangoes', p4:'Okra', x3:'Butternut squash'};
+const PAGES = [['home','Home'],['delivery','Home Delivery ↗'],['wholesale','Wholesale'],['schools','Schools'],['team','Join Our Team'],['contact','Contact Us']];
+const state = {auth:false};
+try{ state.auth = sessionStorage.getItem('ps-school') === '1'; }catch(e){}
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pic = (k, alt) => `<img src="img/${k}.jpg" alt="${alt || NAMES[k]}" loading="lazy">`;
+
+function menu(cur){
+  $('#menu').innerHTML = PAGES.map(([k, l]) => k === 'delivery'
+    ? `<a href="${SHOP}" target="_blank" rel="noopener">${l}</a>`
+    : `<a href="#${k}" ${cur === k ? 'aria-current="page"' : ''}>${l}</a>`).join('');
+}
+function banner(title, keys){
+  return `<div class="banner" aria-hidden="true">${keys.map(k => pic(k, '')).join('')}</div><div class="banner-title"><h1>${title}</h1></div>`;
+}
+const form = (id, fields, button) => `<form class="grid" id="${id}" novalidate>${fields.map(([fid, label, type, full, req]) =>
+  `<label class="f ${full ? 'full' : ''}" for="${fid}">${label}${req ? ' <span class="req">*</span>' : ''}${type === 'area' ? `<textarea id="${fid}" ${req ? 'required' : ''}></textarea>` : type === 'sel' ? `<select id="${fid}">${req.map(o => `<option>${o}</option>`).join('')}</select>` : `<input id="${fid}" type="${type}" ${req ? 'required' : ''} autocomplete="off">`}</label>`).join('')}
+  <div class="full msg" id="${id}-msg" hidden></div><div class="full"><button class="btn alt" type="submit">${button}</button></div></form>`;
+
+const V = {};
+V.home = () => `
+  <section class="hero wrap">
+    <h1>Farm fresh food <span>delivered</span></h1>
+    <p>We serve every part of our community in its own way. Choose the service that fits you.</p>
+    <div class="choices">
+      <a class="btn" href="${SHOP}" target="_blank" rel="noopener">Home Delivery</a>
+      <a class="btn" href="#wholesale">Wholesale</a>
+      <a class="btn" href="#schools">Schools</a>
+    </div>
+  </section>
+  <div class="strip" aria-label="Produce we supply">${Object.keys(NAMES).map(k => `<figure>${pic(k)}</figure>`).join('')}</div>
+  <section class="band"><div class="wrap">
+    <h2 class="sec-title">One supplier for every kitchen</h2>
+    <div class="svc">
+      <div class="card"><h3>Home Delivery</h3><p>Households order from local farms on Farm Surplus and get one delivery to the door.</p><a class="btn" href="${SHOP}" target="_blank" rel="noopener">Shop Farm Surplus ↗</a></div>
+      <div class="card"><h3>Wholesale</h3><p>Restaurants, hotels, caterers and shops get produce by the crate, delivered on a schedule.</p><a class="btn" href="#wholesale">Open a trade account</a></div>
+      <div class="card"><h3>Schools</h3><p>Fresh fruit, vegetables, eggs and bread for school feeding programmes, plus fundraising for your school.</p><a class="btn" href="#schools">School services</a></div>
+    </div>
+  </div></section>
+  <section class="wrap" style="padding-block:56px">
+    <div class="figures">
+      <div><b>6</b><span>countries served</span></div>
+      <div><b>26</b><span>partner farms</span></div>
+      <div><b>48 h</b><span>from harvest to delivery</span></div>
+    </div>
+  </section>`;
+
+V.schools = () => `${banner('Schools', ['p7', 'x1', 'p9', 'x9'])}
+  <div class="wrap page">
+    ${state.auth ? account() : ''}
+    <section class="two">
+      <div class="prose">
+        <p>We work with school feeding programmes, private schools and parent-teacher associations to supply pupils with fresh fruit, vegetables, eggs, bread and healthy snacks. Our goal is to make it easy for staff and volunteers to get everything their nutrition programme needs.</p>
+        <p>We know how busy school staff are, so ordering takes minutes: set a weekly standing order once, change it whenever you need to, and we deliver to your school kitchen before the school day starts.</p>
+        <p class="muted">To request a school account, use the button below or call us on <b>+234 800 000 0000</b> (sample number).</p>
+        <div class="actions">
+          ${state.auth ? '<button class="btn line" data-a="logout">Sign out of school account</button>' : '<button class="btn" data-a="login">School Login</button>'}
+          <button class="btn alt" data-a="create">Create an Account</button>
+        </div>
+        <a href="#faq">Review our payment terms and school account FAQ</a>
+      </div>
+      <div class="panel">
+        <h2>How school ordering works</h2>
+        <ol class="steps">
+          <li><div><b>Create your school account</b><span>Tell us about your school, how many pupils you feed and your delivery days.</span></div></li>
+          <li><div><b>Set a weekly order</b><span>Pick fruit, vegetables, eggs and bread by the crate. Change quantities until 2 days before delivery.</span></div></li>
+          <li><div><b>We deliver to your kitchen</b><span>Fresh from local farms, early in the morning, with a delivery note for your records.</span></div></li>
+          <li><div><b>Pay monthly by invoice</b><span>One statement a month, payable by bank transfer within 30 days.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="two" id="fundraising">
+      <div class="prose">
+        <h2 class="sec-title">School fundraising made easy</h2>
+        <p>A Produce Surplus fundraiser brings in the whole school community and is almost no work for your staff.</p>
+        <ol class="steps">
+          <li><div><b>Send us a fundraiser request</b><span>Fill in the form on this page.</span></div></li>
+          <li><div><b>Get your flyer and code</b><span>We make a personalised flyer with a unique fundraising code to share with staff, pupils and parents.</span></div></li>
+          <li><div><b>Families shop as usual</b><span>Staff, families and friends order their groceries on Farm Surplus and get them delivered at home.</span></div></li>
+          <li><div><b>Your school earns 5%</b><span>5% of every order placed with your code becomes credit for your school's nutrition orders.</span></div></li>
+          <li><div><b>Monthly credit statement</b><span>Each month we email a credit note for what you raised, which you deduct from your next payment.</span></div></li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h2>Start a fundraiser</h2>
+        ${form('fund-form', [['ff-name', 'Your name', 'text', false, true], ['ff-email', 'Email', 'email', false, true], ['ff-school', 'School name', 'text', true, true], ['ff-addr', 'School address', 'text', true, true], ['ff-phone', 'School phone number', 'tel', true, true], ['ff-q', 'Any questions', 'area', true, false]], 'Submit fundraiser request')}
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 class="sec-title" style="margin-bottom:18px">Payment terms and FAQ</h2>
+      <details class="faq"><summary>How do we pay?</summary><p>We send one invoice a month for all deliveries. Pay by bank transfer within 30 days of the invoice date. Fundraising credit is deducted from the amount due.</p></details>
+      <details class="faq"><summary>Is there a minimum order?</summary><p>Yes. Each delivery needs to be at least 10 crates or the equivalent in mixed items, so the trip is worthwhile for our partner farms.</p></details>
+      <details class="faq"><summary>When can we change our order?</summary><p>Until 6 pm two working days before delivery. After that the farms have already started harvesting your order.</p></details>
+      <details class="faq"><summary>What if something arrives damaged?</summary><p>Note it on the delivery slip or tell us the same day with a photo, and we credit it on your next invoice.</p></details>
+      <details class="faq"><summary>Which countries do you serve?</summary><p>Nigeria, Ghana, Guinea, South Africa, Benin and Cameroon, starting with the cities where Farm Surplus delivers.</p></details>
+    </section>
+  </div>`;
+
+function account(){
+  const rows = [['Bananas', 'crate of 120', 4], ['Oranges', 'crate of 100', 3], ['Apples', 'crate of 80', 2], ['Eggs', 'tray of 30', 12], ['Wholemeal bread', 'loaf', 60]];
+  return `<section class="panel acct" aria-label="Your school account">
+    <h2>Greenfield Primary School <span style="font-size:15px;font-weight:600;color:var(--muted)">(demo account)</span></h2>
+    <div class="tiles"><div><b>Tue 7:00</b><span>Next delivery</span></div><div><b>620</b><span>Pupils fed daily</span></div><div><b>₦184,500</b><span>Fundraising credit</span></div></div>
+    <div style="overflow-x:auto"><table><thead><tr><th>Weekly standing order</th><th>Pack</th><th style="text-align:right">Qty</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('')}</tbody></table></div>
+    <div class="actions"><button class="btn" data-a="toast" data-m="Order changes saved (demo).">Change this week's order</button><button class="btn line" data-a="toast" data-m="Invoice downloads are not available in this demo.">View invoices</button></div>
+  </section>`;
+}
+
+V.wholesale = () => `${banner('Wholesale', ['p1', 'p6', 'x3', 'p4'])}
+  <div class="wrap page"><section class="two">
+    <div class="prose">
+      <h2 class="sec-title">Produce by the crate for your business</h2>
+      <p>Restaurants, hotels, caterers, canteens and shops buy direct from our partner farms through one trade account.</p>
+      <ol class="steps">
+        <li><div><b>Farm-direct prices</b><span>Weekly price list by the crate, without the extra layers of middlemen.</span></div></li>
+        <li><div><b>Scheduled deliveries</b><span>Choose your delivery days and a standing order, then adjust it each week.</span></div></li>
+        <li><div><b>30-day credit terms</b><span>Approved businesses pay monthly by invoice.</span></div></li>
+      </ol>
+    </div>
+    <div class="panel"><h2>Request a trade account</h2>
+      ${form('trade-form', [['tf-name', 'Your name', 'text', false, true], ['tf-email', 'Email', 'email', false, true], ['tf-biz', 'Business name', 'text', true, true], ['tf-type', 'Type of business', 'sel', true, ['Restaurant', 'Hotel', 'Caterer', 'Shop or supermarket', 'Other']], ['tf-phone', 'Phone number', 'tel', true, true], ['tf-q', 'What do you need each week?', 'area', true, false]], 'Request trade account')}
+    </div>
+  </section></div>`;
+
+V.team = () => `${banner('Join Our Team', ['x9', 'p9', 'p7', 'p1'])}
+  <div class="wrap page">
+    <p class="prose" style="max-width:68ch">We are growing across six countries and looking for people who care about fresh food and reliable service.</p>
+    <div class="roles">
+      <div class="card"><h3>Delivery drivers</h3><p>Early starts, set routes and a van that is ready each morning.</p></div>
+      <div class="card"><h3>Warehouse packers</h3><p>Check, pack and label orders from our partner farms.</p></div>
+      <div class="card"><h3>Farm partnerships</h3><p>Visit and onboard new farms, and help them plan what to grow.</p></div>
+      <div class="card"><h3>Customer care</h3><p>Help families, schools and businesses by phone and WhatsApp.</p></div>
+    </div>
+    <div class="panel"><h2>Apply</h2>
+      ${form('job-form', [['jf-name', 'Your name', 'text', false, true], ['jf-email', 'Email', 'email', false, true], ['jf-role', 'Role', 'sel', true, ['Delivery driver', 'Warehouse packer', 'Farm partnerships', 'Customer care']], ['jf-city', 'City', 'text', true, true], ['jf-q', 'Tell us about yourself', 'area', true, false]], 'Send application')}
+    </div>
+  </div>`;
+
+V.contact = () => `${banner('Contact Us', ['p6', 'x1', 'p4', 'x3'])}
+  <div class="wrap page"><section class="two">
+    <div class="panel"><h2>Send us a message</h2>
+      ${form('contact-form', [['cf-name', 'Your name', 'text', false, true], ['cf-email', 'Email', 'email', false, true], ['cf-topic', 'Topic', 'sel', true, ['Schools', 'Wholesale', 'Home delivery', 'Something else']], ['cf-q', 'Message', 'area', true, true]], 'Send message')}
+    </div>
+    <div class="prose">
+      <h2 class="sec-title">Talk to us</h2>
+      <p><b>Phone and WhatsApp:</b> +234 800 000 0000</p>
+      <p><b>Email:</b> hello@producesurplus.example</p>
+      <p><b>Hours:</b> Monday to Saturday, 7 am to 6 pm</p>
+      <p><b>Head office:</b> Lagos, Nigeria</p>
+      <p class="muted">Sample contact details for this demo.</p>
+    </div>
+  </section></div>`;
+
+function modal(html){ const s = $('#scrim'); s.innerHTML = `<div class="modal" role="dialog" aria-modal="true">${html}<button class="x" data-a="close" aria-label="Close">✕</button></div>`; s.hidden = false; setTimeout(() => { const i = s.querySelector('input'); if(i) i.focus(); }, 50); }
+function closeModal(){ $('#scrim').hidden = true; $('#scrim').innerHTML = ''; }
+let toastT;
+function toast(m){ let t = $('#toast'); if(!t){ t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); t.style.cssText = 'position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0D1F14;color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;z-index:60;max-width:calc(100% - 32px);text-align:center'; document.body.appendChild(t); } t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
+
+function render(){
+  let page = (location.hash || '#home').slice(1);
+  let anchor = null;
+  if(['fundraising', 'faq'].includes(page)){ anchor = page; page = 'schools'; }
+  if(!V[page]) page = 'home';
+  menu(page);
+  $('#app').innerHTML = V[page]();
+  if(anchor){ const el = document.getElementById(anchor); if(el) el.scrollIntoView(); } else window.scrollTo({top:0});
+}
+$('#credits').innerHTML = Object.entries(PHOTOS).map(([k, p]) => `<li>${NAMES[k]}: <a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t)}</a> by ${esc(p.a)}, ${esc(p.l)}, via Wikimedia Commons</li>`).join('');
+
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-a]');
+  if(e.target.id === 'scrim'){ closeModal(); return; }
+  if(!a) return;
+  const act = a.dataset.a;
+  if(act === 'close') closeModal();
+  if(act === 'toast') toast(a.dataset.m);
+  if(act === 'logout'){ state.auth = false; try{ sessionStorage.removeItem('ps-school'); }catch(err){} render(); toast('Signed out of the school account.'); }
+  if(act === 'login') modal(`<h2>School Login</h2><p style="color:var(--muted)">Sign in to manage your school's orders.</p>
+    <form id="login-form" novalidate style="display:flex;flex-direction:column;gap:12px">
+      <label class="f" for="lg-user">Username<input id="lg-user" autocapitalize="none" spellcheck="false"></label>
+      <label class="f" for="lg-pass">Password<input id="lg-pass" type="password"></label>
+      <div class="msg err" id="lg-err" hidden>That username or password is not right. Try again.</div>
+      <button class="btn block" type="submit">Sign in</button></form>`);
+  if(act === 'create') modal(`<h2>Create a school account</h2><p style="color:var(--muted)">We review every request and reply within two working days.</p>
+    ${form('acct-form', [['af-school', 'School name', 'text', true, true], ['af-name', 'Contact person', 'text', true, true], ['af-email', 'Email', 'email', true, true], ['af-pupils', 'Pupils fed each day', 'number', true, true]], 'Request account')}`);
+});
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  if(f.id === 'login-form'){
+    const ok = $('#lg-user').value.trim().toLowerCase() === 'demo' && $('#lg-pass').value === 'demo';
+    if(!ok){ $('#lg-err').hidden = false; $('#lg-pass').value = ''; $('#lg-pass').focus(); return; }
+    state.auth = true; try{ sessionStorage.setItem('ps-school', '1'); }catch(err){}
+    closeModal(); location.hash = '#schools'; render(); toast('Signed in to Greenfield Primary School (demo).');
+    return;
+  }
+  const missing = [...f.querySelectorAll('[required]')].filter(i => !i.value.trim() || (i.type === 'email' && !/.+@.+\..+/.test(i.value)));
+  const m = document.getElementById(f.id + '-msg');
+  if(missing.length){ m.className = 'full msg err'; m.textContent = 'Please fill in the fields marked with *.'; m.hidden = false; missing[0].focus(); return; }
+  f.reset();
+  m.className = 'full msg ok';
+  m.textContent = f.id === 'acct-form' ? 'Thanks! Your request was received (demo only, nothing was sent).' : 'Thanks! We received your request and will be in touch (demo only, nothing was sent).';
+  m.hidden = false;
+});
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('#scrim').hidden) closeModal(); });
+window.addEventListener('hashchange', render);
+render();
+}
+</script>
+</body>
+</html>
