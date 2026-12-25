@@ -711,6 +711,45 @@ const ZONES = [
   {zone:'Zone C · Yaba & Surulere', codes:'Yaba, Surulere, Ebute Metta', days:'Fri', perRoute:9, state:'bad'},
   {zone:'Zone D · Abuja', codes:'Wuse, Maitama, Garki', days:'Waitlist · 210 sign-ups', perRoute:0, state:'wait'},
 ];
+
+/* Delivery areas per country (first city served in each) */
+const ZONES_BY = {
+  ng: ZONES,
+  gh: [
+    {zone:'Zone A · Central Accra', codes:'Osu, Cantonments, Airport Residential', days:'Tue, Fri', state:'good'},
+    {zone:'Zone B · East Legon', codes:'East Legon, Adenta, Madina', days:'Tue, Fri', state:'good'},
+    {zone:'Zone C · Tema', codes:'Tema, Spintex, Sakumono', days:'Fri', state:'good'},
+    {zone:'Zone D · Kumasi', codes:'Kumasi', days:'Waitlist', state:'wait'},
+  ],
+  gn: [
+    {zone:'Zone A · Kaloum', codes:'Kaloum, Dixinn', days:'mardi et vendredi', state:'good'},
+    {zone:'Zone B · Ratoma', codes:'Ratoma, Kipé, Lambanyi', days:'mardi et vendredi', state:'good'},
+    {zone:'Zone C · Matoto', codes:'Matoto, Gbessia, Matam', days:'vendredi', state:'good'},
+    {zone:'Zone D · Kindia', codes:'Kindia', days:'Liste d\'attente', state:'wait'},
+  ],
+  za: [
+    {zone:'Zone A · City Bowl', codes:'City Bowl, Sea Point, Green Point', days:'Tue, Fri', state:'good'},
+    {zone:'Zone B · Southern Suburbs', codes:'Claremont, Rondebosch, Observatory', days:'Tue, Fri', state:'good'},
+    {zone:'Zone C · Northern Suburbs', codes:'Bellville, Durbanville, Parow', days:'Fri', state:'good'},
+    {zone:'Zone D · Stellenbosch', codes:'Stellenbosch', days:'Waitlist', state:'wait'},
+  ],
+  bj: [
+    {zone:'Zone A · Cotonou Ouest', codes:'Cadjèhoun, Haie Vive, Fidjrossè', days:'mardi et vendredi', state:'good'},
+    {zone:'Zone B · Cotonou Est', codes:'Akpakpa, Ganhi, Gbégamey', days:'mardi et vendredi', state:'good'},
+    {zone:'Zone C · Abomey-Calavi', codes:'Abomey-Calavi, Godomey', days:'vendredi', state:'good'},
+    {zone:'Zone D · Porto-Novo', codes:'Porto-Novo', days:'Liste d\'attente', state:'wait'},
+  ],
+  cm: [
+    {zone:'Zone A · Douala centre', codes:'Bonanjo, Akwa, Bonapriso', days:'mardi et vendredi', state:'good'},
+    {zone:'Zone B · Douala nord', codes:'Bonamoussadi, Makepe, Kotto', days:'mardi et vendredi', state:'good'},
+    {zone:'Zone C · Douala est', codes:'Logbaba, Bonabéri, Ndokoti', days:'vendredi', state:'good'},
+    {zone:'Zone D · Yaoundé', codes:'Yaoundé', days:'Liste d\'attente', state:'wait'},
+  ],
+};
+const zonesHere = () => ZONES_BY[S.country] || ZONES;
+const liveAreas = () => zonesHere().filter(z => z.state !== 'wait').flatMap(z => z.codes.split(', '));
+const nextCity = () => { const w = zonesHere().find(z => z.state === 'wait'); return w ? w.zone.split(' · ').pop() : ''; };
+const areaExamples = () => { const z = zonesHere(); return [z[0].codes.split(', ')[0], z[2].codes.split(', ')[0]]; };
 const PROBLEMS = [
   {id:'r1', order:'FS-10322', who:'Seun K.', issue:'3 eggs cracked in the crate', amount:650, status:'open'},
   {id:'r2', order:'FS-10356', who:'Aisha M.', issue:'Ofada rice bag missing from the delivery', amount:11500, status:'open'},
@@ -781,10 +820,10 @@ const I18N = {
     order_placed:'Order placed', thanks:'<strong>Thanks, {name}!</strong> Your farmers have been notified. We\'ll text you when your order is on the way.',
     track:'Track this order', keep:'Keep shopping',
     check_title:'Delivery check', check_intro:'Type your area to see if Farm Surplus delivers there.', your_area:'Your area', check_btn:'Check my area',
-    areas_now:'Areas we deliver to now:', check_empty:'Type your area, for example Lekki Phase 1 or Yaba.',
+    areas_now:'Areas we deliver to now:', check_empty:'Type your area, for example {ex}.', check_ph:'e.g. {ex}', or:'or',
     check_wait:'Not yet. {a} is on our waitlist, and we\'ll message you as soon as deliveries start.',
     check_yes:'Yes, we deliver to {a}! Delivery days: {d}. Next delivery: Fri, Nov 20.',
-    check_no:'Not yet in {a}. We deliver in Lekki, Victoria Island, Ikoyi, Ikeja, Maryland, Yaba and Surulere, with Abuja next.',
+    check_no:'Not yet in {a}. We deliver in {list}, with {next} next.',
     si_title:'Sign in', si_sub:'Sign in to explore the Farm Surplus demo.', si_user:'Username', si_pass:'Password', si_as:'Sign in as',
     si_customer:'Customer', si_farmer:'Farmer', si_btn:'Sign in', si_bad:'That username or password is not right. Try again.', sign_out:'Sign out',
     rf_h:'Refer a friend', rf_sub:'Give your friends {g} off their first order. You get 2,000 points when it is delivered.',
@@ -840,10 +879,10 @@ const I18N = {
     order_placed:'Commande passée', thanks:'<strong>Merci, {name} !</strong> Vos agriculteurs ont été prévenus. Nous vous enverrons un SMS quand votre commande sera en route.',
     track:'Suivre la commande', keep:'Continuer mes achats',
     check_title:'Zone de livraison', check_intro:'Indiquez votre quartier pour savoir si Farm Surplus y livre.', your_area:'Votre quartier', check_btn:'Vérifier',
-    areas_now:'Quartiers desservis actuellement :', check_empty:'Indiquez votre quartier, par exemple Lekki Phase 1 ou Yaba.',
+    areas_now:'Quartiers desservis actuellement :', check_empty:'Indiquez votre quartier, par exemple {ex}.', check_ph:'ex. {ex}', or:'ou',
     check_wait:'Pas encore. {a} est sur notre liste d\'attente, et nous vous préviendrons dès le début des livraisons.',
     check_yes:'Oui, nous livrons à {a} ! Jours de livraison : {d}. Prochaine livraison : ven. 20 nov.',
-    check_no:'Pas encore à {a}. Nous livrons à Lekki, Victoria Island, Ikoyi, Ikeja, Maryland, Yaba et Surulere, et bientôt à Abuja.',
+    check_no:'Pas encore à {a}. Nous livrons à {list}, et bientôt à {next}.',
     si_title:'Connexion', si_sub:'Connectez-vous pour découvrir la démo de Farm Surplus.', si_user:'Nom d\'utilisateur', si_pass:'Mot de passe', si_as:'Se connecter en tant que',
     si_customer:'Client', si_farmer:'Agriculteur', si_btn:'Se connecter', si_bad:'Nom d\'utilisateur ou mot de passe incorrect. Réessayez.', sign_out:'Se déconnecter',
     rf_h:'Parrainez un ami', rf_sub:'Offrez {g} de réduction sur la première commande de vos amis. Vous gagnez 2 000 points à sa livraison.',
@@ -898,7 +937,7 @@ function africaHTML(){
 function setCountry(code){
   const co = COUNTRIES.find(x => x.code === code); if(!co) return;
   const hadItems = Object.keys(S.cart).length > 0;
-  S.country = code; S.lang = co.lang; S.slide = 0; S.cat = 'All'; S.q = ''; applyCurrency();
+  S.country = code; S.lang = co.lang; S.slide = 0; S.checkQ = ''; S.checkRes = null; S.cat = 'All'; S.q = ''; applyCurrency();
   S.cart = S.auth ? demoCart() : {};
   try{ localStorage.setItem('fs-country', code); }catch(e){}
   renderView(); overlays();
@@ -1216,11 +1255,11 @@ function renderModal(){
       </div>
       <div class="modal-body">
         <form id="check-form" class="form" autocomplete="off">
-          <label class="field" for="area">${t('your_area')}<input id="area" placeholder="e.g. Lekki Phase 1, Yaba, Wuse" value="${esc(S.checkQ)}"></label>
+          <label class="field" for="area">${t('your_area')}<input id="area" placeholder="${esc(t('check_ph', {ex:areaExamples().join(', ') + ', ' + nextCity()}))}" value="${esc(S.checkQ)}"></label>
           <button class="btn" type="submit">${t('check_btn')}</button>
         </form>
         ${r ? `<div class="check-result ${r.ok ? 'ok' : 'no'}">${esc(r.msg)}</div>` : ''}
-        <div class="hint">${t('areas_now')} ${ZONES.filter(z => z.state !== 'wait').map(z => esc(z.codes)).join(', ')}.</div>
+        <div class="hint">${t('areas_now')} ${esc(liveAreas().join(', '))}.</div>
       </div>`;
     m.classList.add('open'); m.setAttribute('aria-hidden','false');
     return;
@@ -1589,14 +1628,15 @@ document.addEventListener('submit', e => {
   if(e.target.id === 'check-form'){
     e.preventDefault();
     const q = $('#area').value.trim(); S.checkQ = q;
-    if(!q){ S.checkRes = {ok:false, msg:t('check_empty')}; renderModal(); return; }
+    if(!q){ S.checkRes = {ok:false, msg:t('check_empty', {ex:areaExamples().join(' ' + t('or') + ' ')})}; renderModal(); return; }
     const ql = q.toLowerCase();
     let hit = null, zone = null;
-    ZONES.forEach(z => z.codes.split(', ').forEach(c => { const cl = c.toLowerCase(); if(!hit && (cl.includes(ql) || ql.includes(cl))){ hit = c; zone = z; } }));
-    if(!zone && ql.includes('abuja')){ zone = ZONES[3]; hit = 'Abuja'; }
+    const norm = x => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); const qn = norm(q);
+    zonesHere().forEach(z => [...z.codes.split(', '), z.zone.split(' · ').pop()].forEach(c => { const cn = norm(c); const words = cn.split(/[\s-]+/).filter(x => x.length >= 4);
+      if(!hit && (cn === qn || qn.includes(cn) || words.includes(qn))){ hit = c; zone = z; } }));
     if(zone && zone.state === 'wait') S.checkRes = {ok:false, msg:t('check_wait', {a:hit})};
     else if(zone) S.checkRes = {ok:true, msg:t('check_yes', {a:hit, d:zone.days})};
-    else S.checkRes = {ok:false, msg:t('check_no', {a:q})};
+    else S.checkRes = {ok:false, msg:t('check_no', {a:q, list:liveAreas().join(', '), next:nextCity()})};
     renderModal(); return;
   }
   if(e.target.id !== 'add-product') return;
