@@ -460,6 +460,29 @@ main{padding-block:0 120px}
 .si-role[aria-pressed="true"]{border-color:var(--lime);background:var(--brand-soft)}
 .si-error{margin:0;padding:10px 12px;border-radius:var(--r-sm);background:var(--danger-soft);color:var(--danger);font-weight:600;font-size:14px}
 @media (max-width:380px){.si-roles{grid-template-columns:1fr}}
+/* Header on one row from 901px up: logo, country, every tab, login and basket */
+@media (min-width:901px){
+  .site .wrap{max-width:1440px;flex-wrap:nowrap;gap:14px}
+  .site .logo,.site .africa,.site .hdr-actions{flex:none}
+  .site .africa small{display:none}
+  .nav{order:0;width:auto;flex:1 1 auto;min-width:0;margin-left:0;border-top:0;padding-top:0;justify-content:flex-start;justify-content:safe center}
+  .nav button{font-size:13.5px;padding:8px 7px}
+  .nav button[aria-current="page"]::after{left:7px;right:7px}
+  .hdr-actions{margin-left:0}
+}
+@media (min-width:901px) and (max-width:1365px){
+  .site .logo-word i{display:none}
+  .country-btn > span:not(.fl):not(.caret){display:none}
+  .nav button{font-size:13px;padding:8px 6px}
+}
+@media (min-width:901px) and (max-width:1199px){
+  .site .logo-word{display:none}
+  .login:not(.is-out) .login-txt{display:none}
+  .login:not(.is-out){padding:8px}
+  .site .wrap{gap:10px}
+  .nav button{font-size:12.5px;padding:8px 5px}
+  .nav button[aria-current="page"]::after{left:5px;right:5px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -677,7 +700,7 @@ const I18N = {
   },
   fr: {
     tagline:'De la ferme à votre porte', badge:'Fièrement africain', lang_name:'Français',
-    nav_deals:'Promos', nav_shop:'Boutique', nav_check:'Zone de livraison', nav_farms:'Fermes', nav_how:'Comment ça marche', nav_orders:'Mes commandes', nav_sell:'Vendez chez nous',
+    nav_deals:'Promos', nav_shop:'Boutique', nav_check:'Livraison', nav_farms:'Fermes', nav_how:'Fonctionnement', nav_orders:'Commandes', nav_sell:'Vendre',
     grown_in:'Cultivé à', now:'Maintenant', add_basket:'Ajouter au panier',
     strip_free:'Livraison gratuite dès', strip_check:'Vérifiez la livraison', strip_rest:'pour savoir si nous livrons chez vous',
     band_eb:'Frais de la ferme', cats:'Catégories de produits', all_products:'Tous les produits',
@@ -1349,7 +1372,7 @@ document.addEventListener('click', e => {
       try{ navigator.clipboard.writeText(txt).then(() => toast(t('rf_copied') + ': ' + txt), () => { sel(); toast(t('rf_copy_fail')); }); }catch(err){ sel(); toast(t('rf_copy_fail')); }
       break;
     }
-    case 'logout': S.auth = false; S.role = 'shop'; S.tab = 'shop'; S.sheet = null; S.modal = null; try{ history.replaceState(null, '', '#shop'); }catch(e){} try{ sessionStorage.removeItem('fs-auth'); }catch(e){} overlays(); renderView(); window.scrollTo({top:0}); break;
+    case 'logout': S.auth = false; S.cart = {}; S.role = 'shop'; S.tab = 'shop'; S.sheet = null; S.modal = null; try{ history.replaceState(null, '', '#shop'); }catch(e){} try{ sessionStorage.removeItem('fs-auth'); }catch(e){} overlays(); renderView(); window.scrollTo({top:0}); break;
     case 'country-toggle': { const m = $('#country-menu'), open = m.hidden; m.hidden = !open; a.setAttribute('aria-expanded', open); if(open){ const s = m.querySelector('[aria-selected="true"]'); if(s) s.focus(); } break; }
     case 'farm': S.modal = id; overlays(); break;
     case 'nav': {
@@ -1419,6 +1442,7 @@ document.addEventListener('submit', e => {
     const u = $('#si-user').value.trim().toLowerCase(), pw = $('#si-pass').value;
     if(u === 'demo' && pw === 'demo'){
       S.auth = true; S.modal = null;
+      Object.entries(DEMO_CART).forEach(([id, q]) => { const p = P(id); if(p && p.stock > 0) S.cart[id] = Math.min(p.stock, (S.cart[id] || 0) + q); });
       try{ sessionStorage.setItem('fs-auth', '1'); }catch(e){}
       const after = S.after; S.after = null;
       if(S.siRole === 'farmer'){ setRole('farmer'); }
@@ -1463,10 +1487,12 @@ document.addEventListener('keydown', e => { const cm = $('#country-menu'); if(e.
 /* ---------- Boot ---------- */
 const startRole = (location.hash || '').slice(1);
 S.role = ['shop','farmer'].includes(startRole) ? startRole : 'shop';
-S.cart = {p1:2, p6:2, p9:1};
+const DEMO_CART = {p1:2, p6:2, p9:1};
+S.cart = {};
 try{ const sc = localStorage.getItem('fs-country'), co = COUNTRIES.find(x => x.code === sc); if(co){ S.country = sc; S.lang = co.lang; } }catch(e){}
 applyCurrency();
 try{ S.auth = sessionStorage.getItem('fs-auth') === '1'; }catch(e){ S.auth = false; }
+if(S.auth) S.cart = {...DEMO_CART};
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if(['shop','farmer'].includes(h) && h !== S.role) setRole(h); });
 renderView();
 try{ const ref = new URLSearchParams(location.search).get('ref'); if(ref && /^[A-Z0-9-]{4,20}$/i.test(ref)) setTimeout(() => toast(t('rf_welcome', {g:fmt(conv(2000)), code:ref.toUpperCase()})), 600); }catch(e){}
