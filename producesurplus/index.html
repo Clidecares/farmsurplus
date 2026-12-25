@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Produce Surplus</title>
-<meta name="claude:search" content="Prototype website for Produce Surplus, a fresh produce supplier for homes, businesses and schools in Africa. Visitors choose home delivery, wholesale or schools; schools can log in to a demo account, request an account and start a fundraiser that earns credit from family orders. Bold farm-fresh headline on white with a dark green header, produce photo strip, step lists and forms.">
+<meta name="claude:search" content="Prototype website for Produce Surplus, a fresh produce supplier for homes, businesses and schools in six African countries. A popup asks visitors to choose their country, which sets English or French, contact details and currency; schools can log in to a demo account, request an account and start a fundraiser. Bold farm-fresh headline on white with a dark green header, produce photo strip, step lists and forms.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,12 +35,17 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* Brand bar + menu */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
 .brand{background:var(--hdr);color:var(--hdr-ink)}
-.brand .wrap{display:flex;justify-content:center;padding-block:14px}
-.logo{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;border:0;background:none;padding:0;cursor:pointer}
+.brand .wrap{display:flex;justify-content:center;align-items:center;padding-block:14px;position:relative}
+.logo{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
 .logo svg{width:40px;height:50px}
 .logo .w{display:flex;flex-direction:column;line-height:1;text-align:left}
 .logo b{font-family:"Lexend",var(--f-head);font-size:23px;color:#FBF6EA;letter-spacing:-.01em}
 .logo b.y{color:#F4C430}
+.cbtn{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:var(--hdr-ink);border-radius:10px;padding:6px 10px;min-height:40px;font-weight:600;font-size:14px;cursor:pointer}
+.cbtn:hover{border-color:var(--accent)}
+.fl{width:26px;height:17px;border-radius:3px;overflow:hidden;flex:none;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.fl svg{display:block;width:100%;height:100%}
+@media (max-width:560px){.cbtn .nm{display:none}.brand .wrap{justify-content:flex-start}}
 .menu{background:var(--nav);border-bottom:1px solid var(--line)}
 .menu .wrap{display:flex;justify-content:center;gap:4px;overflow-x:auto;scrollbar-width:none}
 .menu .wrap::-webkit-scrollbar{display:none}
@@ -50,18 +55,18 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (max-width:700px){.menu .wrap{justify-content:flex-start}}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 26px;border-radius:999px;border:0;background:var(--hdr);color:#fff;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 26px;border-radius:999px;border:0;background:var(--hdr);color:#fff;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;text-align:center}
 .btn:hover{filter:brightness(1.25)}
 .btn.alt{background:var(--accent);color:var(--accent-ink)}
 .btn.line{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .btn.block{width:100%}
 
 /* Home */
-.hero{text-align:center;padding-block:56px 40px;position:relative;overflow:hidden}
-.hero h1{font-weight:900;text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(44px,8.6vw,112px);line-height:.92}
+.hero{text-align:center;padding-block:56px 40px}
+.hero h1{font-weight:900;text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(40px,8.2vw,108px);line-height:.92}
 .hero h1 span{display:block;color:var(--leaf)}
-.hero p{max-width:560px;margin:22px auto 0;font-size:19px;color:var(--muted)}
-.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:820px;margin:28px auto 0}
+.hero p{max-width:580px;margin:22px auto 0;font-size:19px;color:var(--muted)}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:860px;margin:28px auto 0}
 .choices .btn{font-size:17px}
 @media (max-width:640px){.choices{grid-template-columns:1fr}}
 .strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(16px,env(safe-area-inset-left,0px)) 24px;scrollbar-width:thin}
@@ -82,7 +87,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (max-width:560px){.figures{grid-template-columns:1fr}}
 
 /* Inner page banner */
-.banner{position:relative;height:260px;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+.banner{height:260px;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
 .banner img{width:100%;height:100%;object-fit:cover}
 .banner-title{background:var(--hdr);color:#fff;text-align:center}
 .banner-title h1{font-size:clamp(34px,5vw,48px);font-weight:800;padding-block:18px}
@@ -100,9 +105,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .steps span{color:var(--muted);font-size:15px}
 .panel{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px}
 .panel h2{font-size:26px}
-.callout{background:var(--hdr);color:#fff;border-radius:20px;padding:26px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.callout b{font-family:var(--f-head);font-size:44px;font-weight:900;color:var(--accent);line-height:1}
-.callout p{flex:1 1 260px;font-size:17px}
 form.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 form.grid .full{grid-column:1/-1}
 @media (max-width:640px){form.grid{grid-template-columns:1fr}}
@@ -121,18 +123,28 @@ details.faq p{margin-top:8px;color:var(--muted)}
 .acct table{width:100%;border-collapse:collapse;font-size:15px}
 .acct td,.acct th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
 .acct th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-.acct td.n{text-align:right;font-variant-numeric:tabular-nums}
+.acct td.n,.acct th.n{text-align:right;font-variant-numeric:tabular-nums}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .tiles div{background:var(--soft);border-radius:14px;padding:12px}
 .tiles b{display:block;font-family:var(--f-head);font-size:22px}
 .tiles span{font-size:13px;color:var(--muted)}
+@media (max-width:480px){.tiles{grid-template-columns:1fr}}
 .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 
-/* Modal */
-.scrim{position:fixed;inset:0;background:rgba(5,12,8,.55);z-index:40;display:grid;place-items:center;padding:16px}
+/* Modals */
+.scrim{position:fixed;inset:0;background:rgba(5,12,8,.6);z-index:40;display:grid;place-items:center;padding:16px}
 .modal{background:var(--bg);color:var(--ink);border-radius:20px;width:min(460px,100%);max-height:calc(100% - 32px);overflow:auto;padding:24px;display:flex;flex-direction:column;gap:14px;position:relative}
-.modal h2{font-size:26px}
+.modal.wide{width:min(620px,100%)}
+.modal h2{font-size:26px;padding-right:40px}
+.modal .sub{color:var(--muted)}
 .x{position:absolute;top:14px;right:14px;border:0;background:var(--soft);width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer}
+.countries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:480px){.countries{grid-template-columns:1fr}}
+.cpick{display:flex;align-items:center;gap:12px;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer;min-height:60px}
+.cpick:hover,.cpick[aria-pressed="true"]{border-color:var(--leaf);background:var(--soft)}
+.cpick .fl{width:36px;height:24px}
+.cpick b{display:block;font-size:16px}
+.cpick span{font-size:13px;color:var(--muted)}
 
 footer{background:var(--hdr);color:#C9D6CC;font-size:14px}
 footer .wrap{padding-block:28px;display:flex;flex-direction:column;gap:12px}
@@ -147,234 +159,330 @@ footer ul{margin:8px 0 0;padding-left:18px}
 <div class="top">
   <div class="brand"><div class="wrap">
     <a class="logo" href="#home" aria-label="Produce Surplus home"><svg aria-hidden="true" viewBox="0 0 64 80" fill="none"><defs><linearGradient id="fs-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B5DE3E"/><stop offset="1" stop-color="#3F9A3A"/></linearGradient></defs><path d="M32 4C43.5 18 47 33 46.2 49 45.5 61 40.5 69.5 32 74 23.5 69.5 18.5 61 17.8 49 17 33 20.5 18 32 4Z" fill="#1F4B2C" stroke="#F0A20B" stroke-width="4.2" stroke-linejoin="round"/><path d="M36.5 12.5C40.8 21 42.8 30 42.8 40" stroke="#FFE08A" stroke-width="1.8" stroke-linecap="round" opacity=".85"/><g fill="#F6C945"><circle cx="29.2" cy="17" r="2.15"/><circle cx="34.8" cy="17" r="2.15"/><circle cx="26.4" cy="23" r="2.15"/><circle cx="32" cy="23" r="2.15"/><circle cx="37.6" cy="23" r="2.15"/><circle cx="26" cy="29" r="2.15"/><circle cx="32" cy="29" r="2.15"/><circle cx="38" cy="29" r="2.15"/><circle cx="26" cy="35" r="2.15"/><circle cx="32" cy="35" r="2.15"/><circle cx="38" cy="35" r="2.15"/><circle cx="26" cy="41" r="2.15"/><circle cx="32" cy="41" r="2.15"/><circle cx="38" cy="41" r="2.15"/><circle cx="26.4" cy="47" r="2.15"/><circle cx="32" cy="47" r="2.15"/><circle cx="37.6" cy="47" r="2.15"/><circle cx="27.2" cy="53" r="2.15"/><circle cx="32" cy="53" r="2.15"/><circle cx="36.8" cy="53" r="2.15"/><circle cx="29.2" cy="59" r="2.15"/><circle cx="34.8" cy="59" r="2.15"/></g><path d="M32 77C21.5 76.5 11.5 67 7.2 52.5 18.5 52.8 28.5 61 32 77Z" fill="url(#fs-leaf)"/><path d="M32 77C42.5 76.5 52.5 67 56.8 52.5 45.5 52.8 35.5 61 32 77Z" fill="url(#fs-leaf)"/><path d="M11.5 55.5C18 57.5 24 62.5 27.8 70" stroke="#fff" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round"/></svg><span class="w"><b>Produce</b><b class="y">Surplus</b></span></a>
+    <button class="cbtn" id="cbtn" data-a="pick" aria-haspopup="dialog"></button>
   </div></div>
   <nav class="menu" aria-label="Main"><div class="wrap" id="menu"></div></nav>
 </div>
 <main id="app"></main>
-<footer><div class="wrap">
-  <div class="cols">
-    <div><b style="color:#fff">Produce Surplus</b><br>Fresh produce for homes, businesses and schools across Africa.</div>
-    <div>Home delivery: <a href="https://clidecares.github.io/farmsurplus/" target="_blank" rel="noopener">Farm Surplus</a></div>
-  </div>
-  <p>Demo prototype with sample content. Forms and logins do not send or store anything.</p>
-  <details><summary>Photo credits</summary><ul id="credits"></ul></details>
-</div></footer>
+<footer><div class="wrap" id="foot"></div></footer>
 <div class="scrim" id="scrim" hidden></div>
 
 <script>
 {
 const SHOP = 'https://clidecares.github.io/farmsurplus/';
 const PHOTOS = {"p1": {"t": "Roma tomatoes (509115549).jpg", "u": "https://commons.wikimedia.org/wiki/File:Roma_tomatoes_(509115549).jpg", "l": "CC BY-SA 2.0", "a": "Simon Law from Montréal, QC, Canada"}, "p6": {"t": "Fresh Pineapples on Display.jpg", "u": "https://commons.wikimedia.org/wiki/File:Fresh_Pineapples_on_Display.jpg", "l": "CC BY-SA 4.0", "a": "PAULIX04"}, "p7": {"t": "Vietnam 08 - 163 - oranges and fruit at the market (3187498170).jpg", "u": "https://commons.wikimedia.org/wiki/File:Vietnam_08_-_163_-_oranges_and_fruit_at_the_market_(3187498170).jpg", "l": "CC BY 2.0", "a": "McKay Savage from London, UK"}, "p9": {"t": "Chicken eggs in tray.jpg", "u": "https://commons.wikimedia.org/wiki/File:Chicken_eggs_in_tray.jpg", "l": "CC BY-SA 4.0", "a": "Maksym Kozlenko"}, "x1": {"t": "Red Apple.jpg", "u": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg", "l": "CC BY 2.0", "a": "Abhijit Tembhekar from Mumbai, India"}, "x9": {"t": "Mangos - single and halved.jpg", "u": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg", "l": "CC BY-SA 4.0", "a": "Ivar Leidus"}, "p4": {"t": "Fresh okra (1).jpg", "u": "https://commons.wikimedia.org/wiki/File:Fresh_okra_(1).jpg", "l": "CC0", "a": "Fumikas Sagisavas"}, "x3": {"t": "Cucurbita moschata Butternut 2012 G2.jpg", "u": "https://commons.wikimedia.org/wiki/File:Cucurbita_moschata_Butternut_2012_G2.jpg", "l": "Public domain", "a": "George Chernilevsky"}};
-const NAMES = {p1:'Tomatoes', p6:'Pineapples', p7:'Oranges', p9:'Eggs', x1:'Apples', x9:'Mangoes', p4:'Okra', x3:'Butternut squash'};
-const PAGES = [['home','Home'],['delivery','Home Delivery ↗'],['wholesale','Wholesale'],['schools','Schools'],['team','Join Our Team'],['contact','Contact Us']];
-const state = {auth:false};
+function star(cx, cy, R, fill){
+  const pts = []; for(let i = 0; i < 10; i++){ const r = i % 2 ? R * 0.4 : R, a = Math.PI / 5 * i - Math.PI / 2; pts.push((cx + r * Math.cos(a)).toFixed(2) + ',' + (cy + r * Math.sin(a)).toFixed(2)); }
+  return `<polygon points="${pts.join(' ')}" fill="${fill}"/>`;
+}
+const vbars = (a, b, c) => `<rect width="10" height="20" fill="${a}"/><rect x="10" width="10" height="20" fill="${b}"/><rect x="20" width="10" height="20" fill="${c}"/>`;
+const FLAGS = {
+  ng: vbars('#008751', '#FFFFFF', '#008751'),
+  gh: `<rect width="30" height="20" fill="#FCD116"/><rect width="30" height="6.67" fill="#CE1126"/><rect y="13.33" width="30" height="6.67" fill="#006B3F"/>${star(15, 10.3, 3, '#000000')}`,
+  gn: vbars('#CE1126', '#FCD116', '#009460'),
+  za: `<rect width="30" height="20" fill="#002395"/><rect width="30" height="10" fill="#DE3831"/><path d="M0 0L10 10H30M10 10L0 20" stroke="#FFFFFF" stroke-width="6.6" fill="none"/><path d="M0 0L10 10H30M10 10L0 20" stroke="#007A4D" stroke-width="4" fill="none"/><path d="M0 3.2L6.8 10L0 16.8Z" fill="#FFB612"/><path d="M0 5L5 10L0 15Z" fill="#000000"/>`,
+  bj: `<rect width="12" height="20" fill="#008751"/><rect x="12" width="18" height="10" fill="#FCD116"/><rect x="12" y="10" width="18" height="10" fill="#E8112D"/>`,
+  cm: vbars('#007A5E', '#CE1126', '#FCD116') + star(15, 10.3, 3, '#FCD116'),
+};
+const COUNTRIES = [
+  {code:'ng', name:'Nigeria', fr:'Nigéria', lang:'en', inEn:'in Nigeria', inFr:'au Nigéria', city:'Lagos', phone:'+234 800 000 0000', farms:6, school:'Greenfield Primary School'},
+  {code:'gh', name:'Ghana', fr:'Ghana', lang:'en', inEn:'in Ghana', inFr:'au Ghana', city:'Accra', phone:'+233 30 000 0000', farms:4, school:'Ridge Primary School'},
+  {code:'gn', name:'Guinea', fr:'Guinée', lang:'fr', inEn:'in Guinea', inFr:'en Guinée', city:'Conakry', phone:'+224 620 00 00 00', farms:4, school:'École primaire Les Manguiers'},
+  {code:'za', name:'South Africa', fr:'Afrique du Sud', lang:'en', inEn:'in South Africa', inFr:'en Afrique du Sud', city:'Cape Town', phone:'+27 21 000 0000', farms:4, school:'Greenfield Primary School'},
+  {code:'bj', name:'Benin', fr:'Bénin', lang:'fr', inEn:'in Benin', inFr:'au Bénin', city:'Cotonou', phone:'+229 21 00 00 00', farms:4, school:'École primaire Les Cocotiers'},
+  {code:'cm', name:'Cameroon', fr:'Cameroun', lang:'fr', inEn:'in Cameroon', inFr:'au Cameroun', city:'Douala', phone:'+237 233 00 00 00', farms:4, school:'École primaire Les Palmiers'},
+];
+/* Same approximate demo rates as Farm Surplus: local units per 1 naira */
+const CUR = {ng:{sym:'₦', rate:1, step:50, dec:0, loc:'en-NG'}, gh:{sym:'GH₵', rate:0.0075, step:0.5, dec:2, loc:'en-GH'}, gn:{sym:'FG', rate:5.6, step:500, dec:0, loc:'fr-FR', after:true}, za:{sym:'R', rate:0.0118, step:1, dec:0, loc:'en-ZA'}, bj:{sym:'F CFA', rate:0.37, step:25, dec:0, loc:'fr-FR', after:true}, cm:{sym:'FCFA', rate:0.37, step:25, dec:0, loc:'fr-FR', after:true}};
+const T = {
+ en:{
+  m_home:"Home", m_delivery:"Home Delivery ↗", m_wholesale:"Wholesale", m_schools:"Schools", m_team:"Join Our Team", m_contact:"Contact Us",
+  pick_t:"Choose your country", pick_p:"Language, prices and contact details follow your choice.", change:"Change country",
+  hero1:"Farm fresh food", hero2:"delivered", hero_p:"We serve every part of our community in its own way. Choose the service that fits you.",
+  b_home:"Home Delivery", b_wh:"Wholesale", b_sc:"Schools",
+  svc_t:"One supplier for every kitchen",
+  s1_t:"Home Delivery", s1:"Households order from local farms on Farm Surplus and get one delivery to the door.", s1_b:"Shop Farm Surplus ↗",
+  s2_t:"Wholesale", s2:"Restaurants, hotels, caterers and shops get produce by the crate, delivered on a schedule.", s2_b:"Open a trade account",
+  s3_t:"Schools", s3:"Fresh fruit, vegetables, eggs and bread for school feeding programmes, plus fundraising for your school.", s3_b:"School services",
+  fig1:"countries served", fig2:"partner farms {in}", fig3:"from harvest to delivery",
+  sc_t:"Schools",
+  sc_p1:"We work with school feeding programmes, private schools and parent-teacher associations to supply pupils with fresh fruit, vegetables, eggs, bread and healthy snacks. Our goal is to make it easy for staff and volunteers to get everything their nutrition programme needs.",
+  sc_p2:"We know how busy school staff are, so ordering takes minutes: set a weekly standing order once, change it whenever you need to, and we deliver to your school kitchen before the school day starts.",
+  sc_call:"To request a school account, use the button below or call us on {phone} (sample number).",
+  sc_login:"School Login", sc_logout:"Sign out of school account", sc_create:"Create an Account", sc_faq:"Review our payment terms and school account FAQ",
+  how_t:"How school ordering works",
+  h1_t:"Create your school account", h1:"Tell us about your school, how many pupils you feed and your delivery days.",
+  h2_t:"Set a weekly order", h2:"Pick fruit, vegetables, eggs and bread by the crate. Change quantities until 2 days before delivery.",
+  h3_t:"We deliver to your kitchen", h3:"Fresh from local farms, early in the morning, with a delivery note for your records.",
+  h4_t:"Pay monthly by invoice", h4:"One statement a month, payable by bank transfer within 30 days.",
+  fr_t:"School fundraising made easy", fr_p:"A Produce Surplus fundraiser brings in the whole school community and is almost no work for your staff.",
+  f1_t:"Send us a fundraiser request", f1:"Fill in the form on this page.",
+  f2_t:"Get your flyer and code", f2:"We make a personalised flyer with a unique fundraising code to share with staff, pupils and parents.",
+  f3_t:"Families shop as usual", f3:"Staff, families and friends order their groceries on Farm Surplus and get them delivered at home.",
+  f4_t:"Your school earns 5%", f4:"5% of every order placed with your code becomes credit for your school's nutrition orders.",
+  f5_t:"Monthly credit statement", f5:"Each month we email a credit note for what you raised, which you deduct from your next payment.",
+  fund_t:"Start a fundraiser", name:"Your name", email:"Email", school:"School name", addr:"School address", sphone:"School phone number", q:"Any questions", fund_b:"Submit fundraiser request",
+  faq_t:"Payment terms and FAQ",
+  q1:"How do we pay?", a1:"We send one invoice a month for all deliveries. Pay by bank transfer within 30 days of the invoice date. Fundraising credit is deducted from the amount due.",
+  q2:"Is there a minimum order?", a2:"Yes. Each delivery needs to be at least 10 crates or the equivalent in mixed items, so the trip is worthwhile for our partner farms.",
+  q3:"When can we change our order?", a3:"Until 6 pm two working days before delivery. After that the farms have already started harvesting your order.",
+  q4:"What if something arrives damaged?", a4:"Note it on the delivery slip or tell us the same day with a photo, and we credit it on your next invoice.",
+  q5:"Which countries do you serve?", a5:"Nigeria, Ghana, Guinea, South Africa, Benin and Cameroon, starting with the cities where Farm Surplus delivers.",
+  demo_acct:"(demo account)", next:"Next delivery", next_v:"Tue 7:00", pupils:"Pupils fed daily", credit:"Fundraising credit",
+  so_t:"Weekly standing order", pack:"Pack", qty:"Qty",
+  rows:[["Bananas","crate of 120"],["Oranges","crate of 100"],["Apples","crate of 80"],["Eggs","tray of 30"],["Wholemeal bread","loaf"]],
+  change_b:"Change this week's order", change_m:"Order changes saved (demo).", inv_b:"View invoices", inv_m:"Invoice downloads are not available in this demo.",
+  wh_t:"Wholesale", wh_h:"Produce by the crate for your business", wh_p:"Restaurants, hotels, caterers, canteens and shops buy direct from our partner farms through one trade account.",
+  w1_t:"Farm-direct prices", w1:"Weekly price list by the crate, without the extra layers of middlemen.",
+  w2_t:"Scheduled deliveries", w2:"Choose your delivery days and a standing order, then adjust it each week.",
+  w3_t:"30-day credit terms", w3:"Approved businesses pay monthly by invoice.",
+  trade_t:"Request a trade account", biz:"Business name", btype:"Type of business", btypes:["Restaurant","Hotel","Caterer","Shop or supermarket","Other"], phone:"Phone number", tq:"What do you need each week?", trade_b:"Request trade account",
+  tm_t:"Join Our Team", tm_p:"We are growing across six countries and looking for people who care about fresh food and reliable service.",
+  r1_t:"Delivery drivers", r1:"Early starts, set routes and a van that is ready each morning.",
+  r2_t:"Warehouse packers", r2:"Check, pack and label orders from our partner farms.",
+  r3_t:"Farm partnerships", r3:"Visit and onboard new farms, and help them plan what to grow.",
+  r4_t:"Customer care", r4:"Help families, schools and businesses by phone and WhatsApp.",
+  apply:"Apply", role:"Role", roles:["Delivery driver","Warehouse packer","Farm partnerships","Customer care"], city:"City", about:"Tell us about yourself", job_b:"Send application",
+  ct_t:"Contact Us", ct_send:"Send us a message", topic:"Topic", topics:["Schools","Wholesale","Home delivery","Something else"], message:"Message", send:"Send message",
+  talk:"Talk to us", ph_l:"Phone and WhatsApp", em_l:"Email", hrs_l:"Hours", hrs:"Monday to Saturday, 7 am to 6 pm", office_l:"Office", sample:"Sample contact details for this demo.",
+  login_p:"Sign in to manage your school's orders.", user:"Username", pass:"Password", bad:"That username or password is not right. Try again.", signin:"Sign in",
+  signed_in:"Signed in to {s} (demo).", signed_out:"Signed out of the school account.",
+  create_t:"Create a school account", create_p:"We review every request and reply within two working days.", cperson:"Contact person", pupils_f:"Pupils fed each day", create_b:"Request account",
+  missing:"Please fill in the fields marked with *.", sent:"Thanks! We received your request and will be in touch (demo only, nothing was sent).",
+  ft_tag:"Fresh produce for homes, businesses and schools across Africa.", ft_home:"Home delivery:", ft_demo:"Demo prototype with sample content. Forms and logins do not send or store anything.", credits:"Photo credits",
+  photo_names:{p1:"Tomatoes", p6:"Pineapples", p7:"Oranges", p9:"Eggs", x1:"Apples", x9:"Mangoes", p4:"Okra", x3:"Butternut squash"},
+  close:"Close"
+ },
+ fr:{
+  m_home:"Accueil", m_delivery:"Livraison à domicile ↗", m_wholesale:"Grossistes", m_schools:"Écoles", m_team:"Rejoignez-nous", m_contact:"Contact",
+  pick_t:"Choisissez votre pays", pick_p:"La langue, les prix et les coordonnées suivent votre choix.", change:"Changer de pays",
+  hero1:"Frais de la ferme", hero2:"livré chez vous", hero_p:"Nous servons chaque partie de notre communauté à sa façon. Choisissez le service qui vous convient.",
+  b_home:"Livraison à domicile", b_wh:"Grossistes", b_sc:"Écoles",
+  svc_t:"Un seul fournisseur pour toutes les cuisines",
+  s1_t:"Livraison à domicile", s1:"Les familles commandent auprès des fermes locales sur Farm Surplus et reçoivent une seule livraison à domicile.", s1_b:"Acheter sur Farm Surplus ↗",
+  s2_t:"Grossistes", s2:"Restaurants, hôtels, traiteurs et commerces reçoivent des produits à la caisse, livrés selon un calendrier.", s2_b:"Ouvrir un compte professionnel",
+  s3_t:"Écoles", s3:"Fruits, légumes, œufs et pain frais pour les cantines scolaires, et une collecte de fonds pour votre école.", s3_b:"Services aux écoles",
+  fig1:"pays desservis", fig2:"fermes partenaires {in}", fig3:"de la récolte à la livraison",
+  sc_t:"Écoles",
+  sc_p1:"Nous travaillons avec les programmes de cantine scolaire, les écoles privées et les associations de parents d'élèves pour fournir aux élèves des fruits, des légumes, des œufs, du pain et des collations saines. Notre objectif : permettre au personnel et aux bénévoles d'obtenir facilement tout ce dont leur programme de nutrition a besoin.",
+  sc_p2:"Nous savons que le personnel scolaire est très occupé : commander ne prend que quelques minutes. Créez une commande hebdomadaire une fois, modifiez-la quand vous voulez, et nous livrons la cuisine de l'école avant le début des cours.",
+  sc_call:"Pour demander un compte école, utilisez le bouton ci-dessous ou appelez-nous au {phone} (numéro fictif).",
+  sc_login:"Connexion école", sc_logout:"Se déconnecter du compte école", sc_create:"Créer un compte", sc_faq:"Consultez nos conditions de paiement et la FAQ des comptes école",
+  how_t:"Comment commander pour votre école",
+  h1_t:"Créez le compte de votre école", h1:"Parlez-nous de votre école, du nombre d'élèves nourris et de vos jours de livraison.",
+  h2_t:"Fixez une commande hebdomadaire", h2:"Choisissez fruits, légumes, œufs et pain à la caisse. Modifiez les quantités jusqu'à 2 jours avant la livraison.",
+  h3_t:"Nous livrons votre cuisine", h3:"Frais des fermes locales, tôt le matin, avec un bon de livraison pour vos dossiers.",
+  h4_t:"Payez chaque mois sur facture", h4:"Un relevé par mois, payable par virement sous 30 jours.",
+  fr_t:"La collecte de fonds scolaire en toute simplicité", fr_p:"Une collecte Produce Surplus mobilise toute la communauté scolaire et ne demande presque aucun travail à votre personnel.",
+  f1_t:"Envoyez-nous une demande", f1:"Remplissez le formulaire sur cette page.",
+  f2_t:"Recevez votre affiche et votre code", f2:"Nous créons une affiche personnalisée avec un code unique à partager avec le personnel, les élèves et les parents.",
+  f3_t:"Les familles font leurs courses", f3:"Personnel, familles et amis commandent leurs courses sur Farm Surplus et sont livrés à domicile.",
+  f4_t:"Votre école gagne 5 %", f4:"5 % de chaque commande passée avec votre code devient un crédit pour les commandes de cantine de votre école.",
+  f5_t:"Relevé mensuel", f5:"Chaque mois, nous envoyons un avoir du montant collecté, à déduire de votre prochain paiement.",
+  fund_t:"Lancer une collecte", name:"Votre nom", email:"E-mail", school:"Nom de l'école", addr:"Adresse de l'école", sphone:"Téléphone de l'école", q:"Vos questions", fund_b:"Envoyer la demande",
+  faq_t:"Conditions de paiement et FAQ",
+  q1:"Comment payer ?", a1:"Nous envoyons une facture par mois pour toutes les livraisons. Payez par virement sous 30 jours. Le crédit de collecte est déduit du montant dû.",
+  q2:"Y a-t-il un minimum de commande ?", a2:"Oui. Chaque livraison doit compter au moins 10 caisses ou l'équivalent en produits variés, pour que le trajet en vaille la peine pour nos fermes partenaires.",
+  q3:"Jusqu'à quand modifier la commande ?", a3:"Jusqu'à 18 h, deux jours ouvrés avant la livraison. Ensuite, les fermes ont déjà commencé la récolte.",
+  q4:"Et si un produit arrive abîmé ?", a4:"Notez-le sur le bon de livraison ou prévenez-nous le jour même avec une photo : nous le créditons sur votre prochaine facture.",
+  q5:"Quels pays desservez-vous ?", a5:"Le Nigéria, le Ghana, la Guinée, l'Afrique du Sud, le Bénin et le Cameroun, en commençant par les villes où Farm Surplus livre.",
+  demo_acct:"(compte de démonstration)", next:"Prochaine livraison", next_v:"Mar. 7 h", pupils:"Élèves nourris par jour", credit:"Crédit de collecte",
+  so_t:"Commande hebdomadaire", pack:"Conditionnement", qty:"Qté",
+  rows:[["Bananes","caisse de 120"],["Oranges","caisse de 100"],["Pommes","caisse de 80"],["Œufs","plateau de 30"],["Pain complet","pain"]],
+  change_b:"Modifier la commande de la semaine", change_m:"Modifications enregistrées (démo).", inv_b:"Voir les factures", inv_m:"Le téléchargement des factures n'est pas disponible dans cette démo.",
+  wh_t:"Grossistes", wh_h:"Des produits à la caisse pour votre entreprise", wh_p:"Restaurants, hôtels, traiteurs, cantines et commerces achètent directement à nos fermes partenaires grâce à un seul compte professionnel.",
+  w1_t:"Prix directs de la ferme", w1:"Tarifs hebdomadaires à la caisse, sans intermédiaires.",
+  w2_t:"Livraisons planifiées", w2:"Choisissez vos jours de livraison et une commande régulière, ajustable chaque semaine.",
+  w3_t:"Paiement à 30 jours", w3:"Les entreprises agréées paient chaque mois sur facture.",
+  trade_t:"Demander un compte professionnel", biz:"Nom de l'entreprise", btype:"Type d'activité", btypes:["Restaurant","Hôtel","Traiteur","Commerce ou supermarché","Autre"], phone:"Téléphone", tq:"De quoi avez-vous besoin chaque semaine ?", trade_b:"Envoyer la demande",
+  tm_t:"Rejoignez-nous", tm_p:"Nous grandissons dans six pays et recherchons des personnes attachées aux produits frais et à un service fiable.",
+  r1_t:"Chauffeurs-livreurs", r1:"Départs matinaux, tournées fixes et un véhicule prêt chaque matin.",
+  r2_t:"Préparateurs de commandes", r2:"Contrôlez, emballez et étiquetez les commandes de nos fermes partenaires.",
+  r3_t:"Partenariats agricoles", r3:"Visitez et intégrez de nouvelles fermes, et aidez-les à planifier leurs cultures.",
+  r4_t:"Service client", r4:"Aidez familles, écoles et entreprises par téléphone et WhatsApp.",
+  apply:"Postuler", role:"Poste", roles:["Chauffeur-livreur","Préparateur de commandes","Partenariats agricoles","Service client"], city:"Ville", about:"Parlez-nous de vous", job_b:"Envoyer ma candidature",
+  ct_t:"Contact", ct_send:"Envoyez-nous un message", topic:"Sujet", topics:["Écoles","Grossistes","Livraison à domicile","Autre"], message:"Message", send:"Envoyer",
+  talk:"Parlez-nous", ph_l:"Téléphone et WhatsApp", em_l:"E-mail", hrs_l:"Horaires", hrs:"Du lundi au samedi, de 7 h à 18 h", office_l:"Bureau", sample:"Coordonnées fictives pour cette démo.",
+  login_p:"Connectez-vous pour gérer les commandes de votre école.", user:"Nom d'utilisateur", pass:"Mot de passe", bad:"Nom d'utilisateur ou mot de passe incorrect. Réessayez.", signin:"Se connecter",
+  signed_in:"Connecté à {s} (démo).", signed_out:"Déconnecté du compte école.",
+  create_t:"Créer un compte école", create_p:"Nous étudions chaque demande et répondons sous deux jours ouvrés.", cperson:"Personne à contacter", pupils_f:"Élèves nourris par jour", create_b:"Demander un compte",
+  missing:"Merci de remplir les champs marqués d'un *.", sent:"Merci ! Nous avons bien reçu votre demande (démo uniquement, rien n'a été envoyé).",
+  ft_tag:"Des produits frais pour les familles, les entreprises et les écoles d'Afrique.", ft_home:"Livraison à domicile :", ft_demo:"Prototype de démonstration avec un contenu fictif. Les formulaires et connexions n'envoient ni n'enregistrent rien.", credits:"Crédits photo",
+  photo_names:{p1:"Tomates", p6:"Ananas", p7:"Oranges", p9:"Œufs", x1:"Pommes", x9:"Mangues", p4:"Gombo", x3:"Courge butternut"},
+  close:"Fermer"
+ }
+};
+const state = {auth:false, country:null};
 try{ state.auth = sessionStorage.getItem('ps-school') === '1'; }catch(e){}
+try{ const c = localStorage.getItem('fs-country'); if(COUNTRIES.some(x => x.code === c)) state.country = c; }catch(e){}
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pic = (k, alt) => `<img src="img/${k}.jpg" alt="${alt || NAMES[k]}" loading="lazy">`;
+const co = () => COUNTRIES.find(x => x.code === (state.country || 'ng'));
+const lang = () => co().lang;
+const t = (k, v) => { let s = T[lang()][k] ?? T.en[k] ?? k; if(v && typeof s === 'string') for(const x in v) s = s.split('{' + x + '}').join(v[x]); return s; };
+const cname = c => lang() === 'fr' ? c.fr : c.name;
+const money = ngn => { const k = CUR[co().code]; const v = Math.max(k.step, Math.round(ngn * k.rate / k.step) * k.step); const s = v.toLocaleString(k.loc, {minimumFractionDigits:k.dec, maximumFractionDigits:k.dec}); return k.after ? `${s} ${k.sym}` : k.sym + s; };
+const flag = code => `<span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true">${FLAGS[code]}</svg></span>`;
+const pic = (k, alt) => `<img src="img/${k}.jpg" alt="${alt === '' ? '' : esc(t('photo_names')[k])}" loading="lazy">`;
+const colon = () => lang() === 'fr' ? '\u00a0:' : ':';
+const ext = (label, cls) => `<a class="btn ${cls || ''}" href="${SHOP}" target="_blank" rel="noopener">${label}</a>`;
 
-function menu(cur){
-  $('#menu').innerHTML = PAGES.map(([k, l]) => k === 'delivery'
-    ? `<a href="${SHOP}" target="_blank" rel="noopener">${l}</a>`
-    : `<a href="#${k}" ${cur === k ? 'aria-current="page"' : ''}>${l}</a>`).join('');
+function chrome(cur){
+  document.documentElement.lang = lang();
+  const c = co();
+  $('#cbtn').innerHTML = `${flag(c.code)}<span class="nm">${esc(cname(c))}</span><span aria-hidden="true">▾</span>`;
+  $('#cbtn').setAttribute('aria-label', `${t('change')}: ${cname(c)}`);
+  const pages = [['home','m_home'],['delivery','m_delivery'],['wholesale','m_wholesale'],['schools','m_schools'],['team','m_team'],['contact','m_contact']];
+  $('#menu').innerHTML = pages.map(([k, l]) => k === 'delivery' ? `<a href="${SHOP}" target="_blank" rel="noopener">${t(l)}</a>` : `<a href="#${k}" ${cur === k ? 'aria-current="page"' : ''}>${t(l)}</a>`).join('');
+  $('#foot').innerHTML = `<div class="cols"><div><b style="color:#fff">Produce Surplus</b><br>${t('ft_tag')}</div><div>${t('ft_home')} <a href="${SHOP}" target="_blank" rel="noopener">Farm Surplus</a></div></div>
+    <p>${t('ft_demo')}</p><details><summary>${t('credits')}</summary><ul>${Object.entries(PHOTOS).map(([k, p]) => `<li>${esc(t('photo_names')[k])}: <a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t)}</a> by ${esc(p.a)}, ${esc(p.l)}, via Wikimedia Commons</li>`).join('')}</ul></details>`;
 }
-function banner(title, keys){
-  return `<div class="banner" aria-hidden="true">${keys.map(k => pic(k, '')).join('')}</div><div class="banner-title"><h1>${title}</h1></div>`;
-}
+const banner = (title, keys) => `<div class="banner" aria-hidden="true">${keys.map(k => pic(k, '')).join('')}</div><div class="banner-title"><h1>${title}</h1></div>`;
+const steps = keys => `<ol class="steps">${keys.map(k => `<li><div><b>${t(k + '_t')}</b><span>${t(k)}</span></div></li>`).join('')}</ol>`;
 const form = (id, fields, button) => `<form class="grid" id="${id}" novalidate>${fields.map(([fid, label, type, full, req]) =>
-  `<label class="f ${full ? 'full' : ''}" for="${fid}">${label}${req ? ' <span class="req">*</span>' : ''}${type === 'area' ? `<textarea id="${fid}" ${req ? 'required' : ''}></textarea>` : type === 'sel' ? `<select id="${fid}">${req.map(o => `<option>${o}</option>`).join('')}</select>` : `<input id="${fid}" type="${type}" ${req ? 'required' : ''} autocomplete="off">`}</label>`).join('')}
-  <div class="full msg" id="${id}-msg" hidden></div><div class="full"><button class="btn alt" type="submit">${button}</button></div></form>`;
+  `<label class="f ${full ? 'full' : ''}" for="${fid}">${t(label)}${req === true ? ' <span class="req">*</span>' : ''}${type === 'area' ? `<textarea id="${fid}" ${req === true ? 'required' : ''}></textarea>` : type === 'sel' ? `<select id="${fid}">${t(req).map(o => `<option>${o}</option>`).join('')}</select>` : `<input id="${fid}" type="${type}" ${req === true ? 'required' : ''} autocomplete="off">`}</label>`).join('')}
+  <div class="full msg" id="${id}-msg" hidden></div><div class="full"><button class="btn alt" type="submit">${t(button)}</button></div></form>`;
 
 const V = {};
-V.home = () => `
+V.home = () => { const c = co(); return `
   <section class="hero wrap">
-    <h1>Farm fresh food <span>delivered</span></h1>
-    <p>We serve every part of our community in its own way. Choose the service that fits you.</p>
-    <div class="choices">
-      <a class="btn" href="${SHOP}" target="_blank" rel="noopener">Home Delivery</a>
-      <a class="btn" href="#wholesale">Wholesale</a>
-      <a class="btn" href="#schools">Schools</a>
-    </div>
+    <h1>${t('hero1')} <span>${t('hero2')}</span></h1>
+    <p>${t('hero_p')}</p>
+    <div class="choices">${ext(t('b_home'))}<a class="btn" href="#wholesale">${t('b_wh')}</a><a class="btn" href="#schools">${t('b_sc')}</a></div>
   </section>
-  <div class="strip" aria-label="Produce we supply">${Object.keys(NAMES).map(k => `<figure>${pic(k)}</figure>`).join('')}</div>
+  <div class="strip">${Object.keys(PHOTOS).map(k => `<figure>${pic(k)}</figure>`).join('')}</div>
   <section class="band"><div class="wrap">
-    <h2 class="sec-title">One supplier for every kitchen</h2>
+    <h2 class="sec-title">${t('svc_t')}</h2>
     <div class="svc">
-      <div class="card"><h3>Home Delivery</h3><p>Households order from local farms on Farm Surplus and get one delivery to the door.</p><a class="btn" href="${SHOP}" target="_blank" rel="noopener">Shop Farm Surplus ↗</a></div>
-      <div class="card"><h3>Wholesale</h3><p>Restaurants, hotels, caterers and shops get produce by the crate, delivered on a schedule.</p><a class="btn" href="#wholesale">Open a trade account</a></div>
-      <div class="card"><h3>Schools</h3><p>Fresh fruit, vegetables, eggs and bread for school feeding programmes, plus fundraising for your school.</p><a class="btn" href="#schools">School services</a></div>
+      <div class="card"><h3>${t('s1_t')}</h3><p>${t('s1')}</p>${ext(t('s1_b'))}</div>
+      <div class="card"><h3>${t('s2_t')}</h3><p>${t('s2')}</p><a class="btn" href="#wholesale">${t('s2_b')}</a></div>
+      <div class="card"><h3>${t('s3_t')}</h3><p>${t('s3')}</p><a class="btn" href="#schools">${t('s3_b')}</a></div>
     </div>
   </div></section>
-  <section class="wrap" style="padding-block:56px">
-    <div class="figures">
-      <div><b>6</b><span>countries served</span></div>
-      <div><b>26</b><span>partner farms</span></div>
-      <div><b>48 h</b><span>from harvest to delivery</span></div>
-    </div>
-  </section>`;
+  <section class="wrap" style="padding-block:56px"><div class="figures">
+    <div><b>6</b><span>${t('fig1')}</span></div>
+    <div><b>${c.farms}</b><span>${t('fig2', {in:lang() === 'fr' ? c.inFr : c.inEn})}</span></div>
+    <div><b>48 h</b><span>${t('fig3')}</span></div>
+  </div></section>`; };
 
-V.schools = () => `${banner('Schools', ['p7', 'x1', 'p9', 'x9'])}
+V.schools = () => `${banner(t('sc_t'), ['p7', 'x1', 'p9', 'x9'])}
   <div class="wrap page">
     ${state.auth ? account() : ''}
     <section class="two">
       <div class="prose">
-        <p>We work with school feeding programmes, private schools and parent-teacher associations to supply pupils with fresh fruit, vegetables, eggs, bread and healthy snacks. Our goal is to make it easy for staff and volunteers to get everything their nutrition programme needs.</p>
-        <p>We know how busy school staff are, so ordering takes minutes: set a weekly standing order once, change it whenever you need to, and we deliver to your school kitchen before the school day starts.</p>
-        <p class="muted">To request a school account, use the button below or call us on <b>+234 800 000 0000</b> (sample number).</p>
-        <div class="actions">
-          ${state.auth ? '<button class="btn line" data-a="logout">Sign out of school account</button>' : '<button class="btn" data-a="login">School Login</button>'}
-          <button class="btn alt" data-a="create">Create an Account</button>
-        </div>
-        <a href="#faq">Review our payment terms and school account FAQ</a>
+        <p>${t('sc_p1')}</p><p>${t('sc_p2')}</p>
+        <p class="muted">${t('sc_call', {phone:`<b>${co().phone}</b>`})}</p>
+        <div class="actions">${state.auth ? `<button class="btn line" data-a="logout">${t('sc_logout')}</button>` : `<button class="btn" data-a="login">${t('sc_login')}</button>`}<button class="btn alt" data-a="create">${t('sc_create')}</button></div>
+        <a href="#faq">${t('sc_faq')}</a>
       </div>
-      <div class="panel">
-        <h2>How school ordering works</h2>
-        <ol class="steps">
-          <li><div><b>Create your school account</b><span>Tell us about your school, how many pupils you feed and your delivery days.</span></div></li>
-          <li><div><b>Set a weekly order</b><span>Pick fruit, vegetables, eggs and bread by the crate. Change quantities until 2 days before delivery.</span></div></li>
-          <li><div><b>We deliver to your kitchen</b><span>Fresh from local farms, early in the morning, with a delivery note for your records.</span></div></li>
-          <li><div><b>Pay monthly by invoice</b><span>One statement a month, payable by bank transfer within 30 days.</span></div></li>
-        </ol>
-      </div>
+      <div class="panel"><h2>${t('how_t')}</h2>${steps(['h1', 'h2', 'h3', 'h4'])}</div>
     </section>
-
     <section class="two" id="fundraising">
-      <div class="prose">
-        <h2 class="sec-title">School fundraising made easy</h2>
-        <p>A Produce Surplus fundraiser brings in the whole school community and is almost no work for your staff.</p>
-        <ol class="steps">
-          <li><div><b>Send us a fundraiser request</b><span>Fill in the form on this page.</span></div></li>
-          <li><div><b>Get your flyer and code</b><span>We make a personalised flyer with a unique fundraising code to share with staff, pupils and parents.</span></div></li>
-          <li><div><b>Families shop as usual</b><span>Staff, families and friends order their groceries on Farm Surplus and get them delivered at home.</span></div></li>
-          <li><div><b>Your school earns 5%</b><span>5% of every order placed with your code becomes credit for your school's nutrition orders.</span></div></li>
-          <li><div><b>Monthly credit statement</b><span>Each month we email a credit note for what you raised, which you deduct from your next payment.</span></div></li>
-        </ol>
-      </div>
-      <div class="panel">
-        <h2>Start a fundraiser</h2>
-        ${form('fund-form', [['ff-name', 'Your name', 'text', false, true], ['ff-email', 'Email', 'email', false, true], ['ff-school', 'School name', 'text', true, true], ['ff-addr', 'School address', 'text', true, true], ['ff-phone', 'School phone number', 'tel', true, true], ['ff-q', 'Any questions', 'area', true, false]], 'Submit fundraiser request')}
-      </div>
+      <div class="prose"><h2 class="sec-title">${t('fr_t')}</h2><p>${t('fr_p')}</p>${steps(['f1', 'f2', 'f3', 'f4', 'f5'])}</div>
+      <div class="panel"><h2>${t('fund_t')}</h2>${form('fund-form', [['ff-name', 'name', 'text', false, true], ['ff-email', 'email', 'email', false, true], ['ff-school', 'school', 'text', true, true], ['ff-addr', 'addr', 'text', true, true], ['ff-phone', 'sphone', 'tel', true, true], ['ff-q', 'q', 'area', true, false]], 'fund_b')}</div>
     </section>
-
-    <section id="faq">
-      <h2 class="sec-title" style="margin-bottom:18px">Payment terms and FAQ</h2>
-      <details class="faq"><summary>How do we pay?</summary><p>We send one invoice a month for all deliveries. Pay by bank transfer within 30 days of the invoice date. Fundraising credit is deducted from the amount due.</p></details>
-      <details class="faq"><summary>Is there a minimum order?</summary><p>Yes. Each delivery needs to be at least 10 crates or the equivalent in mixed items, so the trip is worthwhile for our partner farms.</p></details>
-      <details class="faq"><summary>When can we change our order?</summary><p>Until 6 pm two working days before delivery. After that the farms have already started harvesting your order.</p></details>
-      <details class="faq"><summary>What if something arrives damaged?</summary><p>Note it on the delivery slip or tell us the same day with a photo, and we credit it on your next invoice.</p></details>
-      <details class="faq"><summary>Which countries do you serve?</summary><p>Nigeria, Ghana, Guinea, South Africa, Benin and Cameroon, starting with the cities where Farm Surplus delivers.</p></details>
+    <section id="faq"><h2 class="sec-title" style="margin-bottom:18px">${t('faq_t')}</h2>
+      ${[1, 2, 3, 4, 5].map(n => `<details class="faq"><summary>${t('q' + n)}</summary><p>${t('a' + n)}</p></details>`).join('')}
     </section>
   </div>`;
 
 function account(){
-  const rows = [['Bananas', 'crate of 120', 4], ['Oranges', 'crate of 100', 3], ['Apples', 'crate of 80', 2], ['Eggs', 'tray of 30', 12], ['Wholemeal bread', 'loaf', 60]];
-  return `<section class="panel acct" aria-label="Your school account">
-    <h2>Greenfield Primary School <span style="font-size:15px;font-weight:600;color:var(--muted)">(demo account)</span></h2>
-    <div class="tiles"><div><b>Tue 7:00</b><span>Next delivery</span></div><div><b>620</b><span>Pupils fed daily</span></div><div><b>₦184,500</b><span>Fundraising credit</span></div></div>
-    <div style="overflow-x:auto"><table><thead><tr><th>Weekly standing order</th><th>Pack</th><th style="text-align:right">Qty</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('')}</tbody></table></div>
-    <div class="actions"><button class="btn" data-a="toast" data-m="Order changes saved (demo).">Change this week's order</button><button class="btn line" data-a="toast" data-m="Invoice downloads are not available in this demo.">View invoices</button></div>
+  const qty = [4, 3, 2, 12, 60];
+  return `<section class="panel acct">
+    <h2>${esc(co().school)} <span style="font-size:15px;font-weight:600;color:var(--muted)">${t('demo_acct')}</span></h2>
+    <div class="tiles"><div><b>${t('next_v')}</b><span>${t('next')}</span></div><div><b>620</b><span>${t('pupils')}</span></div><div><b>${money(184500)}</b><span>${t('credit')}</span></div></div>
+    <div style="overflow-x:auto"><table><thead><tr><th>${t('so_t')}</th><th>${t('pack')}</th><th class="n">${t('qty')}</th></tr></thead><tbody>${t('rows').map((r, i) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${qty[i]}</td></tr>`).join('')}</tbody></table></div>
+    <div class="actions"><button class="btn" data-a="toast" data-k="change_m">${t('change_b')}</button><button class="btn line" data-a="toast" data-k="inv_m">${t('inv_b')}</button></div>
   </section>`;
 }
-
-V.wholesale = () => `${banner('Wholesale', ['p1', 'p6', 'x3', 'p4'])}
+V.wholesale = () => `${banner(t('wh_t'), ['p1', 'p6', 'x3', 'p4'])}
   <div class="wrap page"><section class="two">
-    <div class="prose">
-      <h2 class="sec-title">Produce by the crate for your business</h2>
-      <p>Restaurants, hotels, caterers, canteens and shops buy direct from our partner farms through one trade account.</p>
-      <ol class="steps">
-        <li><div><b>Farm-direct prices</b><span>Weekly price list by the crate, without the extra layers of middlemen.</span></div></li>
-        <li><div><b>Scheduled deliveries</b><span>Choose your delivery days and a standing order, then adjust it each week.</span></div></li>
-        <li><div><b>30-day credit terms</b><span>Approved businesses pay monthly by invoice.</span></div></li>
-      </ol>
-    </div>
-    <div class="panel"><h2>Request a trade account</h2>
-      ${form('trade-form', [['tf-name', 'Your name', 'text', false, true], ['tf-email', 'Email', 'email', false, true], ['tf-biz', 'Business name', 'text', true, true], ['tf-type', 'Type of business', 'sel', true, ['Restaurant', 'Hotel', 'Caterer', 'Shop or supermarket', 'Other']], ['tf-phone', 'Phone number', 'tel', true, true], ['tf-q', 'What do you need each week?', 'area', true, false]], 'Request trade account')}
-    </div>
+    <div class="prose"><h2 class="sec-title">${t('wh_h')}</h2><p>${t('wh_p')}</p>${steps(['w1', 'w2', 'w3'])}</div>
+    <div class="panel"><h2>${t('trade_t')}</h2>${form('trade-form', [['tf-name', 'name', 'text', false, true], ['tf-email', 'email', 'email', false, true], ['tf-biz', 'biz', 'text', true, true], ['tf-type', 'btype', 'sel', true, 'btypes'], ['tf-phone', 'phone', 'tel', true, true], ['tf-q', 'tq', 'area', true, false]], 'trade_b')}</div>
   </section></div>`;
-
-V.team = () => `${banner('Join Our Team', ['x9', 'p9', 'p7', 'p1'])}
+V.team = () => `${banner(t('tm_t'), ['x9', 'p9', 'p7', 'p1'])}
   <div class="wrap page">
-    <p class="prose" style="max-width:68ch">We are growing across six countries and looking for people who care about fresh food and reliable service.</p>
-    <div class="roles">
-      <div class="card"><h3>Delivery drivers</h3><p>Early starts, set routes and a van that is ready each morning.</p></div>
-      <div class="card"><h3>Warehouse packers</h3><p>Check, pack and label orders from our partner farms.</p></div>
-      <div class="card"><h3>Farm partnerships</h3><p>Visit and onboard new farms, and help them plan what to grow.</p></div>
-      <div class="card"><h3>Customer care</h3><p>Help families, schools and businesses by phone and WhatsApp.</p></div>
-    </div>
-    <div class="panel"><h2>Apply</h2>
-      ${form('job-form', [['jf-name', 'Your name', 'text', false, true], ['jf-email', 'Email', 'email', false, true], ['jf-role', 'Role', 'sel', true, ['Delivery driver', 'Warehouse packer', 'Farm partnerships', 'Customer care']], ['jf-city', 'City', 'text', true, true], ['jf-q', 'Tell us about yourself', 'area', true, false]], 'Send application')}
-    </div>
+    <p class="prose" style="max-width:68ch">${t('tm_p')}</p>
+    <div class="roles">${['r1', 'r2', 'r3', 'r4'].map(k => `<div class="card"><h3>${t(k + '_t')}</h3><p>${t(k)}</p></div>`).join('')}</div>
+    <div class="panel"><h2>${t('apply')}</h2>${form('job-form', [['jf-name', 'name', 'text', false, true], ['jf-email', 'email', 'email', false, true], ['jf-role', 'role', 'sel', true, 'roles'], ['jf-city', 'city', 'text', true, true], ['jf-q', 'about', 'area', true, false]], 'job_b')}</div>
   </div>`;
-
-V.contact = () => `${banner('Contact Us', ['p6', 'x1', 'p4', 'x3'])}
+V.contact = () => { const c = co(); return `${banner(t('ct_t'), ['p6', 'x1', 'p4', 'x3'])}
   <div class="wrap page"><section class="two">
-    <div class="panel"><h2>Send us a message</h2>
-      ${form('contact-form', [['cf-name', 'Your name', 'text', false, true], ['cf-email', 'Email', 'email', false, true], ['cf-topic', 'Topic', 'sel', true, ['Schools', 'Wholesale', 'Home delivery', 'Something else']], ['cf-q', 'Message', 'area', true, true]], 'Send message')}
-    </div>
+    <div class="panel"><h2>${t('ct_send')}</h2>${form('contact-form', [['cf-name', 'name', 'text', false, true], ['cf-email', 'email', 'email', false, true], ['cf-topic', 'topic', 'sel', true, 'topics'], ['cf-q', 'message', 'area', true, true]], 'send')}</div>
     <div class="prose">
-      <h2 class="sec-title">Talk to us</h2>
-      <p><b>Phone and WhatsApp:</b> +234 800 000 0000</p>
-      <p><b>Email:</b> hello@producesurplus.example</p>
-      <p><b>Hours:</b> Monday to Saturday, 7 am to 6 pm</p>
-      <p><b>Head office:</b> Lagos, Nigeria</p>
-      <p class="muted">Sample contact details for this demo.</p>
+      <h2 class="sec-title">${t('talk')}</h2>
+      <p><b>${t('ph_l')}${colon()}</b> ${c.phone}</p>
+      <p><b>${t('em_l')}${colon()}</b> ${c.code}@producesurplus.example</p>
+      <p><b>${t('hrs_l')}${colon()}</b> ${t('hrs')}</p>
+      <p><b>${t('office_l')}${colon()}</b> ${c.city}, ${esc(cname(c))}</p>
+      <p class="muted">${t('sample')}</p>
     </div>
-  </section></div>`;
+  </section></div>`; };
 
-function modal(html){ const s = $('#scrim'); s.innerHTML = `<div class="modal" role="dialog" aria-modal="true">${html}<button class="x" data-a="close" aria-label="Close">✕</button></div>`; s.hidden = false; setTimeout(() => { const i = s.querySelector('input'); if(i) i.focus(); }, 50); }
-function closeModal(){ $('#scrim').hidden = true; $('#scrim').innerHTML = ''; }
+function modal(html, wide){ const s = $('#scrim'); s.innerHTML = `<div class="modal ${wide ? 'wide' : ''}" role="dialog" aria-modal="true">${html}<button class="x" data-a="close" aria-label="${t('close')}">✕</button></div>`; s.hidden = false; setTimeout(() => { const i = s.querySelector('input, .cpick[aria-pressed="true"], .cpick'); if(i) i.focus(); }, 50); }
+function closeModal(){ $('#scrim').hidden = true; $('#scrim').innerHTML = ''; if(!state.country) setCountry('ng', true); }
+function picker(){
+  modal(`<h2>Choose your country · <span style="color:var(--leaf)">Choisissez votre pays</span></h2>
+    <p class="sub">${T.en.pick_p}<br>${T.fr.pick_p}</p>
+    <div class="countries">${COUNTRIES.map(c => `<button class="cpick" data-a="country" data-c="${c.code}" aria-pressed="${state.country === c.code}">${flag(c.code)}<span><b>${c.lang === 'fr' ? c.fr : c.name}</b><span>${c.lang === 'fr' ? 'Français' : 'English'} · ${c.city}</span></span></button>`).join('')}</div>`, true);
+}
+function setCountry(code, quiet){
+  state.country = code;
+  try{ localStorage.setItem('fs-country', code); }catch(e){}
+  $('#scrim').hidden = true; $('#scrim').innerHTML = '';
+  render(true);
+  if(!quiet) toast(`${cname(co())} · ${lang() === 'fr' ? 'Français' : 'English'}`);
+}
 let toastT;
-function toast(m){ let t = $('#toast'); if(!t){ t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); t.style.cssText = 'position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0D1F14;color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;z-index:60;max-width:calc(100% - 32px);text-align:center'; document.body.appendChild(t); } t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
+function toast(m){ let x = $('#toast'); if(!x){ x = document.createElement('div'); x.id = 'toast'; x.setAttribute('role', 'status'); x.style.cssText = 'position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0D1F14;color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;z-index:60;max-width:calc(100% - 32px);text-align:center'; document.body.appendChild(x); } x.textContent = m; x.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => x.hidden = true, 2600); }
 
-function render(){
-  let page = (location.hash || '#home').slice(1);
-  let anchor = null;
+function render(keepScroll){
+  let page = (location.hash || '#home').slice(1), anchor = null;
   if(['fundraising', 'faq'].includes(page)){ anchor = page; page = 'schools'; }
   if(!V[page]) page = 'home';
-  menu(page);
+  chrome(page);
   $('#app').innerHTML = V[page]();
-  if(anchor){ const el = document.getElementById(anchor); if(el) el.scrollIntoView(); } else window.scrollTo({top:0});
+  if(anchor){ const el = document.getElementById(anchor); if(el) el.scrollIntoView(); } else if(!keepScroll) window.scrollTo({top:0});
 }
-$('#credits').innerHTML = Object.entries(PHOTOS).map(([k, p]) => `<li>${NAMES[k]}: <a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t)}</a> by ${esc(p.a)}, ${esc(p.l)}, via Wikimedia Commons</li>`).join('');
 
 document.addEventListener('click', e => {
-  const a = e.target.closest('[data-a]');
   if(e.target.id === 'scrim'){ closeModal(); return; }
-  if(!a) return;
+  const a = e.target.closest('[data-a]'); if(!a) return;
   const act = a.dataset.a;
   if(act === 'close') closeModal();
-  if(act === 'toast') toast(a.dataset.m);
-  if(act === 'logout'){ state.auth = false; try{ sessionStorage.removeItem('ps-school'); }catch(err){} render(); toast('Signed out of the school account.'); }
-  if(act === 'login') modal(`<h2>School Login</h2><p style="color:var(--muted)">Sign in to manage your school's orders.</p>
+  if(act === 'pick') picker();
+  if(act === 'country') setCountry(a.dataset.c);
+  if(act === 'toast') toast(t(a.dataset.k));
+  if(act === 'logout'){ state.auth = false; try{ sessionStorage.removeItem('ps-school'); }catch(err){} render(true); toast(t('signed_out')); }
+  if(act === 'login') modal(`<h2>${t('sc_login')}</h2><p class="sub">${t('login_p')}</p>
     <form id="login-form" novalidate style="display:flex;flex-direction:column;gap:12px">
-      <label class="f" for="lg-user">Username<input id="lg-user" autocapitalize="none" spellcheck="false"></label>
-      <label class="f" for="lg-pass">Password<input id="lg-pass" type="password"></label>
-      <div class="msg err" id="lg-err" hidden>That username or password is not right. Try again.</div>
-      <button class="btn block" type="submit">Sign in</button></form>`);
-  if(act === 'create') modal(`<h2>Create a school account</h2><p style="color:var(--muted)">We review every request and reply within two working days.</p>
-    ${form('acct-form', [['af-school', 'School name', 'text', true, true], ['af-name', 'Contact person', 'text', true, true], ['af-email', 'Email', 'email', true, true], ['af-pupils', 'Pupils fed each day', 'number', true, true]], 'Request account')}`);
+      <label class="f" for="lg-user">${t('user')}<input id="lg-user" autocapitalize="none" spellcheck="false"></label>
+      <label class="f" for="lg-pass">${t('pass')}<input id="lg-pass" type="password"></label>
+      <div class="msg err" id="lg-err" hidden>${t('bad')}</div>
+      <button class="btn block" type="submit">${t('signin')}</button></form>`);
+  if(act === 'create') modal(`<h2>${t('create_t')}</h2><p class="sub">${t('create_p')}</p>
+    ${form('acct-form', [['af-school', 'school', 'text', true, true], ['af-name', 'cperson', 'text', true, true], ['af-email', 'email', 'email', true, true], ['af-pupils', 'pupils_f', 'number', true, true]], 'create_b')}`);
 });
 document.addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target;
   if(f.id === 'login-form'){
-    const ok = $('#lg-user').value.trim().toLowerCase() === 'demo' && $('#lg-pass').value === 'demo';
-    if(!ok){ $('#lg-err').hidden = false; $('#lg-pass').value = ''; $('#lg-pass').focus(); return; }
+    if(!($('#lg-user').value.trim().toLowerCase() === 'demo' && $('#lg-pass').value === 'demo')){ $('#lg-err').hidden = false; $('#lg-pass').value = ''; $('#lg-pass').focus(); return; }
     state.auth = true; try{ sessionStorage.setItem('ps-school', '1'); }catch(err){}
-    closeModal(); location.hash = '#schools'; render(); toast('Signed in to Greenfield Primary School (demo).');
+    $('#scrim').hidden = true; $('#scrim').innerHTML = '';
+    if(location.hash !== '#schools') location.hash = '#schools'; else render();
+    toast(t('signed_in', {s:co().school}));
     return;
   }
   const missing = [...f.querySelectorAll('[required]')].filter(i => !i.value.trim() || (i.type === 'email' && !/.+@.+\..+/.test(i.value)));
   const m = document.getElementById(f.id + '-msg');
-  if(missing.length){ m.className = 'full msg err'; m.textContent = 'Please fill in the fields marked with *.'; m.hidden = false; missing[0].focus(); return; }
-  f.reset();
-  m.className = 'full msg ok';
-  m.textContent = f.id === 'acct-form' ? 'Thanks! Your request was received (demo only, nothing was sent).' : 'Thanks! We received your request and will be in touch (demo only, nothing was sent).';
-  m.hidden = false;
+  if(missing.length){ m.className = 'full msg err'; m.textContent = t('missing'); m.hidden = false; missing[0].focus(); return; }
+  f.reset(); m.className = 'full msg ok'; m.textContent = t('sent'); m.hidden = false;
 });
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('#scrim').hidden) closeModal(); });
-window.addEventListener('hashchange', render);
+window.addEventListener('hashchange', () => render());
 render();
+if(!state.country) picker();
 }
 </script>
 </body>
