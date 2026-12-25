@@ -460,28 +460,35 @@ main{padding-block:0 120px}
 .si-role[aria-pressed="true"]{border-color:var(--lime);background:var(--brand-soft)}
 .si-error{margin:0;padding:10px 12px;border-radius:var(--r-sm);background:var(--danger-soft);color:var(--danger);font-weight:600;font-size:14px}
 @media (max-width:380px){.si-roles{grid-template-columns:1fr}}
-/* Header on one row from 901px up: logo, country, every tab, login and basket */
-@media (min-width:901px){
+/* Header on one row from 1000px up: logo, country, every tab, login and basket.
+   Narrower screens keep the tabs on their own row under the logo. */
+@media (max-width:999px){
+  .nav button{font-size:15px}
+}
+@media (min-width:1000px){
   .site .wrap{max-width:1440px;flex-wrap:nowrap;gap:14px}
   .site .logo,.site .africa,.site .hdr-actions{flex:none}
   .site .africa small{display:none}
   .nav{order:0;width:auto;flex:1 1 auto;min-width:0;margin-left:0;border-top:0;padding-top:0;justify-content:flex-start;justify-content:safe center}
-  .nav button{font-size:13.5px;padding:8px 7px}
-  .nav button[aria-current="page"]::after{left:7px;right:7px}
+  .nav button{font-size:16px;padding:8px 6px}
+  html[lang="fr"] .nav button{font-size:15px;padding:8px 5px}
+  .nav button[aria-current="page"]::after{left:5px;right:5px}
   .hdr-actions{margin-left:0}
 }
-@media (min-width:901px) and (max-width:1365px){
+/* Tab text grows with the screen, sized so all tabs always fit on the row */
+@media (min-width:1000px) and (max-width:1439px){
   .site .logo-word i{display:none}
   .country-btn > span:not(.fl):not(.caret){display:none}
-  .nav button{font-size:13px;padding:8px 6px}
+  .nav button{padding:8px 4px;font-size:clamp(14px, calc(14px + (100vw - 1200px) * 0.012), 16px)}
+  html[lang="fr"] .nav button{padding:8px 4px;font-size:clamp(13px, calc(13px + (100vw - 1200px) * 0.009), 14.5px)}
 }
-@media (min-width:901px) and (max-width:1199px){
+@media (min-width:1000px) and (max-width:1199px){
   .site .logo-word{display:none}
   .login:not(.is-out) .login-txt{display:none}
   .login:not(.is-out){padding:8px}
   .site .wrap{gap:10px}
-  .nav button{font-size:12.5px;padding:8px 5px}
-  .nav button[aria-current="page"]::after{left:5px;right:5px}
+  .nav button{font-size:clamp(14px, calc(14px + (100vw - 1000px) * 0.01), 15.5px)}
+  html[lang="fr"] .nav button{font-size:clamp(13px, calc(13px + (100vw - 1000px) * 0.008), 14.5px)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
