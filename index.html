@@ -523,37 +523,149 @@ main{padding-block:0 120px}
 <script>
 /* ---------- Mock data ---------- */
 const FARMS = [
-  {id:'ikorodu', name:'Ikorodu Greens Farm', place:'Ikorodu, Lagos', km:32, owner:'Adebayo & Funke Ogunleye', since:2006, rating:4.9, reviews:212, emoji:'🥬', tint:'t-veg',
+  {cc:'ng', id:'ikorodu', name:'Ikorodu Greens Farm', place:'Ikorodu, Lagos', km:32, owner:'Adebayo & Funke Ogunleye', since:2006, rating:4.9, reviews:212, emoji:'🥬', tint:'t-veg',
    practices:['Organic methods','Drip irrigation','No synthetic pesticides'], story:'A family vegetable farm on 12 hectares by the Ikorodu lagoon. Leaves are cut at dawn the day before your delivery.'},
-  {id:'epe', name:'Epe Sunshine Orchards', place:'Epe, Lagos', km:68, owner:'Chinedu & Amaka Okafor', since:2011, rating:4.8, reviews:168, emoji:'🍍', tint:'t-fruit',
+  {cc:'ng', id:'epe', name:'Epe Sunshine Orchards', place:'Epe, Lagos', km:68, owner:'Chinedu & Amaka Okafor', since:2011, rating:4.8, reviews:168, emoji:'🍍', tint:'t-fruit',
    practices:['Tree-ripened','Low-spray'], story:'Pineapples, oranges and pawpaw grown on red soil near the Lekki Lagoon. Fruit is picked ripe, never forced.'},
-  {id:'ogun', name:'Ogun Valley Poultry', place:'Abeokuta, Ogun', km:98, owner:'Hannah Adeyemi', since:2014, rating:4.7, reviews:131, emoji:'🐓', tint:'t-honey',
+  {cc:'ng', id:'ogun', name:'Ogun Valley Poultry', place:'Abeokuta, Ogun', km:98, owner:'Hannah Adeyemi', since:2014, rating:4.7, reviews:131, emoji:'🐓', tint:'t-honey',
    practices:['Free-range','Antibiotic-free feed'], story:'Free-range layers and broilers in open pens. Eggs are collected every morning and graded by hand.'},
-  {id:'oyo', name:'Oyo Harvest Co-op', place:'Iseyin, Oyo', km:190, owner:'42 smallholder families', since:1998, rating:4.9, reviews:240, emoji:'🍠', tint:'t-bakery',
+  {cc:'ng', id:'oyo', name:'Oyo Harvest Co-op', place:'Iseyin, Oyo', km:190, owner:'42 smallholder families', since:1998, rating:4.9, reviews:240, emoji:'🍠', tint:'t-bakery',
    practices:['Smallholder co-op','Fair price to growers'], story:'A co-operative of yam, cassava and bean farmers. Garri is processed in the village and packed the same week.'},
-  {id:'ofada', name:'Ofada Rice Growers', place:'Ofada, Ogun', km:54, owner:'Ibrahim & Kemi Bello', since:2009, rating:4.9, reviews:96, emoji:'🌾', tint:'t-meat',
+  {cc:'ng', id:'ofada', name:'Ofada Rice Growers', place:'Ofada, Ogun', km:54, owner:'Ibrahim & Kemi Bello', since:2009, rating:4.9, reviews:96, emoji:'🌾', tint:'t-meat',
    practices:['Organic methods','Stone-free rice'], story:'Native Ofada rice from rain-fed paddies, parboiled and destoned on the farm. Red palm oil is pressed in small batches.'},
-  {id:'badagry', name:'Badagry Fish Farm', place:'Badagry, Lagos', km:55, owner:'Kofi & Sade Mensah', since:2016, rating:4.6, reviews:88, emoji:'🐟', tint:'t-dairy',
+  {cc:'ng', id:'badagry', name:'Badagry Fish Farm', place:'Badagry, Lagos', km:55, owner:'Kofi & Sade Mensah', since:2016, rating:4.6, reviews:88, emoji:'🐟', tint:'t-dairy',
    practices:['Clean-water ponds','Smoked in-house'], story:'Catfish raised in clean freshwater ponds and delivered chilled, or smoked over hardwood the traditional way.'},
+
+  /* Ghana */
+  {cc:'gh', id:'akuapem', name:'Akuapem Hills Farm', place:'Akropong, Eastern Region', km:52, owner:'Kwame & Abena Boateng', since:2008, rating:4.8, reviews:154, emoji:'🍍', tint:'t-fruit',
+   practices:['Tree-ripened','Low-spray'], story:'Pineapples, pawpaw and oranges grown on the cool Akuapem ridge and picked ripe the day before delivery.'},
+  {cc:'gh', id:'dodowa', name:'Dodowa Fresh Greens', place:'Dodowa, Greater Accra', km:38, owner:'Efua Mensah', since:2012, rating:4.7, reviews:121, emoji:'🥬', tint:'t-veg',
+   practices:['Organic methods','Drip irrigation'], story:'Garden eggs, kontomire, tomatoes, peppers and free-range eggs from irrigated plots outside Accra.'},
+  {cc:'gh', id:'ejura', name:'Ejura Yam & Grain Co-op', place:'Ejura, Ashanti Region', km:270, owner:'35 smallholder families', since:1999, rating:4.9, reviews:198, emoji:'🍠', tint:'t-bakery',
+   practices:['Smallholder co-op','Fair price to growers'], story:'Yams, gari and plantain from farming families in the Ejura forest-savannah belt.'},
+  {cc:'gh', id:'voltafish', name:'Volta Lake Fish Farm', place:'Akosombo, Eastern Region', km:105, owner:'Selorm Agbeko', since:2015, rating:4.6, reviews:87, emoji:'🐟', tint:'t-dairy',
+   practices:['Cage-farmed tilapia','Smoked in-house'], story:'Tilapia raised in cages on Lake Volta, delivered chilled or traditionally smoked.'},
+  /* Guinea */
+  {cc:'gn', id:'kindia', name:'Vergers de Kindia', place:'Kindia', km:135, owner:'Mamadou & Aïssatou Camara', since:2005, rating:4.8, reviews:143, emoji:'🥭', tint:'t-fruit',
+   practices:['Fruits mûris sur l\'arbre','Peu de traitements'], story:'Mangues, ananas, oranges et huile de palme produits au pied des collines de Kindia, cueillis mûrs la veille de la livraison.'},
+  {cc:'gn', id:'dubreka', name:'Jardins de Dubréka', place:'Dubréka', km:50, owner:'Fatoumata Bah', since:2014, rating:4.7, reviews:96, emoji:'🥬', tint:'t-veg',
+   practices:['Méthodes biologiques','Irrigation goutte à goutte'], story:'Tomates, gombos et piments cultivés près de Conakry.'},
+  {cc:'gn', id:'fouta', name:'Coopérative du Fouta', place:'Labé, Moyenne-Guinée', km:430, owner:'28 familles de producteurs', since:2001, rating:4.9, reviews:167, emoji:'🌾', tint:'t-bakery',
+   practices:['Coopérative de petits producteurs','Prix juste'], story:'Riz local, fonio et pommes de terre du Fouta-Djalon, décortiqués et ensachés par la coopérative.'},
+  {cc:'gn', id:'boffa', name:'Pêcherie de Boffa', place:'Boffa', km:150, owner:'Ibrahima Soumah', since:2016, rating:4.6, reviews:72, emoji:'🐟', tint:'t-dairy',
+   practices:['Pêche artisanale','Fumé sur place'], story:'Poisson frais et fumé de la côte de Boffa, livré au frais.'},
+  /* South Africa */
+  {cc:'za', id:'ceres', name:'Ceres Valley Orchards', place:'Ceres, Western Cape', km:140, owner:'Pieter & Thandi van Wyk', since:1987, rating:4.8, reviews:211, emoji:'🍎', tint:'t-fruit',
+   practices:['Integrated pest management','Cold-stored fresh'], story:'Apples, pears and citrus from the Ceres valley, picked and cold-stored on the farm.'},
+  {cc:'za', id:'philippi', name:'Philippi Fresh Produce', place:'Philippi, Cape Town', km:18, owner:'Nomsa Dlamini', since:2010, rating:4.7, reviews:134, emoji:'🥬', tint:'t-veg',
+   practices:['Organic methods','Water-wise farming'], story:'Spinach, butternut, tomatoes and carrots from the Philippi Horticultural Area on the edge of Cape Town.'},
+  {cc:'za', id:'swartland', name:'Swartland Free-Range', place:'Malmesbury, Western Cape', km:65, owner:'Johan & Lerato Botha', since:2006, rating:4.8, reviews:102, emoji:'🐓', tint:'t-honey',
+   practices:['Free-range','Antibiotic-free feed'], story:'Free-range eggs and chickens raised on open pasture in the Swartland wheat country.'},
+  {cc:'za', id:'karoo', name:'Karoo Pantry', place:'Prince Albert, Western Cape', km:400, owner:'Anna Jacobs', since:2013, rating:4.9, reviews:77, emoji:'🍯', tint:'t-meat',
+   practices:['Small-batch','Raw honey'], story:'Raw honey and stone-ground maize meal from small producers in the Karoo.'},
+  /* Benin */
+  {cc:'bj', id:'allada', name:'Plantations d\'Allada', place:'Allada, Atlantique', km:50, owner:'Koffi & Afi Houngbédji', since:2007, rating:4.8, reviews:139, emoji:'🍍', tint:'t-fruit',
+   practices:['Ananas pain de sucre','Peu de traitements'], story:'Ananas pain de sucre, oranges, papayes et œufs frais des terres rouges d\'Allada.'},
+  {cc:'bj', id:'seme', name:'Maraîchers de Sèmè', place:'Sèmè-Podji, Ouémé', km:25, owner:'Rosine Agossou', since:2013, rating:4.7, reviews:108, emoji:'🥬', tint:'t-veg',
+   practices:['Méthodes biologiques','Arrosage goutte à goutte'], story:'Tomates, gombos et légumes-feuilles (gboman) cultivés au bord de la lagune.'},
+  {cc:'bj', id:'borgou', name:'Coopérative du Borgou', place:'Parakou, Borgou', km:415, owner:'40 familles de producteurs', since:2000, rating:4.9, reviews:176, emoji:'🍠', tint:'t-bakery',
+   practices:['Coopérative de petits producteurs','Prix juste'], story:'Ignames, gari et haricots du Borgou, triés et emballés par la coopérative.'},
+  {cc:'bj', id:'grandpopo', name:'Pêcheurs de Grand-Popo', place:'Grand-Popo, Mono', km:80, owner:'Comlan Dossou', since:2015, rating:4.6, reviews:69, emoji:'🐟', tint:'t-dairy',
+   practices:['Pêche artisanale','Fumé au feu de bois'], story:'Poisson frais du littoral et poisson fumé au feu de bois, livré au frais.'},
+  /* Cameroon */
+  {cc:'cm', id:'njombe', name:'Plantations de Njombé', place:'Njombé, Littoral', km:60, owner:'Jean-Paul & Marie Ekwalla', since:2004, rating:4.8, reviews:151, emoji:'🍌', tint:'t-fruit',
+   practices:['Plantain et banane','Peu de traitements'], story:'Plantains, ananas, papayes et huile de palme des sols volcaniques du Moungo.'},
+  {cc:'cm', id:'foumbot', name:'Jardins de Foumbot', place:'Foumbot, Ouest', km:240, owner:'Aïcha Njoya', since:2011, rating:4.7, reviews:118, emoji:'🥬', tint:'t-veg',
+   practices:['Méthodes biologiques','Sols volcaniques'], story:'Tomates, carottes, piments et pommes de terre du plateau de Foumbot.'},
+  {cc:'cm', id:'bafoussam', name:'Volailles de l\'Ouest', place:'Bafoussam, Ouest', km:250, owner:'Pierre Fotso', since:2009, rating:4.7, reviews:93, emoji:'🐓', tint:'t-honey',
+   practices:['Plein air','Sans antibiotiques'], story:'Œufs et poulets élevés en plein air sur les hauts plateaux de l\'Ouest.'},
+  {cc:'cm', id:'kribi', name:'Pêcherie de Kribi', place:'Kribi, Sud', km:160, owner:'Samuel Ebongue', since:2014, rating:4.6, reviews:74, emoji:'🐟', tint:'t-dairy',
+   practices:['Pêche artisanale','Fumé sur place'], story:'Poisson de la côte de Kribi, livré au frais ou fumé.'},
 ];
 let PRODUCTS = [
-  {id:'p1', tag:'Firm & juicy', name:'Roma tomatoes', farm:'ikorodu', cat:'Vegetables', e:'🍅', price:2000, was:2500, unit:'kg', stock:40, organic:true, harvest:'Mon'},
-  {id:'p2', tag:'Cut at dawn', name:'Ugu leaves', farm:'ikorodu', cat:'Vegetables', e:'🥬', price:800, unit:'bunch', stock:30, organic:true, harvest:'Mon'},
-  {id:'p3', tag:'Hot hot hot!', name:'Ata rodo (scotch bonnet)', farm:'ikorodu', cat:'Vegetables', e:'🌶️', price:1800, unit:'500 g', stock:6, organic:true, harvest:'Mon'},
-  {id:'p4', tag:'Tender young pods', name:'Fresh okra', farm:'ikorodu', cat:'Vegetables', e:'🫛', price:2000, unit:'kg', stock:25, organic:true, harvest:'Mon'},
-  {id:'p5', tag:'For efo riro', name:'Efo tete (spinach)', farm:'ikorodu', cat:'Vegetables', e:'🌿', price:700, unit:'bunch', stock:0, organic:true, harvest:'Mon'},
-  {id:'p6', tag:'Sweet as honey', name:'Sugarloaf pineapple', farm:'epe', cat:'Fruit', e:'🍍', price:1200, was:1500, unit:'each', stock:35, organic:false, harvest:'Sun'},
-  {id:'p7', tag:'Juicy & sweet', name:'Sweet oranges', farm:'epe', cat:'Fruit', e:'🍊', price:2000, unit:'10 pieces', stock:22, organic:false, harvest:'Sun'},
-  {id:'p8', tag:'Ready to eat', name:'Ripe pawpaw', farm:'epe', cat:'Fruit', e:'🍈', price:1800, unit:'each', stock:7, organic:false, harvest:'Mon'},
-  {id:'p9', tag:'Big brown eggs', name:'Fresh eggs', farm:'ogun', cat:'Eggs & Poultry', e:'🥚', price:5800, was:6500, unit:'crate of 30', stock:16, organic:false, harvest:'Mon'},
-  {id:'p10', tag:'Cleaned & cut', name:'Dressed chicken', farm:'ogun', cat:'Eggs & Poultry', e:'🍗', price:12000, unit:'about 1.8 kg', stock:9, organic:false, harvest:'Tue'},
-  {id:'p11', tag:'Pounds smooth', name:'Puna yam', farm:'oyo', cat:'Tubers & Grains', e:'🍠', price:4500, unit:'medium tuber', stock:20, organic:false, harvest:'Sat'},
-  {id:'p12', tag:'Crisp & sour', name:'Ijebu garri', farm:'oyo', cat:'Tubers & Grains', e:'🥣', price:3000, unit:'2 kg', stock:18, organic:false, harvest:'Processed Thu'},
-  {id:'p13', tag:'Sweet brown beans', name:'Oloyin honey beans', farm:'oyo', cat:'Tubers & Grains', e:'🫘', price:2900, was:3200, unit:'kg', stock:14, organic:false, harvest:'Dried Wed'},
-  {id:'p14', tag:'Stone-free, aromatic', name:'Ofada rice', farm:'ofada', cat:'Tubers & Grains', e:'🍚', price:10500, was:11500, unit:'5 kg bag', stock:12, organic:true, harvest:'Milled Wed'},
-  {id:'p15', tag:'Small-batch pressed', name:'Red palm oil', farm:'ofada', cat:'Oils & Pantry', e:'🫙', price:3500, unit:'1 litre', stock:25, organic:true, harvest:'Pressed Sat'},
-  {id:'p16', tag:'Chilled fresh', name:'Fresh catfish', farm:'badagry', cat:'Fish', e:'🐟', price:4300, was:4800, unit:'kg', stock:8, organic:false, harvest:'Harvested Thu'},
-  {id:'p17', tag:'Hardwood smoked', name:'Smoked catfish', farm:'badagry', cat:'Fish', e:'🐠', price:6000, unit:'pack of 4', stock:5, organic:false, harvest:'Smoked Sat'},
+  {cc:'ng', id:'p1', tag:'Firm & juicy', name:'Roma tomatoes', farm:'ikorodu', cat:'Vegetables', e:'🍅', price:2000, was:2500, unit:'kg', stock:40, organic:true, harvest:'Mon'},
+  {cc:'ng', id:'p2', tag:'Cut at dawn', name:'Ugu leaves', farm:'ikorodu', cat:'Vegetables', e:'🥬', price:800, unit:'bunch', stock:30, organic:true, harvest:'Mon'},
+  {cc:'ng', id:'p3', tag:'Hot hot hot!', name:'Ata rodo (scotch bonnet)', farm:'ikorodu', cat:'Vegetables', e:'🌶️', price:1800, unit:'500 g', stock:6, organic:true, harvest:'Mon'},
+  {cc:'ng', id:'p4', tag:'Tender young pods', name:'Fresh okra', farm:'ikorodu', cat:'Vegetables', e:'🫛', price:2000, unit:'kg', stock:25, organic:true, harvest:'Mon'},
+  {cc:'ng', id:'p5', tag:'For efo riro', name:'Efo tete (spinach)', farm:'ikorodu', cat:'Vegetables', e:'🌿', price:700, unit:'bunch', stock:0, organic:true, harvest:'Mon'},
+  {cc:'ng', id:'p6', tag:'Sweet as honey', name:'Sugarloaf pineapple', farm:'epe', cat:'Fruit', e:'🍍', price:1200, was:1500, unit:'each', stock:35, organic:false, harvest:'Sun'},
+  {cc:'ng', id:'p7', tag:'Juicy & sweet', name:'Sweet oranges', farm:'epe', cat:'Fruit', e:'🍊', price:2000, unit:'10 pieces', stock:22, organic:false, harvest:'Sun'},
+  {cc:'ng', id:'p8', tag:'Ready to eat', name:'Ripe pawpaw', farm:'epe', cat:'Fruit', e:'🍈', price:1800, unit:'each', stock:7, organic:false, harvest:'Mon'},
+  {cc:'ng', id:'p9', tag:'Big brown eggs', name:'Fresh eggs', farm:'ogun', cat:'Eggs & Poultry', e:'🥚', price:5800, was:6500, unit:'crate of 30', stock:16, organic:false, harvest:'Mon'},
+  {cc:'ng', id:'p10', tag:'Cleaned & cut', name:'Dressed chicken', farm:'ogun', cat:'Eggs & Poultry', e:'🍗', price:12000, unit:'about 1.8 kg', stock:9, organic:false, harvest:'Tue'},
+  {cc:'ng', id:'p11', tag:'Pounds smooth', name:'Puna yam', farm:'oyo', cat:'Tubers & Grains', e:'🍠', price:4500, unit:'medium tuber', stock:20, organic:false, harvest:'Sat'},
+  {cc:'ng', id:'p12', tag:'Crisp & sour', name:'Ijebu garri', farm:'oyo', cat:'Tubers & Grains', e:'🥣', price:3000, unit:'2 kg', stock:18, organic:false, harvest:'Processed Thu'},
+  {cc:'ng', id:'p13', tag:'Sweet brown beans', name:'Oloyin honey beans', farm:'oyo', cat:'Tubers & Grains', e:'🫘', price:2900, was:3200, unit:'kg', stock:14, organic:false, harvest:'Dried Wed'},
+  {cc:'ng', id:'p14', tag:'Stone-free, aromatic', name:'Ofada rice', farm:'ofada', cat:'Tubers & Grains', e:'🍚', price:10500, was:11500, unit:'5 kg bag', stock:12, organic:true, harvest:'Milled Wed'},
+  {cc:'ng', id:'p15', tag:'Small-batch pressed', name:'Red palm oil', farm:'ofada', cat:'Oils & Pantry', e:'🫙', price:3500, unit:'1 litre', stock:25, organic:true, harvest:'Pressed Sat'},
+  {cc:'ng', id:'p16', tag:'Chilled fresh', name:'Fresh catfish', farm:'badagry', cat:'Fish', e:'🐟', price:4300, was:4800, unit:'kg', stock:8, organic:false, harvest:'Harvested Thu'},
+  {cc:'ng', id:'p17', tag:'Hardwood smoked', name:'Smoked catfish', farm:'badagry', cat:'Fish', e:'🐠', price:6000, unit:'pack of 4', stock:5, organic:false, harvest:'Smoked Sat'},
+
+  /* Ghana */
+  {cc:'gh', id:'gh1', ph:'p6', tag:'Sweet & juicy', name:'MD2 pineapple', farm:'akuapem', cat:'Fruit', e:'🍍', price:1500, was:1800, unit:'each', stock:30, organic:false, harvest:'Sun'},
+  {cc:'gh', id:'gh2', ph:'p8', tag:'Ready to eat', name:'Ripe pawpaw', farm:'akuapem', cat:'Fruit', e:'🍈', price:1800, unit:'each', stock:12, organic:false, harvest:'Mon'},
+  {cc:'gh', id:'gh3', ph:'p7', tag:'Juicy & sweet', name:'Sweet oranges', farm:'akuapem', cat:'Fruit', e:'🍊', price:2000, unit:'10 pieces', stock:25, organic:false, harvest:'Sun'},
+  {cc:'gh', id:'gh4', ph:'p1', tag:'Firm & ripe', name:'Fresh tomatoes', farm:'dodowa', cat:'Vegetables', e:'🍅', price:2200, was:2600, unit:'kg', stock:30, organic:true, harvest:'Mon'},
+  {cc:'gh', id:'gh5', ph:'x7', tag:'For garden egg stew', name:'Garden eggs', farm:'dodowa', cat:'Vegetables', e:'🍆', price:1500, unit:'kg', stock:20, organic:true, harvest:'Mon'},
+  {cc:'gh', id:'gh6', ph:'p2', tag:'For palava sauce', name:'Kontomire leaves', farm:'dodowa', cat:'Vegetables', e:'🥬', price:800, unit:'bunch', stock:25, organic:true, harvest:'Mon'},
+  {cc:'gh', id:'gh7', ph:'p3', tag:'Hot hot hot!', name:'Kpakpo shito peppers', farm:'dodowa', cat:'Vegetables', e:'🌶️', price:1600, unit:'500 g', stock:6, organic:true, harvest:'Mon'},
+  {cc:'gh', id:'gh8', ph:'p9', tag:'Big brown eggs', name:'Free-range eggs', farm:'dodowa', cat:'Eggs & Poultry', e:'🥚', price:6200, unit:'crate of 30', stock:14, organic:false, harvest:'Mon'},
+  {cc:'gh', id:'gh9', ph:'p11', tag:'Pounds smooth', name:'Puna yam', farm:'ejura', cat:'Tubers & Grains', e:'🍠', price:4200, unit:'medium tuber', stock:22, organic:false, harvest:'Sat'},
+  {cc:'gh', id:'gh10', ph:'p12', tag:'Crisp & dry', name:'Gari', farm:'ejura', cat:'Tubers & Grains', e:'🥣', price:2800, unit:'2 kg', stock:18, organic:false, harvest:'Processed Thu'},
+  {cc:'gh', id:'gh11', ph:'x8', tag:'For kelewele', name:'Plantain', farm:'ejura', cat:'Fruit', e:'🍌', price:2500, unit:'bunch of 6', stock:15, organic:false, harvest:'Sat'},
+  {cc:'gh', id:'gh12', ph:'p16', tag:'Chilled fresh', name:'Fresh tilapia', farm:'voltafish', cat:'Fish', e:'🐟', price:5200, was:5800, unit:'kg', stock:10, organic:false, harvest:'Harvested Thu'},
+  {cc:'gh', id:'gh13', ph:'p17', tag:'Wood smoked', name:'Smoked tilapia', farm:'voltafish', cat:'Fish', e:'🐠', price:6500, unit:'pack of 3', stock:5, organic:false, harvest:'Smoked Sat'},
+  /* Guinea */
+  {cc:'gn', id:'gn1', ph:'x9', tag:'Mûres à point', name:'Mangues Kent', farm:'kindia', cat:'Fruit', e:'🥭', price:1500, was:1900, unit:'kg', stock:25, organic:false, harvest:'Sun'},
+  {cc:'gn', id:'gn2', ph:'p6', tag:'Douces et juteuses', name:'Ananas', farm:'kindia', cat:'Fruit', e:'🍍', price:1400, unit:'pièce', stock:20, organic:false, harvest:'Sun'},
+  {cc:'gn', id:'gn3', ph:'p7', tag:'Pleines de jus', name:'Oranges douces', farm:'kindia', cat:'Fruit', e:'🍊', price:1800, unit:'10 pièces', stock:18, organic:false, harvest:'Sun'},
+  {cc:'gn', id:'gn4', ph:'p15', tag:'Pressée en petits lots', name:'Huile de palme rouge', farm:'kindia', cat:'Oils & Pantry', e:'🫙', price:3200, unit:'1 litre', stock:20, organic:false, harvest:'Pressed Sat'},
+  {cc:'gn', id:'gn5', ph:'p1', tag:'Fermes et mûres', name:'Tomates fraîches', farm:'dubreka', cat:'Vegetables', e:'🍅', price:2300, was:2700, unit:'kg', stock:30, organic:true, harvest:'Mon'},
+  {cc:'gn', id:'gn6', ph:'p4', tag:'Jeunes et tendres', name:'Gombo frais', farm:'dubreka', cat:'Vegetables', e:'🫛', price:1900, unit:'kg', stock:20, organic:true, harvest:'Mon'},
+  {cc:'gn', id:'gn7', ph:'p3', tag:'Bien relevé', name:'Piment', farm:'dubreka', cat:'Vegetables', e:'🌶️', price:1500, unit:'500 g', stock:6, organic:true, harvest:'Mon'},
+  {cc:'gn', id:'gn8', ph:'p14', tag:'Sans cailloux', name:'Riz local étuvé', farm:'fouta', cat:'Tubers & Grains', e:'🍚', price:9800, was:10800, unit:'sac de 5 kg', stock:12, organic:true, harvest:'Milled Wed'},
+  {cc:'gn', id:'gn9', tag:'Céréale du Fouta', name:'Fonio', farm:'fouta', cat:'Tubers & Grains', e:'🌾', price:4500, unit:'kg', stock:14, organic:true, harvest:'Milled Wed'},
+  {cc:'gn', id:'gn10', tag:'Du plateau', name:'Pommes de terre du Fouta', farm:'fouta', cat:'Tubers & Grains', e:'🥔', price:2500, unit:'2 kg', stock:20, organic:false, harvest:'Sat'},
+  {cc:'gn', id:'gn11', ph:'p16', tag:'Livré au frais', name:'Poisson frais (bonga)', farm:'boffa', cat:'Fish', e:'🐟', price:4500, unit:'kg', stock:10, organic:false, harvest:'Harvested Thu'},
+  {cc:'gn', id:'gn12', ph:'p17', tag:'Fumé au bois', name:'Poisson fumé', farm:'boffa', cat:'Fish', e:'🐠', price:5500, unit:'lot de 4', stock:5, organic:false, harvest:'Smoked Sat'},
+  /* South Africa */
+  {cc:'za', id:'za1', ph:'x1', tag:'Crisp & sweet', name:'Pink Lady apples', farm:'ceres', cat:'Fruit', e:'🍎', price:3000, was:3500, unit:'1.5 kg bag', stock:30, organic:false, harvest:'Sat'},
+  {cc:'za', id:'za2', ph:'p7', tag:'Easy to peel', name:'Navel oranges', farm:'ceres', cat:'Fruit', e:'🍊', price:2500, unit:'2 kg bag', stock:25, organic:false, harvest:'Sat'},
+  {cc:'za', id:'za3', ph:'x2', tag:'Juicy & soft', name:'Packham pears', farm:'ceres', cat:'Fruit', e:'🍐', price:2800, unit:'1.5 kg bag', stock:15, organic:false, harvest:'Sat'},
+  {cc:'za', id:'za4', ph:'p5', tag:'Cut this morning', name:'Spinach (Swiss chard)', farm:'philippi', cat:'Vegetables', e:'🥬', price:1200, unit:'bunch', stock:20, organic:true, harvest:'Mon'},
+  {cc:'za', id:'za5', ph:'x3', tag:'Sweet & nutty', name:'Butternut squash', farm:'philippi', cat:'Vegetables', e:'🎃', price:1800, unit:'each', stock:25, organic:true, harvest:'Sat'},
+  {cc:'za', id:'za6', ph:'p1', tag:'Vine-ripened', name:'Tomatoes', farm:'philippi', cat:'Vegetables', e:'🍅', price:2400, was:2800, unit:'kg', stock:30, organic:true, harvest:'Mon'},
+  {cc:'za', id:'za7', tag:'Crunchy & sweet', name:'Carrots', farm:'philippi', cat:'Vegetables', e:'🥕', price:1500, unit:'1 kg bag', stock:20, organic:true, harvest:'Mon'},
+  {cc:'za', id:'za8', ph:'p9', tag:'Big brown eggs', name:'Free-range eggs', farm:'swartland', cat:'Eggs & Poultry', e:'🥚', price:6000, was:6800, unit:'tray of 30', stock:16, organic:false, harvest:'Mon'},
+  {cc:'za', id:'za9', ph:'p10', tag:'Pasture-raised', name:'Whole free-range chicken', farm:'swartland', cat:'Eggs & Poultry', e:'🍗', price:11000, unit:'about 1.6 kg', stock:9, organic:false, harvest:'Tue'},
+  {cc:'za', id:'za10', tag:'Raw & unfiltered', name:'Karoo honey', farm:'karoo', cat:'Oils & Pantry', e:'🍯', price:6500, unit:'500 g jar', stock:12, organic:false, harvest:'—'},
+  {cc:'za', id:'za11', tag:'For pap', name:'Stone-ground maize meal', farm:'karoo', cat:'Tubers & Grains', e:'🌽', price:3500, unit:'2.5 kg', stock:18, organic:false, harvest:'Milled Wed'},
+  /* Benin */
+  {cc:'bj', id:'bj1', ph:'p6', tag:'Très sucré', name:'Ananas pain de sucre', farm:'allada', cat:'Fruit', e:'🍍', price:1300, was:1600, unit:'pièce', stock:30, organic:false, harvest:'Sun'},
+  {cc:'bj', id:'bj2', ph:'p7', tag:'Pleines de jus', name:'Oranges', farm:'allada', cat:'Fruit', e:'🍊', price:1800, unit:'10 pièces', stock:20, organic:false, harvest:'Sun'},
+  {cc:'bj', id:'bj3', ph:'p8', tag:'Prête à manger', name:'Papaye mûre', farm:'allada', cat:'Fruit', e:'🍈', price:1600, unit:'pièce', stock:8, organic:false, harvest:'Mon'},
+  {cc:'bj', id:'bj4', ph:'p9', tag:'Gros œufs bruns', name:'Œufs frais', farm:'allada', cat:'Eggs & Poultry', e:'🥚', price:6000, unit:'plateau de 30', stock:12, organic:false, harvest:'Mon'},
+  {cc:'bj', id:'bj5', ph:'p1', tag:'Fermes et mûres', name:'Tomates fraîches', farm:'seme', cat:'Vegetables', e:'🍅', price:2200, was:2600, unit:'kg', stock:25, organic:true, harvest:'Mon'},
+  {cc:'bj', id:'bj6', ph:'p4', tag:'Jeunes et tendres', name:'Gombo', farm:'seme', cat:'Vegetables', e:'🫛', price:1800, unit:'kg', stock:20, organic:true, harvest:'Mon'},
+  {cc:'bj', id:'bj7', ph:'p5', tag:'Pour la sauce', name:'Gboman (légumes-feuilles)', farm:'seme', cat:'Vegetables', e:'🌿', price:700, unit:'botte', stock:25, organic:true, harvest:'Mon'},
+  {cc:'bj', id:'bj8', ph:'p11', tag:'Pour l\'igname pilée', name:'Igname', farm:'borgou', cat:'Tubers & Grains', e:'🍠', price:4000, was:4500, unit:'tubercule moyen', stock:22, organic:false, harvest:'Sat'},
+  {cc:'bj', id:'bj9', ph:'p12', tag:'Croustillant', name:'Gari', farm:'borgou', cat:'Tubers & Grains', e:'🥣', price:2700, unit:'2 kg', stock:18, organic:false, harvest:'Processed Thu'},
+  {cc:'bj', id:'bj10', ph:'p13', tag:'Haricots doux', name:'Haricots', farm:'borgou', cat:'Tubers & Grains', e:'🫘', price:3000, unit:'kg', stock:14, organic:false, harvest:'Dried Wed'},
+  {cc:'bj', id:'bj11', ph:'p16', tag:'Livré au frais', name:'Poisson frais', farm:'grandpopo', cat:'Fish', e:'🐟', price:4600, unit:'kg', stock:10, organic:false, harvest:'Harvested Thu'},
+  {cc:'bj', id:'bj12', ph:'p17', tag:'Fumé au feu de bois', name:'Poisson fumé', farm:'grandpopo', cat:'Fish', e:'🐠', price:5800, unit:'lot de 4', stock:5, organic:false, harvest:'Smoked Sat'},
+  /* Cameroon */
+  {cc:'cm', id:'cm1', ph:'x8', tag:'Pour le plantain frit', name:'Plantain', farm:'njombe', cat:'Fruit', e:'🍌', price:2500, was:3000, unit:'régime de 6', stock:20, organic:false, harvest:'Sat'},
+  {cc:'cm', id:'cm2', ph:'p6', tag:'Doux et juteux', name:'Ananas', farm:'njombe', cat:'Fruit', e:'🍍', price:1400, unit:'pièce', stock:25, organic:false, harvest:'Sun'},
+  {cc:'cm', id:'cm3', ph:'p8', tag:'Prête à manger', name:'Papaye', farm:'njombe', cat:'Fruit', e:'🍈', price:1700, unit:'pièce', stock:10, organic:false, harvest:'Mon'},
+  {cc:'cm', id:'cm4', ph:'p15', tag:'Pressée en petits lots', name:'Huile de palme rouge', farm:'njombe', cat:'Oils & Pantry', e:'🫙', price:3300, unit:'1 litre', stock:20, organic:false, harvest:'Pressed Sat'},
+  {cc:'cm', id:'cm5', ph:'p1', tag:'Fermes et mûres', name:'Tomates', farm:'foumbot', cat:'Vegetables', e:'🍅', price:2000, was:2400, unit:'kg', stock:30, organic:true, harvest:'Mon'},
+  {cc:'cm', id:'cm6', tag:'Croquantes', name:'Carottes', farm:'foumbot', cat:'Vegetables', e:'🥕', price:1500, unit:'kg', stock:20, organic:true, harvest:'Mon'},
+  {cc:'cm', id:'cm7', tag:'Du plateau', name:'Pommes de terre', farm:'foumbot', cat:'Tubers & Grains', e:'🥔', price:2200, unit:'2 kg', stock:25, organic:false, harvest:'Sat'},
+  {cc:'cm', id:'cm8', ph:'p3', tag:'Bien relevé', name:'Piment', farm:'foumbot', cat:'Vegetables', e:'🌶️', price:1500, unit:'500 g', stock:6, organic:true, harvest:'Mon'},
+  {cc:'cm', id:'cm9', ph:'p9', tag:'Gros œufs bruns', name:'Œufs frais', farm:'bafoussam', cat:'Eggs & Poultry', e:'🥚', price:6000, was:6600, unit:'plateau de 30', stock:16, organic:false, harvest:'Mon'},
+  {cc:'cm', id:'cm10', ph:'p10', tag:'Élevé en plein air', name:'Poulet fermier', farm:'bafoussam', cat:'Eggs & Poultry', e:'🍗', price:11500, unit:'environ 1,8 kg', stock:8, organic:false, harvest:'Tue'},
+  {cc:'cm', id:'cm11', ph:'p16', tag:'Livré au frais', name:'Poisson frais (bar)', farm:'kribi', cat:'Fish', e:'🐟', price:5000, unit:'kg', stock:10, organic:false, harvest:'Harvested Thu'},
+  {cc:'cm', id:'cm12', ph:'p17', tag:'Fumé sur place', name:'Poisson fumé', farm:'kribi', cat:'Fish', e:'🐠', price:6000, unit:'lot de 4', stock:5, organic:false, harvest:'Smoked Sat'},
 ];
 const CATS = ['All','Vegetables','Fruit','Tubers & Grains','Eggs & Poultry','Fish','Oils & Pantry'];
 const CAT_TINT = {'Vegetables':'t-veg','Fruit':'t-fruit','Tubers & Grains':'t-bakery','Eggs & Poultry':'t-honey','Fish':'t-dairy','Oils & Pantry':'t-meat'};
@@ -605,10 +717,10 @@ const PROBLEMS = [
 ];
 
 /* Product photos: openly licensed images from Wikimedia Commons */
-const PHOTOS = {"p1": {"f": "p1.jpg", "t": "Roma tomatoes (509115549).jpg", "u": "https://commons.wikimedia.org/wiki/File:Roma_tomatoes_(509115549).jpg", "l": "CC BY-SA 2.0", "a": "Simon Law from Montréal, QC, Canada"}, "p2": {"f": "p2.jpg", "t": "Ugu leafs at Bakin Dogo Market, Kaduna North 01.jpg", "u": "https://commons.wikimedia.org/wiki/File:Ugu_leafs_at_Bakin_Dogo_Market,_Kaduna_North_01.jpg", "l": "CC BY-SA 4.0", "a": "Samsule2"}, "p3": {"f": "p3.jpg", "t": "Scotch bonnet chili pepper.jpg", "u": "https://commons.wikimedia.org/wiki/File:Scotch_bonnet_chili_pepper.jpg", "l": "CC BY-SA 4.0", "a": "Temaciejewski"}, "p4": {"f": "p4.jpg", "t": "Fresh okra (1).jpg", "u": "https://commons.wikimedia.org/wiki/File:Fresh_okra_(1).jpg", "l": "CC0", "a": "Fumikas Sagisavas"}, "p5": {"f": "p5.jpg", "t": "Efo Tete (Amaranthus Hybridus).jpg", "u": "https://commons.wikimedia.org/wiki/File:Efo_Tete_(Amaranthus_Hybridus).jpg", "l": "CC BY-SA 4.0", "a": "Ei'eke"}, "p6": {"f": "p6.jpg", "t": "Fresh Pineapples on Display.jpg", "u": "https://commons.wikimedia.org/wiki/File:Fresh_Pineapples_on_Display.jpg", "l": "CC BY-SA 4.0", "a": "PAULIX04"}, "p7": {"f": "p7.jpg", "t": "Vietnam 08 - 163 - oranges and fruit at the market (3187498170).jpg", "u": "https://commons.wikimedia.org/wiki/File:Vietnam_08_-_163_-_oranges_and_fruit_at_the_market_(3187498170).jpg", "l": "CC BY 2.0", "a": "McKay Savage from London, UK"}, "p8": {"f": "p8.jpg", "t": "Papaya half.jpg", "u": "https://commons.wikimedia.org/wiki/File:Papaya_half.jpg", "l": "CC BY-SA 4.0", "a": "OKJaguar"}, "p9": {"f": "p9.jpg", "t": "Chicken eggs in tray.jpg", "u": "https://commons.wikimedia.org/wiki/File:Chicken_eggs_in_tray.jpg", "l": "CC BY-SA 4.0", "a": "Maksym Kozlenko"}, "p10": {"f": "p10.jpg", "t": "Chickens in market.jpg", "u": "https://commons.wikimedia.org/wiki/File:Chickens_in_market.jpg", "l": "CC BY-SA 3.0", "a": "Tomás Castelazo"}, "p11": {"f": "p11.jpg", "t": "Tubers of Yam on Display After Harvest.jpg", "u": "https://commons.wikimedia.org/wiki/File:Tubers_of_Yam_on_Display_After_Harvest.jpg", "l": "CC BY-SA 4.0", "a": "Airypedia"}, "p12": {"f": "p12.jpg", "t": "Cassava Flakes (garri).jpg", "u": "https://commons.wikimedia.org/wiki/File:Cassava_Flakes_(garri).jpg", "l": "CC BY-SA 4.0", "a": "Zeerun"}, "p13": {"f": "p13.jpg", "t": "Brown Beans at Bakin Dogo Market Kaduna North.jpg", "u": "https://commons.wikimedia.org/wiki/File:Brown_Beans_at_Bakin_Dogo_Market_Kaduna_North.jpg", "l": "CC BY-SA 4.0", "a": "JoabJacob"}, "p14": {"f": "p14.jpg", "t": "Tricolor brown rice.jpg", "u": "https://commons.wikimedia.org/wiki/File:Tricolor_brown_rice.jpg", "l": "CC0", "a": "Fumikas Sagisavas"}, "p15": {"f": "p15.jpg", "t": "Palm Oil 0.jpg", "u": "https://commons.wikimedia.org/wiki/File:Palm_Oil_0.jpg", "l": "CC BY-SA 4.0", "a": "Amuzujoe"}, "p16": {"f": "p16.jpg", "t": "Gafftopsail catfish ( Bagre marinus).jpg", "u": "https://commons.wikimedia.org/wiki/File:Gafftopsail_catfish_(_Bagre_marinus).jpg", "l": "CC0", "a": "Sannidhishetty"}, "p17": {"f": "p17.jpg", "t": "Texture de poisson fumé au bénin.jpg", "u": "https://commons.wikimedia.org/wiki/File:Texture_de_poisson_fum%C3%A9_au_b%C3%A9nin.jpg", "l": "Public domain", "a": "Adoscam"}};
+const PHOTOS = {"p1": {"f": "p1.jpg", "t": "Roma tomatoes (509115549).jpg", "u": "https://commons.wikimedia.org/wiki/File:Roma_tomatoes_(509115549).jpg", "l": "CC BY-SA 2.0", "a": "Simon Law from Montréal, QC, Canada"}, "p2": {"f": "p2.jpg", "t": "Ugu leafs at Bakin Dogo Market, Kaduna North 01.jpg", "u": "https://commons.wikimedia.org/wiki/File:Ugu_leafs_at_Bakin_Dogo_Market,_Kaduna_North_01.jpg", "l": "CC BY-SA 4.0", "a": "Samsule2"}, "p3": {"f": "p3.jpg", "t": "Scotch bonnet chili pepper.jpg", "u": "https://commons.wikimedia.org/wiki/File:Scotch_bonnet_chili_pepper.jpg", "l": "CC BY-SA 4.0", "a": "Temaciejewski"}, "p4": {"f": "p4.jpg", "t": "Fresh okra (1).jpg", "u": "https://commons.wikimedia.org/wiki/File:Fresh_okra_(1).jpg", "l": "CC0", "a": "Fumikas Sagisavas"}, "p5": {"f": "p5.jpg", "t": "Efo Tete (Amaranthus Hybridus).jpg", "u": "https://commons.wikimedia.org/wiki/File:Efo_Tete_(Amaranthus_Hybridus).jpg", "l": "CC BY-SA 4.0", "a": "Ei'eke"}, "p6": {"f": "p6.jpg", "t": "Fresh Pineapples on Display.jpg", "u": "https://commons.wikimedia.org/wiki/File:Fresh_Pineapples_on_Display.jpg", "l": "CC BY-SA 4.0", "a": "PAULIX04"}, "p7": {"f": "p7.jpg", "t": "Vietnam 08 - 163 - oranges and fruit at the market (3187498170).jpg", "u": "https://commons.wikimedia.org/wiki/File:Vietnam_08_-_163_-_oranges_and_fruit_at_the_market_(3187498170).jpg", "l": "CC BY 2.0", "a": "McKay Savage from London, UK"}, "p8": {"f": "p8.jpg", "t": "Papaya half.jpg", "u": "https://commons.wikimedia.org/wiki/File:Papaya_half.jpg", "l": "CC BY-SA 4.0", "a": "OKJaguar"}, "p9": {"f": "p9.jpg", "t": "Chicken eggs in tray.jpg", "u": "https://commons.wikimedia.org/wiki/File:Chicken_eggs_in_tray.jpg", "l": "CC BY-SA 4.0", "a": "Maksym Kozlenko"}, "p10": {"f": "p10.jpg", "t": "Chickens in market.jpg", "u": "https://commons.wikimedia.org/wiki/File:Chickens_in_market.jpg", "l": "CC BY-SA 3.0", "a": "Tomás Castelazo"}, "p11": {"f": "p11.jpg", "t": "Tubers of Yam on Display After Harvest.jpg", "u": "https://commons.wikimedia.org/wiki/File:Tubers_of_Yam_on_Display_After_Harvest.jpg", "l": "CC BY-SA 4.0", "a": "Airypedia"}, "p12": {"f": "p12.jpg", "t": "Cassava Flakes (garri).jpg", "u": "https://commons.wikimedia.org/wiki/File:Cassava_Flakes_(garri).jpg", "l": "CC BY-SA 4.0", "a": "Zeerun"}, "p13": {"f": "p13.jpg", "t": "Brown Beans at Bakin Dogo Market Kaduna North.jpg", "u": "https://commons.wikimedia.org/wiki/File:Brown_Beans_at_Bakin_Dogo_Market_Kaduna_North.jpg", "l": "CC BY-SA 4.0", "a": "JoabJacob"}, "p14": {"f": "p14.jpg", "t": "Tricolor brown rice.jpg", "u": "https://commons.wikimedia.org/wiki/File:Tricolor_brown_rice.jpg", "l": "CC0", "a": "Fumikas Sagisavas"}, "p15": {"f": "p15.jpg", "t": "Palm Oil 0.jpg", "u": "https://commons.wikimedia.org/wiki/File:Palm_Oil_0.jpg", "l": "CC BY-SA 4.0", "a": "Amuzujoe"}, "p16": {"f": "p16.jpg", "t": "Gafftopsail catfish ( Bagre marinus).jpg", "u": "https://commons.wikimedia.org/wiki/File:Gafftopsail_catfish_(_Bagre_marinus).jpg", "l": "CC0", "a": "Sannidhishetty"}, "p17": {"f": "p17.jpg", "t": "Texture de poisson fumé au bénin.jpg", "u": "https://commons.wikimedia.org/wiki/File:Texture_de_poisson_fum%C3%A9_au_b%C3%A9nin.jpg", "l": "Public domain", "a": "Adoscam"}, "x2": {"f": "x2.jpg", "t": "Four pears.jpg", "u": "https://commons.wikimedia.org/wiki/File:Four_pears.jpg", "l": "CC BY-SA 4.0", "a": "Rhododendrites"}, "x3": {"f": "x3.jpg", "t": "Cucurbita moschata Butternut 2012 G2.jpg", "u": "https://commons.wikimedia.org/wiki/File:Cucurbita_moschata_Butternut_2012_G2.jpg", "l": "Public domain", "a": "George Chernilevsky"}, "x7": {"f": "x7.jpg", "t": "African Garden Egg Plant.jpg", "u": "https://commons.wikimedia.org/wiki/File:African_Garden_Egg_Plant.jpg", "l": "CC BY-SA 4.0", "a": "Mr. Snatch"}, "x9": {"f": "x9.jpg", "t": "Mangos - single and halved.jpg", "u": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg", "l": "CC BY-SA 4.0", "a": "Ivar Leidus"}, "x1": {"f": "x1.jpg", "t": "Red Apple.jpg", "u": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg", "l": "CC BY 2.0", "a": "Abhijit Tembhekar from Mumbai, India"}, "x8": {"f": "x8.jpg", "t": "An entire cluster of plantains.jpg", "u": "https://commons.wikimedia.org/wiki/File:An_entire_cluster_of_plantains.jpg", "l": "CC BY-SA 3.0", "a": "Thamizhpparithi Maari"}};
 const PHOTO_POS = {p6:'center 35%', p11:'center 40%'};
-function photo(p, cls){ const ph = PHOTOS[p.id]; if(!ph) return p.e;
-  return `<img src="img/${ph.f}" alt="${esc(p.name)}" loading="lazy" ${cls ? `class="${cls}"` : ''} style="object-position:${PHOTO_POS[p.id] || 'center'}" onerror="this.replaceWith(document.createTextNode('${p.e}'))">`; }
+function photo(p, cls){ const ph = PHOTOS[p.ph || p.id]; if(!ph) return p.e;
+  return `<img src="img/${ph.f}" alt="${esc(p.name)}" loading="lazy" ${cls ? `class="${cls}"` : ''} style="object-position:${PHOTO_POS[p.ph || p.id] || 'center'}" onerror="this.replaceWith(document.createTextNode('${p.e}'))">`; }
 
 /* ---------- Countries, flags and languages ---------- */
 const COUNTRIES = [
@@ -692,7 +804,7 @@ const I18N = {
     about_v1_t:'Fair pay for farmers', about_v1:'Farmers keep 85% of each sale and are paid every week.',
     about_v2_t:'Fresher food', about_v2:'Produce is harvested the day before delivery and packed with your name on it.',
     about_v3_t:'Less waste', about_v3:'Surplus harvests find buyers instead of rotting in the field or at the market.',
-    about_where:'Where we are growing', about_hq:'Headquarters · delivering now', about_soon:'Launching soon',
+    about_where:'Where we are growing', about_hq:'Headquarters · delivering now', about_soon:'Launching soon', about_farms:'{n} partner farms · delivering now', basket_reset:'Your basket was emptied: farms only deliver in their own country.',
     contact_h1:'We are here to help', contact_sub:'Questions about an order, selling your harvest or working with us? Send a message and we reply within one working day.',
     cf_name:'Your name', cf_email:'Email', cf_topic:'Topic', cf_msg:'Message', cf_send:'Send message',
     cf_t1:'Help with an order', cf_t2:'Selling on Farm Surplus', cf_t3:'Partnerships', cf_t4:'Something else',
@@ -751,7 +863,7 @@ const I18N = {
     about_v1_t:'Un revenu juste', about_v1:'Les agriculteurs gardent 85 % de chaque vente et sont payés chaque semaine.',
     about_v2_t:'Plus de fraîcheur', about_v2:'Les produits sont récoltés la veille de la livraison et emballés à votre nom.',
     about_v3_t:'Moins de gaspillage', about_v3:'Les surplus de récolte trouvent preneur au lieu de pourrir au champ ou au marché.',
-    about_where:'Où nous nous développons', about_hq:'Siège · livraisons en cours', about_soon:'Bientôt disponible',
+    about_where:'Où nous nous développons', about_hq:'Siège · livraisons en cours', about_soon:'Bientôt disponible', about_farms:'{n} fermes partenaires · livraisons en cours', basket_reset:'Votre panier a été vidé : les fermes ne livrent que dans leur pays.',
     contact_h1:'Nous sommes là pour vous aider', contact_sub:'Une question sur une commande, la vente de votre récolte ou un partenariat ? Écrivez-nous, nous répondons sous un jour ouvré.',
     cf_name:'Votre nom', cf_email:'E-mail', cf_topic:'Sujet', cf_msg:'Message', cf_send:'Envoyer',
     cf_t1:'Aide pour une commande', cf_t2:'Vendre sur Farm Surplus', cf_t3:'Partenariats', cf_t4:'Autre chose',
@@ -785,10 +897,12 @@ function africaHTML(){
 }
 function setCountry(code){
   const co = COUNTRIES.find(x => x.code === code); if(!co) return;
-  S.country = code; S.lang = co.lang; applyCurrency();
+  const hadItems = Object.keys(S.cart).length > 0;
+  S.country = code; S.lang = co.lang; S.slide = 0; S.cat = 'All'; S.q = ''; applyCurrency();
+  S.cart = S.auth ? demoCart() : {};
   try{ localStorage.setItem('fs-country', code); }catch(e){}
   renderView(); overlays();
-  toast(`${cname(co)} · ${I18N[co.lang].lang_name} · ${CURRENCIES[code].code}`);
+  toast(`${cname(co)} · ${I18N[co.lang].lang_name} · ${CURRENCIES[code].code}` + (hadItems && !S.auth ? ' · ' + t('basket_reset') : ''));
 }
 
 /* ---------- State ---------- */
@@ -804,6 +918,11 @@ const fmtShort = n => { const k = cur(); const s = new Intl.NumberFormat(k.loc, 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P = id => PRODUCTS.find(p => p.id === id);
 const F = id => FARMS.find(f => f.id === id);
+const farmsHere = () => FARMS.filter(f => f.cc === S.country);
+const productsHere = () => PRODUCTS.filter(p => (F(p.farm) || {}).cc === S.country);
+const DEMO_ADDR = {ng:'14 Admiralty Way, Lekki Phase 1, Lagos', gh:'12 Oxford Street, Osu, Accra', gn:'Avenue de la République, Kaloum, Conakry', za:'45 Long Street, Cape Town', bj:'Rue 12.150, Cadjèhoun, Cotonou', cm:'Rue Joss, Bonanjo, Douala'};
+const myAddress = () => DEMO_ADDR[S.country] || ME.address;
+function demoCart(){ const ps = productsHere().filter(p => p.stock > 0).slice(0, 3); return Object.fromEntries(ps.map((p, i) => [p.id, i === 2 ? 1 : 2])); }
 const slotLabel = id => { const s = SLOTS.find(x => x.id === id) || {when:'Fri, Nov 13 · 4–8 pm', fr:['Ven. 13 nov. · 16 h–20 h']}; return S.lang === 'fr' && s.fr ? s.fr[0] : s.when; };
 
 function toast(msg){
@@ -859,7 +978,7 @@ function productCard(p){
   </article>`;
 }
 function filteredProducts(){
-  let list = PRODUCTS.filter(p =>
+  let list = productsHere().filter(p =>
     (S.cat === 'All' || p.cat === S.cat) &&
     (!S.organic || p.organic) &&
     (!S.q || (p.name + ' ' + F(p.farm).name + ' ' + p.cat).toLowerCase().includes(S.q.toLowerCase())));
@@ -871,7 +990,7 @@ function filteredProducts(){
 function renderGrid(){
   const filtering = !!(S.q || S.cat !== 'All' || S.organic);
   const d = $('#deals-grid');
-  if(d){ d.hidden = filtering; d.innerHTML = filtering ? '' : PRODUCTS.filter(p => p.was).map(productCard).join(''); }
+  if(d){ d.hidden = filtering; d.innerHTML = filtering ? '' : productsHere().filter(p => p.was).map(productCard).join(''); }
   const tr = window.t || t, ti = $('#store-title');
   if(ti) ti.textContent = !filtering ? tr('deals') : S.q ? `${tr('results_for')} “${S.q}”` : S.cat !== 'All' ? tc(S.cat) : tr('organic_produce');
   const ah = $('#all-head'); if(ah) ah.hidden = filtering;
@@ -891,13 +1010,11 @@ function farmCard(f, wide){
       ${wide ? `<p class="farm-story">${esc(f.story)}</p><div class="pill-row">${f.practices.map(x => `<span class="pill">${esc(x)}</span>`).join('')}</div>` : ''}
     </div></button>`;
 }
-const SLIDES = [
-  {p:'p1', eb:'Ikorodu, Lagos', bg:'var(--b1)', l:'🍅', r:'🍅'},
-  {p:'p14', eb:'Ofada, Ogun', bg:'var(--b2)', l:'🌾', r:'🍚'},
-  {p:'p6', eb:'Epe, Lagos', bg:'var(--b3)', l:'🍍', r:'🍍'},
-];
+const BANNER_BG = ['var(--b1)', 'var(--b2)', 'var(--b3)'];
+const slides = () => productsHere().filter(p => p.was).slice(0, 3).map((p, i) => ({p:p.id, eb:F(p.farm).place, bg:BANNER_BG[i % 3], r:p.e}));
 function bannerHTML(){
-  const sl = SLIDES[S.slide], p = P(sl.p);
+  const ss = slides(); if(!ss.length) return ''; if(S.slide >= ss.length) S.slide = 0;
+  const sl = ss[S.slide], p = P(sl.p);
   return `<div class="slide" style="background:radial-gradient(circle at 50% 35%, rgba(255,255,255,.14), transparent 62%), ${sl.bg}">
       <div class="art">${photo(p, 'art-img')}</div>
       <div class="txt" aria-live="polite">
@@ -910,7 +1027,7 @@ function bannerHTML(){
     </div>
     <button class="car-arrow prev" data-action="slide" data-n="-1" aria-label="Previous deal">‹</button>
     <button class="car-arrow next" data-action="slide" data-n="1" aria-label="Next deal">›</button>
-    <div class="dots">${SLIDES.map((_, i) => `<button data-action="slide-go" data-n="${i}" aria-label="Show deal ${i + 1}" aria-current="${i === S.slide}"></button>`).join('')}</div>`;
+    <div class="dots">${ss.map((_, i) => `<button data-action="slide-go" data-n="${i}" aria-label="Show deal ${i + 1}" aria-current="${i === S.slide}"></button>`).join('')}</div>`;
 }
 function viewShop(){
   return `
@@ -948,7 +1065,7 @@ function viewShop(){
     </section>
     <section class="section">
       <div class="section-head"><h2>${t('meet_farms')}</h2><button class="farmlink" data-action="nav" data-tab="farms">${t('see_farms')}</button></div>
-      <div class="farm-row">${FARMS.map(f => farmCard(f)).join('')}</div>
+      <div class="farm-row">${farmsHere().map(f => farmCard(f)).join('')}</div>
     </section>
   </div>`;
 }
@@ -958,7 +1075,7 @@ function viewAbout(){
   return `<div class="dash-head"><div><div class="eyebrow">${t('nav_about')}</div><h1>${t('about_h1')}</h1></div></div>
   <section class="section about-lead"><p>${t('about_p1')}</p><p>${t('about_p2')}</p></section>
   <section class="section how">${val('about_v1')}${val('about_v2')}${val('about_v3')}</section>
-  <section class="section"><div class="panel"><h2>${t('about_where')}</h2><div class="where">${COUNTRIES.map(co => `<div class="where-row"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true">${FLAGS[co.code]}</svg></span><b>${esc(cname(co))}</b><span class="hint">${co.code === 'ng' ? t('about_hq') : t('about_soon')}</span></div>`).join('')}</div></div></section>`;
+  <section class="section"><div class="panel"><h2>${t('about_where')}</h2><div class="where">${COUNTRIES.map(co => `<div class="where-row"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true">${FLAGS[co.code]}</svg></span><b>${esc(cname(co))}</b><span class="hint">${co.code === 'ng' ? t('about_hq') : t('about_farms', {n:FARMS.filter(f => f.cc === co.code).length})}</span></div>`).join('')}</div></div></section>`;
 }
 function viewContact(){
   return `<div class="dash-head"><div><div class="eyebrow">${t('nav_contact')}</div><h1>${t('contact_h1')}</h1><p class="hint" style="margin-top:8px;max-width:60ch">${t('contact_sub')}</p></div></div>
@@ -1045,7 +1162,7 @@ function viewHow(){
 }
 function viewFarms(){
   return `<div class="dash-head"><div><div class="eyebrow">Our farmers</div><h1>Every farm is visited and approved by our team</h1></div></div>
-  <section class="section" style="margin-top:20px"><div class="farm-grid">${FARMS.map(f => farmCard(f, true)).join('')}</div></section>`;
+  <section class="section" style="margin-top:20px"><div class="farm-grid">${farmsHere().map(f => farmCard(f, true)).join('')}</div></section>`;
 }
 function tracker(status){
   return `<div class="track" aria-label="Order progress: ${STEPS[status]}">${STEPS.map((s,i) => {
@@ -1179,7 +1296,7 @@ function renderSheet(){
             <input type="radio" name="slot" id="slot-${s.id}" value="${s.id}" ${S.slot === s.id ? 'checked' : ''} ${s.open ? '' : 'disabled'}>
             <span><span class="when">${S.lang === 'fr' && s.fr ? s.fr[0] : s.when}</span><br><span class="note">${S.lang === 'fr' && s.fr ? s.fr[1] : s.note}</span></span>
           </label>`).join('')}</div>
-        <div class="hint">${t('to')} ${esc(ME.address)}</div>
+        <div class="hint">${t('to')} ${esc(myAddress())}</div>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px">
         <h3 style="font-size:16px">${t('payment')}</h3>
@@ -1329,7 +1446,7 @@ function renderView(){
     html = `<div class="wrap">${viewFarmer()}</div>`;
   }
   html += `<p class="demo-note wrap">${t('demo_note')}</p>`;
-  html += `<details class="credits wrap"><summary>${t('credits')}</summary><ul>${Object.entries(PHOTOS).map(([k, ph]) => `<li>${esc(P(k) ? P(k).name : k)}: <a href="${esc(ph.u)}" target="_blank" rel="noopener">${esc(ph.t)}</a> by ${esc(ph.a)}, ${esc(ph.l)}, via Wikimedia Commons</li>`).join('')}</ul></details>`;
+  html += `<details class="credits wrap"><summary>${t('credits')}</summary><ul>${Object.entries(PHOTOS).map(([k, ph]) => `<li>${esc((P(k) || PRODUCTS.find(p => p.ph === k) || {name:k}).name)}: <a href="${esc(ph.u)}" target="_blank" rel="noopener">${esc(ph.t)}</a> by ${esc(ph.a)}, ${esc(ph.l)}, via Wikimedia Commons</li>`).join('')}</ul></details>`;
   app.innerHTML = html;
   renderGrid();
   updateBadge();
@@ -1398,7 +1515,7 @@ document.addEventListener('click', e => {
     case 'login': toast(`Signed in as ${ME.name} (demo account)`); break;
     case 'farmer-tip': toast('Coming soon in the full app'); break;
     case 'toggle-cats': { S.catsOpen = !S.catsOpen; a.setAttribute('aria-expanded', S.catsOpen); const p = $('#cat-panel'); if(p) p.hidden = !S.catsOpen; break; }
-    case 'slide': S.slide = (S.slide + (+a.dataset.n) + SLIDES.length) % SLIDES.length; S.manual = Date.now(); $('#banner').innerHTML = bannerHTML(); break;
+    case 'slide': S.slide = (S.slide + (+a.dataset.n) + slides().length) % slides().length; S.manual = Date.now(); $('#banner').innerHTML = bannerHTML(); break;
     case 'slide-go': S.slide = +a.dataset.n; S.manual = Date.now(); $('#banner').innerHTML = bannerHTML(); break;
     case 'add-banner': setQty(id, (S.cart[id] || 0) + 1); toast(t('added', {p:P(id).name})); break;
     case 'open-cart': S.sheet = 'cart'; overlays(); break;
@@ -1451,7 +1568,7 @@ document.addEventListener('submit', e => {
     const u = $('#si-user').value.trim().toLowerCase(), pw = $('#si-pass').value;
     if(u === 'demo' && pw === 'demo'){
       S.auth = true; S.modal = null;
-      Object.entries(DEMO_CART).forEach(([id, q]) => { const p = P(id); if(p && p.stock > 0) S.cart[id] = Math.min(p.stock, (S.cart[id] || 0) + q); });
+      Object.entries(demoCart()).forEach(([id, q]) => { const p = P(id); if(p && p.stock > 0) S.cart[id] = Math.min(p.stock, (S.cart[id] || 0) + q); });
       try{ sessionStorage.setItem('fs-auth', '1'); }catch(e){}
       const after = S.after; S.after = null;
       if(S.siRole === 'farmer'){ setRole('farmer'); }
@@ -1501,7 +1618,7 @@ S.cart = {};
 try{ const sc = localStorage.getItem('fs-country'), co = COUNTRIES.find(x => x.code === sc); if(co){ S.country = sc; S.lang = co.lang; } }catch(e){}
 applyCurrency();
 try{ S.auth = sessionStorage.getItem('fs-auth') === '1'; }catch(e){ S.auth = false; }
-if(S.auth) S.cart = {...DEMO_CART};
+if(S.auth) S.cart = demoCart();
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if(['shop','farmer'].includes(h) && h !== S.role) setRole(h); });
 renderView();
 try{ const ref = new URLSearchParams(location.search).get('ref'); if(ref && /^[A-Z0-9-]{4,20}$/i.test(ref)) setTimeout(() => toast(t('rf_welcome', {g:fmt(conv(2000)), code:ref.toUpperCase()})), 600); }catch(e){}
@@ -1510,7 +1627,7 @@ try{
     setInterval(() => {
       const b = $('#banner');
       if(!b || document.hidden || b.matches(':hover') || b.contains(document.activeElement) || Date.now() - (S.manual || 0) < 10000) return;
-      S.slide = (S.slide + 1) % SLIDES.length; b.innerHTML = bannerHTML();
+      S.slide = (S.slide + 1) % slides().length; b.innerHTML = bannerHTML();
     }, 6000);
   }
 }catch(e){}
