@@ -1,6 +1,6 @@
-# Farm Express (prototype)
+# Farm Surplus (prototype)
 
-Clickable prototype of Farm Express, a Lagos-based marketplace that connects customers directly to Nigerian farmers, with home delivery.
+Clickable prototype of Farm Surplus, a marketplace that connects customers directly to African farmers, with home delivery. The flags in the header switch between English (Nigeria, Ghana, South Africa) and French (Guinea, Benin, Cameroon).
 
 - `index.html`: the customer and farmer app
 - `ops/index.html`: the admin operations console (orders, delivery routes, farmer approvals, refunds)

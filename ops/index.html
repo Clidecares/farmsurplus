@@ -1,9 +1,10 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <style>html,body{margin:0}img{max-width:100%}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Farm Express Ops</title>
+<title>Farm Surplus Ops</title>
+<meta name="claude:search" content="Prototype operations console for Farm Surplus, a farm-to-door grocery marketplace. Staff review farmer applications, track every customer order through packing and delivery, run driver routes on a simple map and issue refunds. Dark green admin dashboard with figure tiles, tables and a route list, on sample data.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -473,12 +474,12 @@ const ME = {name:'Tolu', address:'14 Admiralty Way, Lekki Phase 1, Lagos', zone:
 
 /* Shared orders across roles */
 let ORDERS = [
-  {id:'FE-10482', customer:'Tolu (you)', mine:true, address:ME.address, slot:'tue-pm', status:1, items:[['p2',2],['p9',1],['p11',2],['p6',2]], placed:'Sat, Nov 14'},
-  {id:'FE-10391', customer:'Tolu (you)', mine:true, address:ME.address, slot:'past', status:4, items:[['p1',2],['p14',1],['p16',1],['p7',1]], placed:'Wed, Nov 11', delivered:'Fri, Nov 13, 5:42 pm', rating:0},
-  {id:'FE-10475', customer:'Chiamaka O.', address:'23 Awolowo Rd, Ikoyi', slot:'fri-pm', status:1, items:[['p1',2],['p4',1],['p3',1]]},
-  {id:'FE-10477', customer:'Tunde A.', address:'5 Adeola Odeku St, Victoria Island', slot:'fri-pm', status:1, items:[['p2',3],['p1',1],['p6',1]]},
-  {id:'FE-10479', customer:'Ngozi & Emeka E.', address:'17 Bourdillon Rd, Ikoyi', slot:'fri-pm', status:1, items:[['p4',1],['p14',1]]},
-  {id:'FE-10480', customer:'Fatima B.', address:'8 Fola Osibo Rd, Lekki Phase 1', slot:'fri-pm', status:1, items:[['p3',1],['p2',1],['p9',1]]},
+  {id:'FS-10482', customer:'Tolu (you)', mine:true, address:ME.address, slot:'tue-pm', status:1, items:[['p2',2],['p9',1],['p11',2],['p6',2]], placed:'Sat, Nov 14'},
+  {id:'FS-10391', customer:'Tolu (you)', mine:true, address:ME.address, slot:'past', status:4, items:[['p1',2],['p14',1],['p16',1],['p7',1]], placed:'Wed, Nov 11', delivered:'Fri, Nov 13, 5:42 pm', rating:0},
+  {id:'FS-10475', customer:'Chiamaka O.', address:'23 Awolowo Rd, Ikoyi', slot:'fri-pm', status:1, items:[['p1',2],['p4',1],['p3',1]]},
+  {id:'FS-10477', customer:'Tunde A.', address:'5 Adeola Odeku St, Victoria Island', slot:'fri-pm', status:1, items:[['p2',3],['p1',1],['p6',1]]},
+  {id:'FS-10479', customer:'Ngozi & Emeka E.', address:'17 Bourdillon Rd, Ikoyi', slot:'fri-pm', status:1, items:[['p4',1],['p14',1]]},
+  {id:'FS-10480', customer:'Fatima B.', address:'8 Fola Osibo Rd, Lekki Phase 1', slot:'fri-pm', status:1, items:[['p3',1],['p2',1],['p9',1]]},
 ];
 
 const DRIVER_STOPS = [
@@ -503,8 +504,8 @@ const ZONES = [
   {zone:'Zone D · Abuja', codes:'Wuse, Maitama, Garki', days:'Waitlist · 210 sign-ups', perRoute:0, state:'wait'},
 ];
 const PROBLEMS = [
-  {id:'r1', order:'FE-10322', who:'Seun K.', issue:'3 eggs cracked in the crate', amount:650, status:'open'},
-  {id:'r2', order:'FE-10356', who:'Aisha M.', issue:'Ofada rice bag missing from the delivery', amount:11500, status:'open'},
+  {id:'r1', order:'FS-10322', who:'Seun K.', issue:'3 eggs cracked in the crate', amount:650, status:'open'},
+  {id:'r2', order:'FS-10356', who:'Aisha M.', issue:'Ofada rice bag missing from the delivery', amount:11500, status:'open'},
 ];
 
 /* Product photos: openly licensed images from Wikimedia Commons */
@@ -737,7 +738,7 @@ function renderModal(){
       <div class="modal-cover t-veg">
         <button class="icon-btn" data-action="close-all" aria-label="Close">✕</button>
         <h2>Delivery check</h2>
-        <p>Type your area to see if Farm Express delivers there.</p>
+        <p>Type your area to see if Farm Surplus delivers there.</p>
       </div>
       <div class="modal-body">
         <form id="check-form" class="form" autocomplete="off">
@@ -863,7 +864,7 @@ function viewFarmer(){
     <div class="tiles">
       <div class="tile feature"><span class="k">Your payout this week</span><span class="v num">${fmt(weekSales - fee)}</span><span class="d">Paid to your bank on Monday</span></div>
       <div class="tile"><span class="k">Sales this week</span><span class="v num">${fmt(weekSales)}</span><span class="d">▲ ${Math.round((weekSales/161000 - 1)*100)}% vs last week</span></div>
-      <div class="tile"><span class="k">Farm Express fee (15%)</span><span class="v num">${fmt(fee)}</span><span class="d" style="color:var(--muted)">Includes payments and delivery</span></div>
+      <div class="tile"><span class="k">Farm Surplus fee (15%)</span><span class="v num">${fmt(fee)}</span><span class="d" style="color:var(--muted)">Includes payments and delivery</span></div>
       <div class="tile"><span class="k">Orders to pack</span><span class="v num">${orders.length - packedCount}</span><span class="d" style="color:var(--muted)">${packedCount} of ${orders.length} packed</span></div>
     </div>
   </section>
@@ -1019,7 +1020,7 @@ const LEAF = `<svg viewBox="0 0 24 24" fill="none"><path d="M12 21V11" stroke="#
 const ATABS = [['overview','Overview'],['orders','All orders'],['routes','Delivery routes']];
 function renderHeader(){
   $('#site').innerHTML = `<div class="wrap">
-    <button class="logo" data-action="atab" data-tab="overview" aria-label="Operations overview"><span class="logo-mark" aria-hidden="true">${LEAF}</span><span class="logo-word"><b>Farm Express</b><i>Operations console</i></span></button>
+    <button class="logo" data-action="atab" data-tab="overview" aria-label="Operations overview"><span class="logo-mark" aria-hidden="true">${LEAF}</span><span class="logo-word"><b>Farm Surplus</b><i>Operations console</i></span></button>
     <nav class="nav" aria-label="Operations">${ATABS.map(([k,l]) => `<button data-action="atab" data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ''}>${l}</button>`).join('')}</nav>
     <div class="hdr-actions"><span class="login" style="border-color:var(--hdr-2)">Ops team · Lagos HQ</span></div></div>`;
 }
@@ -1032,7 +1033,7 @@ function viewAllOrders(){
       <td class="num">${fmt(orderTotal(o))}</td><td><span class="status ${cls}">${STEPS[o.status]}</span></td>
       <td>${o.status < 4 ? `<button class="btn sm ghost" data-action="advance" data-id="${o.id}">Move to ${STEPS[o.status + 1]}</button>` : ''}</td></tr>`;
   }).join('');
-  return `<div class="dash-head"><div><div class="eyebrow">All orders</div><h1>Orders from the Farm Express app</h1></div>
+  return `<div class="dash-head"><div><div class="eyebrow">All orders</div><h1>Orders from the Farm Surplus app</h1></div>
     <span class="hint">Placed by customers, packed by farmers, delivered by your drivers</span></div>
   <section class="section"><div class="panel"><div class="table-wrap"><table>
     <thead><tr><th>Order</th><th>Customer</th><th>Address</th><th>Delivery</th><th>Farms</th><th>Total</th><th>Status</th><th></th></tr></thead>
@@ -1042,7 +1043,7 @@ function renderView(){
   $('#fab').hidden = true;
   renderHeader();
   const html = S.tab === 'routes' ? viewDriver() : S.tab === 'orders' ? viewAllOrders() : viewAdmin();
-  app.innerHTML = `<div class="wrap">${html}</div><p class="demo-note wrap">Demo console with sample data. In the full build it shares one database with the Farm Express customer and farmer app.</p>`;
+  app.innerHTML = `<div class="wrap">${html}</div><p class="demo-note wrap">Demo console with sample data. In the full build it shares one database with the Farm Surplus customer and farmer app.</p>`;
 }
 function updateBadge(){
   const t = cartTotals();
@@ -1099,7 +1100,7 @@ document.addEventListener('click', e => {
     case 'checkout': {
       const items = cartLines().map(l => [l.p.id, l.q]);
       items.forEach(([pid,q]) => P(pid).stock -= q);
-      const o = {id:'FE-' + (10483 + ORDERS.filter(x => x.fresh).length), customer:'Tolu (you)', mine:true, fresh:true, address:ME.address, slot:S.slot, status:0, items, placed:'Sun, Nov 15'};
+      const o = {id:'FS-' + (10483 + ORDERS.filter(x => x.fresh).length), customer:'Tolu (you)', mine:true, fresh:true, address:ME.address, slot:S.slot, status:0, items, placed:'Sun, Nov 15'};
       ORDERS.unshift(o); S.placed = o; S.cart = {}; S.sheet = 'done'; overlays(); renderView(); break;
     }
     case 'goto-orders': S.sheet = null; S.tab = 'orders'; overlays(); renderView(); window.scrollTo({top:0}); break;
