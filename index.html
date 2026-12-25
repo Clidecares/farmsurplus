@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Farm Surplus</title>
-<meta name="claude:search" content="Clickable prototype of Farm Surplus, an online farm-to-door grocery marketplace for West and Southern Africa, opening on a demo sign-in screen. Customers browse deals and produce from local farms, fill a basket and choose a delivery time; farmers manage listings and pack orders. Dark green storefront with a rotating deals banner, product photo cards with ribbons, a country menu with flags that switches language between English and French and prices into each country's currency.">
+<meta name="claude:search" content="Clickable prototype of Farm Surplus, an online farm-to-door grocery marketplace for West and Southern Africa, with a Login button for the demo account. Customers browse deals and produce from local farms, fill a basket and choose a delivery time; farmers manage listings and pack orders. Dark green storefront with a rotating deals banner, product photo cards with ribbons, a country menu with flags that switches language between English and French and prices into each country's currency.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -421,7 +421,11 @@ main{padding-block:0 120px}
 .check-result{padding:12px 14px;border-radius:var(--r-sm);font-weight:600}
 .check-result.ok{background:var(--brand-soft)}
 .check-result.no{background:var(--warn-soft)}
-/* Sign-in screen */
+/* Sign-in box */
+.modal.narrow{width:min(460px,calc(100% - 32px))}
+.modal .field input{font-size:16px;min-height:46px}
+.login.is-out{background:var(--lime);border-color:var(--lime);color:var(--lime-ink);font-weight:700}
+@media (max-width:480px){.login.is-out .login-txt{display:inline}.login.is-out{padding:6px 12px}}
 .signout{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 14px;font-weight:600;font-size:13px}
 .signin{min-height:100vh;background:var(--hdr);color:var(--hdr-ink);display:flex;flex-direction:column;align-items:center;gap:24px;padding-block:32px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .signin-top{width:min(440px,100%);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -620,7 +624,7 @@ const I18N = {
     check_no:'Not yet in {a}. We deliver in Lekki, Victoria Island, Ikoyi, Ikeja, Maryland, Yaba and Surulere, with Abuja next.',
     si_title:'Sign in', si_sub:'Sign in to explore the Farm Surplus demo.', si_user:'Username', si_pass:'Password', si_as:'Sign in as',
     si_customer:'Customer', si_farmer:'Farmer', si_btn:'Sign in', si_bad:'That username or password is not right. Try again.', sign_out:'Sign out',
-    si_cust_hint:'Shop from local farms and track deliveries', si_farm_hint:'Manage listings, pack orders and see payouts',
+    login_btn:'Login', si_welcome:'Signed in. Welcome, {name}!', si_cust_hint:'Shop from local farms and track deliveries', si_farm_hint:'Manage listings, pack orders and see payouts',
   },
   fr: {
     tagline:'De la ferme à votre porte', badge:'Fièrement africain', lang_name:'Français',
@@ -649,7 +653,7 @@ const I18N = {
     check_no:'Pas encore à {a}. Nous livrons à Lekki, Victoria Island, Ikoyi, Ikeja, Maryland, Yaba et Surulere, et bientôt à Abuja.',
     si_title:'Connexion', si_sub:'Connectez-vous pour découvrir la démo de Farm Surplus.', si_user:'Nom d\'utilisateur', si_pass:'Mot de passe', si_as:'Se connecter en tant que',
     si_customer:'Client', si_farmer:'Agriculteur', si_btn:'Se connecter', si_bad:'Nom d\'utilisateur ou mot de passe incorrect. Réessayez.', sign_out:'Se déconnecter',
-    si_cust_hint:'Achetez auprès des fermes locales et suivez vos livraisons', si_farm_hint:'Gérez vos produits, préparez les commandes et suivez vos paiements',
+    login_btn:'Connexion', si_welcome:'Connecté. Bienvenue, {name} !', si_cust_hint:'Achetez auprès des fermes locales et suivez vos livraisons', si_farm_hint:'Gérez vos produits, préparez les commandes et suivez vos paiements',
   },
 };
 const CAT_FR = {'Vegetables':'Légumes','Fruit':'Fruits','Tubers & Grains':'Tubercules et céréales','Eggs & Poultry':'Œufs et volaille','Fish':'Poisson','Oils & Pantry':'Huiles et épicerie'};
@@ -680,7 +684,7 @@ function setCountry(code){
 const S = {
   role:'shop', tab:'shop', cat:'All', q:'', organic:false, sort:'popular',
   cart:{}, slot:'fri-pm', sheet:null, modal:null, placed:null,
-  farmerId:'ikorodu', country:'ng', lang:'en', slide:0, catsOpen:false, checkQ:'', checkRes:null, packed:new Set(), delivered:new Set(), failed:new Set(), driversAssigned:false,
+  farmerId:'ikorodu', country:'ng', lang:'en', siRole:'shop', after:null, slide:0, catsOpen:false, checkQ:'', checkRes:null, packed:new Set(), delivered:new Set(), failed:new Set(), driversAssigned:false,
 };
 const $ = s => document.querySelector(s);
 const app = $('#app');
@@ -895,6 +899,8 @@ function viewOrders(){
 function renderModal(){
   const m = $('#modal');
   if(!S.modal){ m.classList.remove('open'); m.setAttribute('aria-hidden','true'); return; }
+  m.classList.toggle('narrow', S.modal === 'signin');
+  if(S.modal === 'signin'){ m.innerHTML = signinHTML(); m.classList.add('open'); m.setAttribute('aria-hidden','false'); return; }
   if(S.modal === 'check'){
     const r = S.checkRes;
     m.innerHTML = `
@@ -1082,7 +1088,7 @@ function renderHeader(){
     const items = [['deals',t('nav_deals'),'hot'],['shop',t('nav_shop')],['check',t('nav_check')],['farms',t('nav_farms')],['how',t('nav_how')],['orders',t('nav_orders')],['sell',t('nav_sell')]];
     right = `<nav class="nav" aria-label="Main">${items.map(([k,l,c]) => `<button class="${c || ''}" data-action="nav" data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ''}>${l}</button>`).join('')}</nav>
       <div class="hdr-actions">
-        <button class="login" data-action="login"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="login-txt">${esc(ME.name)}</span></button>
+        <button class="login${S.auth ? '' : ' is-out'}" data-action="${S.auth ? 'login' : 'signin'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="login-txt">${S.auth ? esc(ME.name) : t('login_btn')}</span></button>
         <button class="cart-btn" data-action="open-cart" aria-label="Open basket"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/></svg><span class="count num" id="hdr-count">0</span></button>
       </div>`;
   } else {
@@ -1095,34 +1101,31 @@ function renderHeader(){
     ${right}</div>`;
 }
 function signinHTML(){
-  const role = (k, label, hint) => `<button type="button" class="si-role" data-action="si-role" data-r="${k}" aria-pressed="${S.role === k}"><b>${label}</b><span>${hint}</span></button>`;
-  return `<section class="signin">
-    <div class="signin-top">
-      <div class="logo"><span class="logo-mark" aria-hidden="true">${LEAF}</span><span class="logo-word"><b>Farm Surplus</b><i>${t('tagline')}</i></span></div>
-      ${africaHTML()}
+  const role = (k, label, hint) => `<button type="button" class="si-role" data-action="si-role" data-r="${k}" aria-pressed="${S.siRole === k}"><b>${label}</b><span>${hint}</span></button>`;
+  return `<div class="modal-cover t-veg">
+      <button class="icon-btn" data-action="close-all" aria-label="Close">✕</button>
+      <h2>${t('si_title')}</h2>
+      <p>${t('si_sub')}</p>
     </div>
-    <form class="signin-card" id="signin-form" autocomplete="off" novalidate>
-      <h1>${t('si_title')}</h1>
-      <p class="hint">${t('si_sub')}</p>
+    <form class="modal-body" id="signin-form" autocomplete="off" novalidate>
       <label class="field" for="si-user">${t('si_user')}<input id="si-user" name="username" autocapitalize="none" spellcheck="false" required></label>
       <label class="field" for="si-pass">${t('si_pass')}<input id="si-pass" name="password" type="password" required></label>
       <div class="field">${t('si_as')}<div class="si-roles" role="group" aria-label="${t('si_as')}">${role('shop', t('si_customer'), t('si_cust_hint'))}${role('farmer', t('si_farmer'), t('si_farm_hint'))}</div></div>
       <p class="si-error" id="si-error" role="alert" hidden>${t('si_bad')}</p>
       <button class="btn block" type="submit">${t('si_btn')}</button>
-    </form>
-  </section>`;
+    </form>`;
+}
+function openSignin(role, after){
+  S.siRole = role || 'shop'; S.after = after || null; S.sheet = null; S.modal = 'signin'; overlays();
+  setTimeout(() => { const i = $('#si-user'); if(i) i.focus(); }, 60);
 }
 function renderView(){
   const authed = !!S.auth;
+  if(!authed){ S.role = 'shop'; if(S.tab === 'orders') S.tab = 'shop'; }
+  document.querySelectorAll('#roles button').forEach(b => b.setAttribute('aria-pressed', b.dataset.role === S.role));
   $('#demo-bar').hidden = !authed;
-  $('#site').hidden = !authed;
+  $('#site').hidden = false;
   $('#signout-btn').textContent = t('sign_out');
-  if(!authed){
-    $('#fab').hidden = true;
-    document.documentElement.lang = S.lang;
-    app.innerHTML = signinHTML();
-    return;
-  }
   document.querySelectorAll('#roles button').forEach(b => b.setAttribute('aria-pressed', b.dataset.role === S.role));
   $('#fab').hidden = S.role !== 'shop';
   document.documentElement.lang = S.lang;
@@ -1177,13 +1180,15 @@ document.addEventListener('click', e => {
     case 'cat': S.cat = a.dataset.cat; document.querySelectorAll('[data-action="cat"]').forEach(c => c.setAttribute('aria-pressed', c.dataset.cat === S.cat)); renderGrid(); break;
     case 'tab': S.tab = a.dataset.tab; S.modal = null; overlays(); renderView(); window.scrollTo({top:0}); break;
     case 'lang': setCountry(a.dataset.c); break;
-    case 'si-role': S.role = a.dataset.r; document.querySelectorAll('.si-role').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === S.role)); break;
-    case 'logout': S.auth = false; S.sheet = null; S.modal = null; try{ sessionStorage.removeItem('fs-auth'); }catch(e){} overlays(); renderView(); window.scrollTo({top:0}); break;
+    case 'si-role': S.siRole = a.dataset.r; document.querySelectorAll('.si-role').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === S.siRole)); break;
+    case 'signin': openSignin('shop'); break;
+    case 'logout': S.auth = false; S.role = 'shop'; S.tab = 'shop'; S.sheet = null; S.modal = null; try{ history.replaceState(null, '', '#shop'); }catch(e){} try{ sessionStorage.removeItem('fs-auth'); }catch(e){} overlays(); renderView(); window.scrollTo({top:0}); break;
     case 'country-toggle': { const m = $('#country-menu'), open = m.hidden; m.hidden = !open; a.setAttribute('aria-expanded', open); if(open){ const s = m.querySelector('[aria-selected="true"]'); if(s) s.focus(); } break; }
     case 'farm': S.modal = id; overlays(); break;
     case 'nav': {
       const t = a.dataset.tab;
       if(t === 'check'){ S.modal = 'check'; overlays(); setTimeout(() => { const i = $('#area'); if(i) i.focus(); }, 50); break; }
+      if(!S.auth && (t === 'orders' || t === 'sell')){ openSignin(t === 'sell' ? 'farmer' : 'shop', t); break; }
       S.modal = null; overlays();
       if(t === 'sell'){ setRole('farmer'); break; }
       if(t === 'deals'){ S.tab = 'shop'; S.q = ''; S.cat = 'All'; S.organic = false; renderView(); const d = $('#deals'); if(d) d.scrollIntoView({behavior:'smooth', block:'start'}); break; }
@@ -1200,6 +1205,7 @@ document.addEventListener('click', e => {
     case 'open-cart': S.sheet = 'cart'; overlays(); break;
     case 'close-all': S.sheet = null; S.modal = null; overlays(); break;
     case 'checkout': {
+      if(!S.auth){ openSignin('shop', 'checkout'); break; }
       const items = cartLines().map(l => [l.p.id, l.q]);
       items.forEach(([pid,q]) => P(pid).stock -= q);
       const o = {id:'FS-' + (10483 + ORDERS.filter(x => x.fresh).length), customer:'Tolu (you)', mine:true, fresh:true, address:ME.address, slot:S.slot, status:0, items, placed:'Sun, Nov 15'};
@@ -1238,10 +1244,18 @@ document.addEventListener('submit', e => {
     e.preventDefault();
     const u = $('#si-user').value.trim().toLowerCase(), pw = $('#si-pass').value;
     if(u === 'demo' && pw === 'demo'){
-      S.auth = true; S.tab = 'shop';
+      S.auth = true; S.modal = null;
       try{ sessionStorage.setItem('fs-auth', '1'); }catch(e){}
-      try{ history.replaceState(null, '', '#' + S.role); }catch(e){}
-      renderView(); window.scrollTo({top:0});
+      const after = S.after; S.after = null;
+      if(S.siRole === 'farmer'){ setRole('farmer'); }
+      else {
+        S.role = 'shop'; if(after === 'orders') S.tab = 'orders';
+        try{ history.replaceState(null, '', '#shop'); }catch(e){}
+        overlays(); renderView();
+        if(after === 'orders') window.scrollTo({top:0});
+        if(after === 'checkout'){ S.sheet = 'cart'; overlays(); }
+      }
+      toast(t('si_welcome', {name:ME.name}));
     } else {
       $('#si-error').hidden = false; $('#si-pass').value = ''; $('#si-pass').focus();
     }
