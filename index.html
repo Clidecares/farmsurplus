@@ -421,6 +421,16 @@ main{padding-block:0 120px}
 .check-result{padding:12px 14px;border-radius:var(--r-sm);font-weight:600}
 .check-result.ok{background:var(--brand-soft)}
 .check-result.no{background:var(--warn-soft)}
+/* About, Contact, Rewards */
+.about-lead{max-width:68ch;font-size:17px;gap:12px}
+.where{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.where-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm)}
+.where-row .hint{margin-left:auto;font-size:12.5px;text-align:right}
+.field textarea{border:1px solid var(--line);background:var(--bg);border-radius:var(--r-sm);padding:10px 12px;color:var(--ink);font:inherit;font-size:16px;font-weight:500;width:100%;resize:vertical}
+.rw-card{display:flex;align-items:center;gap:20px;background:var(--hdr);color:var(--hdr-ink);border-radius:var(--r-lg);padding:24px;flex-wrap:wrap}
+.rw-card b{font-size:20px;font-family:var(--f-display)}
+.rw-card p{margin-top:6px;color:var(--hdr-muted)}
+.rw-pts{min-width:110px;height:110px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;font-family:var(--f-banner);font-size:34px;font-weight:700;padding:0 10px}
 /* Sign-in box */
 .modal.narrow{width:min(460px,calc(100% - 32px))}
 .modal .field input{font-size:16px;min-height:46px}
@@ -624,6 +634,25 @@ const I18N = {
     check_no:'Not yet in {a}. We deliver in Lekki, Victoria Island, Ikoyi, Ikeja, Maryland, Yaba and Surulere, with Abuja next.',
     si_title:'Sign in', si_sub:'Sign in to explore the Farm Surplus demo.', si_user:'Username', si_pass:'Password', si_as:'Sign in as',
     si_customer:'Customer', si_farmer:'Farmer', si_btn:'Sign in', si_bad:'That username or password is not right. Try again.', sign_out:'Sign out',
+    nav_about:'About', nav_contact:'Contact', nav_rewards:'Rewards',
+    about_h1:'Fresh food straight from African farms', about_p1:'Farm Surplus connects households directly with the farmers who grow their food. We sell what farms harvest each week, including the surplus that used to go unsold, and bring it to your door in one delivery.',
+    about_p2:'Farmers set their own prices and keep 85% of every sale. You get produce picked days before it reaches you, not weeks.',
+    about_v1_t:'Fair pay for farmers', about_v1:'Farmers keep 85% of each sale and are paid every week.',
+    about_v2_t:'Fresher food', about_v2:'Produce is harvested the day before delivery and packed with your name on it.',
+    about_v3_t:'Less waste', about_v3:'Surplus harvests find buyers instead of rotting in the field or at the market.',
+    about_where:'Where we are growing', about_hq:'Headquarters · delivering now', about_soon:'Launching soon',
+    contact_h1:'We are here to help', contact_sub:'Questions about an order, selling your harvest or working with us? Send a message and we reply within one working day.',
+    cf_name:'Your name', cf_email:'Email', cf_topic:'Topic', cf_msg:'Message', cf_send:'Send message',
+    cf_t1:'Help with an order', cf_t2:'Selling on Farm Surplus', cf_t3:'Partnerships', cf_t4:'Something else',
+    cf_missing:'Please fill in your name, email and message.', cf_sent:'Thanks! Your message was received (demo only, nothing was sent).',
+    contact_other:'Other ways to reach us', contact_hours:'Mon to Sat, 8 am to 6 pm (WAT)', contact_hq:'Lagos, Nigeria', contact_sample:'Sample contact details for this demo.',
+    contact_email_l:'Email', contact_phone_l:'Phone and WhatsApp', contact_hours_l:'Opening hours', contact_hq_l:'Head office',
+    rw_h1:'Earn points on every order', rw_sub:'Farm Surplus Rewards gives you money off, free delivery and early access to deals.',
+    rw_join:'Login to join Rewards', rw_balance:'{name}, you have {p} points', rw_worth:'Worth {v} off your next order',
+    rw_how:'How Rewards works', rw_s1_t:'Earn', rw_s1:'1 point for every {x} you spend.', rw_s2_t:'Collect bonuses', rw_s2:'50 points for each review and 500 points when a friend places their first order.',
+    rw_s3_t:'Redeem', rw_s3:'1,000 points take {x} off any order.',
+    rw_tiers:'Member levels', rw_t1:'Seedling', rw_t1_d:'0 to 999 points: earn and redeem points.', rw_t2:'Harvest', rw_t2_d:'1,000 to 4,999 points: one free delivery every month.',
+    rw_t3:'Baobab', rw_t3_d:'5,000 points and more: free delivery on every order and early access to deals.', rw_you:'Your level',
     login_btn:'Login', si_welcome:'Signed in. Welcome, {name}!', si_cust_hint:'Shop from local farms and track deliveries', si_farm_hint:'Manage listings, pack orders and see payouts',
   },
   fr: {
@@ -653,6 +682,25 @@ const I18N = {
     check_no:'Pas encore à {a}. Nous livrons à Lekki, Victoria Island, Ikoyi, Ikeja, Maryland, Yaba et Surulere, et bientôt à Abuja.',
     si_title:'Connexion', si_sub:'Connectez-vous pour découvrir la démo de Farm Surplus.', si_user:'Nom d\'utilisateur', si_pass:'Mot de passe', si_as:'Se connecter en tant que',
     si_customer:'Client', si_farmer:'Agriculteur', si_btn:'Se connecter', si_bad:'Nom d\'utilisateur ou mot de passe incorrect. Réessayez.', sign_out:'Se déconnecter',
+    nav_about:'À propos', nav_contact:'Contact', nav_rewards:'Fidélité',
+    about_h1:'Des produits frais venus directement des fermes africaines', about_p1:'Farm Surplus relie les ménages directement aux agriculteurs qui cultivent leurs aliments. Nous vendons la récolte de chaque semaine, y compris les surplus qui restaient invendus, et la livrons chez vous en une seule fois.',
+    about_p2:'Les agriculteurs fixent leurs prix et gardent 85 % de chaque vente. Vous recevez des produits cueillis quelques jours avant, pas des semaines.',
+    about_v1_t:'Un revenu juste', about_v1:'Les agriculteurs gardent 85 % de chaque vente et sont payés chaque semaine.',
+    about_v2_t:'Plus de fraîcheur', about_v2:'Les produits sont récoltés la veille de la livraison et emballés à votre nom.',
+    about_v3_t:'Moins de gaspillage', about_v3:'Les surplus de récolte trouvent preneur au lieu de pourrir au champ ou au marché.',
+    about_where:'Où nous nous développons', about_hq:'Siège · livraisons en cours', about_soon:'Bientôt disponible',
+    contact_h1:'Nous sommes là pour vous aider', contact_sub:'Une question sur une commande, la vente de votre récolte ou un partenariat ? Écrivez-nous, nous répondons sous un jour ouvré.',
+    cf_name:'Votre nom', cf_email:'E-mail', cf_topic:'Sujet', cf_msg:'Message', cf_send:'Envoyer',
+    cf_t1:'Aide pour une commande', cf_t2:'Vendre sur Farm Surplus', cf_t3:'Partenariats', cf_t4:'Autre chose',
+    cf_missing:'Merci d\'indiquer votre nom, votre e-mail et votre message.', cf_sent:'Merci ! Votre message a été reçu (démo uniquement, rien n\'a été envoyé).',
+    contact_other:'Autres moyens de nous joindre', contact_hours:'Du lundi au samedi, de 8 h à 18 h (WAT)', contact_hq:'Lagos, Nigéria', contact_sample:'Coordonnées fictives pour cette démo.',
+    contact_email_l:'E-mail', contact_phone_l:'Téléphone et WhatsApp', contact_hours_l:'Horaires', contact_hq_l:'Siège',
+    rw_h1:'Gagnez des points à chaque commande', rw_sub:'Le programme de fidélité Farm Surplus vous offre des réductions, la livraison gratuite et un accès anticipé aux promos.',
+    rw_join:'Connectez-vous pour adhérer', rw_balance:'{name}, vous avez {p} points', rw_worth:'Soit {v} de réduction sur votre prochaine commande',
+    rw_how:'Comment ça marche', rw_s1_t:'Gagnez', rw_s1:'1 point pour chaque {x} dépensé.', rw_s2_t:'Bonus', rw_s2:'50 points par avis et 500 points quand un ami passe sa première commande.',
+    rw_s3_t:'Utilisez', rw_s3:'1 000 points = {x} de réduction sur une commande.',
+    rw_tiers:'Niveaux', rw_t1:'Pousse', rw_t1_d:'De 0 à 999 points : gagnez et utilisez vos points.', rw_t2:'Récolte', rw_t2_d:'De 1 000 à 4 999 points : une livraison gratuite par mois.',
+    rw_t3:'Baobab', rw_t3_d:'5 000 points et plus : livraison gratuite à chaque commande et accès anticipé aux promos.', rw_you:'Votre niveau',
     login_btn:'Connexion', si_welcome:'Connecté. Bienvenue, {name} !', si_cust_hint:'Achetez auprès des fermes locales et suivez vos livraisons', si_farm_hint:'Gérez vos produits, préparez les commandes et suivez vos paiements',
   },
 };
@@ -840,6 +888,45 @@ function viewShop(){
       <div class="farm-row">${FARMS.map(f => farmCard(f)).join('')}</div>
     </section>
   </div>`;
+}
+const POINTS = 1240;
+function viewAbout(){
+  const val = (k) => `<div class="panel"><h2>${t(k + '_t')}</h2><p class="hint">${t(k)}</p></div>`;
+  return `<div class="dash-head"><div><div class="eyebrow">${t('nav_about')}</div><h1>${t('about_h1')}</h1></div></div>
+  <section class="section about-lead"><p>${t('about_p1')}</p><p>${t('about_p2')}</p></section>
+  <section class="section how">${val('about_v1')}${val('about_v2')}${val('about_v3')}</section>
+  <section class="section"><div class="panel"><h2>${t('about_where')}</h2><div class="where">${COUNTRIES.map(co => `<div class="where-row"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true">${FLAGS[co.code]}</svg></span><b>${esc(cname(co))}</b><span class="hint">${co.code === 'ng' ? t('about_hq') : t('about_soon')}</span></div>`).join('')}</div></div></section>`;
+}
+function viewContact(){
+  return `<div class="dash-head"><div><div class="eyebrow">${t('nav_contact')}</div><h1>${t('contact_h1')}</h1><p class="hint" style="margin-top:8px;max-width:60ch">${t('contact_sub')}</p></div></div>
+  <section class="section cols">
+    <form class="panel" id="contact-form" autocomplete="off" novalidate>
+      <label class="field" for="cf-name">${t('cf_name')}<input id="cf-name" required></label>
+      <label class="field" for="cf-email">${t('cf_email')}<input id="cf-email" type="email" required></label>
+      <label class="field" for="cf-topic">${t('cf_topic')}<select id="cf-topic">${['cf_t1','cf_t2','cf_t3','cf_t4'].map(k => `<option>${t(k)}</option>`).join('')}</select></label>
+      <label class="field" for="cf-msg">${t('cf_msg')}<textarea id="cf-msg" rows="5" required></textarea></label>
+      <p class="si-error" id="cf-error" role="alert" hidden>${t('cf_missing')}</p>
+      <button class="btn block" type="submit">${t('cf_send')}</button>
+    </form>
+    <div class="panel"><h2>${t('contact_other')}</h2><div class="list">
+      <div class="li"><div class="main"><div class="s">${t('contact_email_l')}</div><div class="t">hello@farmsurplus.example</div></div></div>
+      <div class="li"><div class="main"><div class="s">${t('contact_phone_l')}</div><div class="t">+234 800 000 0000</div></div></div>
+      <div class="li"><div class="main"><div class="s">${t('contact_hours_l')}</div><div class="t">${t('contact_hours')}</div></div></div>
+      <div class="li"><div class="main"><div class="s">${t('contact_hq_l')}</div><div class="t">${t('contact_hq')}</div></div></div>
+    </div><p class="hint">${t('contact_sample')}</p></div>
+  </section>`;
+}
+function viewRewards(){
+  const tier = POINTS >= 5000 ? 3 : POINTS >= 1000 ? 2 : 1;
+  const card = S.auth
+    ? `<div class="rw-card"><div class="rw-pts num">${POINTS.toLocaleString(cur().loc)}</div><div><b>${t('rw_balance', {name:esc(ME.name), p:POINTS.toLocaleString(cur().loc)})}</b><p>${t('rw_worth', {v:fmt(conv(1000))})}</p></div></div>`
+    : `<div class="rw-card"><div class="rw-pts">★</div><div><b>${t('rw_sub')}</b><p><button class="btn sun" data-action="rewards-join">${t('rw_join')}</button></p></div></div>`;
+  const step = (n, k, x) => `<div class="panel"><span class="n">${n}</span><h2>${t(k + '_t')}</h2><p class="hint">${t(k, {x})}</p></div>`;
+  const lvl = (n, k) => `<div class="tile ${S.auth && tier === n ? 'feature' : ''}"><span class="k">${S.auth && tier === n ? t('rw_you') : '&nbsp;'}</span><span class="v">${t(k)}</span><span class="d" style="color:inherit;font-weight:500">${t(k + '_d')}</span></div>`;
+  return `<div class="dash-head"><div><div class="eyebrow">${t('nav_rewards')}</div><h1>${t('rw_h1')}</h1></div></div>
+  <section class="section">${card}</section>
+  <section class="section"><div class="section-head"><h2>${t('rw_how')}</h2></div><div class="how">${step(1, 'rw_s1', fmt(conv(100)))}${step(2, 'rw_s2', '')}${step(3, 'rw_s3', fmt(conv(1000)))}</div></section>
+  <section class="section"><div class="section-head"><h2>${t('rw_tiers')}</h2></div><div class="tiles">${lvl(1, 'rw_t1')}${lvl(2, 'rw_t2')}${lvl(3, 'rw_t3')}</div></section>`;
 }
 function viewHow(){
   return `<div class="dash-head"><div><div class="eyebrow">How it works</div><h1>From Nigerian farms to your door in three steps</h1></div></div>
@@ -1085,7 +1172,9 @@ const LEAF = `<svg viewBox="0 0 24 24" fill="none"><path d="M12 21V11" stroke="#
 function renderHeader(){
   let right = '';
   if(S.role === 'shop'){
-    const items = [['deals',t('nav_deals'),'hot'],['shop',t('nav_shop')],['check',t('nav_check')],['farms',t('nav_farms')],['how',t('nav_how')],['orders',t('nav_orders')],['sell',t('nav_sell')]];
+    const items = [['deals',t('nav_deals'),'hot'],['shop',t('nav_shop')],['check',t('nav_check')],['farms',t('nav_farms')],['how',t('nav_how')],
+      ...(S.auth ? [['orders',t('nav_orders')],['sell',t('nav_sell')]] : []),
+      ['about',t('nav_about')],['contact',t('nav_contact')],['rewards',t('nav_rewards')]];
     right = `<nav class="nav" aria-label="Main">${items.map(([k,l,c]) => `<button class="${c || ''}" data-action="nav" data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ''}>${l}</button>`).join('')}</nav>
       <div class="hdr-actions">
         <button class="login${S.auth ? '' : ' is-out'}" data-action="${S.auth ? 'login' : 'signin'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="login-txt">${S.auth ? esc(ME.name) : t('login_btn')}</span></button>
@@ -1134,7 +1223,7 @@ function renderView(){
   let html = '';
   if(S.role === 'shop'){
     html = S.tab === 'shop' ? viewShop() :
-      `<div class="wrap">${S.tab === 'farms' ? viewFarms() : S.tab === 'orders' ? viewOrders() : viewHow()}</div>`;
+      `<div class="wrap">${S.tab === 'farms' ? viewFarms() : S.tab === 'orders' ? viewOrders() : S.tab === 'about' ? viewAbout() : S.tab === 'contact' ? viewContact() : S.tab === 'rewards' ? viewRewards() : viewHow()}</div>`;
   } else {
     html = `<div class="wrap">${viewFarmer()}</div>`;
   }
@@ -1182,6 +1271,7 @@ document.addEventListener('click', e => {
     case 'lang': setCountry(a.dataset.c); break;
     case 'si-role': S.siRole = a.dataset.r; document.querySelectorAll('.si-role').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === S.siRole)); break;
     case 'signin': openSignin('shop'); break;
+    case 'rewards-join': openSignin('shop', 'rewards'); break;
     case 'logout': S.auth = false; S.role = 'shop'; S.tab = 'shop'; S.sheet = null; S.modal = null; try{ history.replaceState(null, '', '#shop'); }catch(e){} try{ sessionStorage.removeItem('fs-auth'); }catch(e){} overlays(); renderView(); window.scrollTo({top:0}); break;
     case 'country-toggle': { const m = $('#country-menu'), open = m.hidden; m.hidden = !open; a.setAttribute('aria-expanded', open); if(open){ const s = m.querySelector('[aria-selected="true"]'); if(s) s.focus(); } break; }
     case 'farm': S.modal = id; overlays(); break;
@@ -1240,6 +1330,13 @@ document.addEventListener('change', e => {
   if(e.target.name === 'slot'){ S.slot = e.target.value; renderSheet(); }
 });
 document.addEventListener('submit', e => {
+  if(e.target.id === 'contact-form'){
+    e.preventDefault();
+    const ok = $('#cf-name').value.trim() && /.+@.+\..+/.test($('#cf-email').value.trim()) && $('#cf-msg').value.trim();
+    $('#cf-error').hidden = !!ok;
+    if(ok){ e.target.reset(); toast(t('cf_sent')); }
+    return;
+  }
   if(e.target.id === 'signin-form'){
     e.preventDefault();
     const u = $('#si-user').value.trim().toLowerCase(), pw = $('#si-pass').value;
@@ -1249,10 +1346,10 @@ document.addEventListener('submit', e => {
       const after = S.after; S.after = null;
       if(S.siRole === 'farmer'){ setRole('farmer'); }
       else {
-        S.role = 'shop'; if(after === 'orders') S.tab = 'orders';
+        S.role = 'shop'; if(after === 'orders' || after === 'rewards') S.tab = after;
         try{ history.replaceState(null, '', '#shop'); }catch(e){}
         overlays(); renderView();
-        if(after === 'orders') window.scrollTo({top:0});
+        if(after === 'orders' || after === 'rewards') window.scrollTo({top:0});
         if(after === 'checkout'){ S.sheet = 'cart'; overlays(); }
       }
       toast(t('si_welcome', {name:ME.name}));
