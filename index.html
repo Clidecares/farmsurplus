@@ -502,6 +502,13 @@ h1,h2,h3,h4{letter-spacing:0}
 .modal-cover h2{font-size:30px}
 .store-head h2{font-weight:500;font-size:36px}
 .pc h3{font-weight:600}
+
+/* No emoji: lettered tiles for products without a photo, photo covers for farms */
+.noimg{display:grid;place-items:center;width:100%;height:100%;min-height:100%;background:linear-gradient(135deg,#E4EFD6,#CFE3B5);color:#2F5D1E;font-family:var(--f-banner);font-weight:700;font-size:clamp(34px,5vw,56px);line-height:1;border-radius:inherit}
+.noimg.art-img{width:clamp(120px,16vw,200px);aspect-ratio:1;height:auto;border-radius:22px;border:5px solid rgba(255,255,255,.9);box-shadow:0 14px 30px rgba(0,0,0,.35);margin:0 auto}
+.farm-cover.has-ph{background-size:cover;background-position:center}
+.modal-cover .cover-ph{display:block;height:120px;margin:-22px -22px 4px;background-size:cover;background-position:center;border-radius:inherit}
+.empty-ic{color:var(--muted);display:grid;place-items:center}
 </style>
 
 <div class="demo-bar" id="demo-bar" hidden>
@@ -767,8 +774,10 @@ const PROBLEMS = [
 /* Product photos: openly licensed images from Wikimedia Commons */
 const PHOTOS = {"p1": {"f": "p1.jpg", "t": "Roma tomatoes (509115549).jpg", "u": "https://commons.wikimedia.org/wiki/File:Roma_tomatoes_(509115549).jpg", "l": "CC BY-SA 2.0", "a": "Simon Law from Montréal, QC, Canada"}, "p2": {"f": "p2.jpg", "t": "Ugu leafs at Bakin Dogo Market, Kaduna North 01.jpg", "u": "https://commons.wikimedia.org/wiki/File:Ugu_leafs_at_Bakin_Dogo_Market,_Kaduna_North_01.jpg", "l": "CC BY-SA 4.0", "a": "Samsule2"}, "p3": {"f": "p3.jpg", "t": "Scotch bonnet chili pepper.jpg", "u": "https://commons.wikimedia.org/wiki/File:Scotch_bonnet_chili_pepper.jpg", "l": "CC BY-SA 4.0", "a": "Temaciejewski"}, "p4": {"f": "p4.jpg", "t": "Fresh okra (1).jpg", "u": "https://commons.wikimedia.org/wiki/File:Fresh_okra_(1).jpg", "l": "CC0", "a": "Fumikas Sagisavas"}, "p5": {"f": "p5.jpg", "t": "Efo Tete (Amaranthus Hybridus).jpg", "u": "https://commons.wikimedia.org/wiki/File:Efo_Tete_(Amaranthus_Hybridus).jpg", "l": "CC BY-SA 4.0", "a": "Ei'eke"}, "p6": {"f": "p6.jpg", "t": "Fresh Pineapples on Display.jpg", "u": "https://commons.wikimedia.org/wiki/File:Fresh_Pineapples_on_Display.jpg", "l": "CC BY-SA 4.0", "a": "PAULIX04"}, "p7": {"f": "p7.jpg", "t": "Vietnam 08 - 163 - oranges and fruit at the market (3187498170).jpg", "u": "https://commons.wikimedia.org/wiki/File:Vietnam_08_-_163_-_oranges_and_fruit_at_the_market_(3187498170).jpg", "l": "CC BY 2.0", "a": "McKay Savage from London, UK"}, "p8": {"f": "p8.jpg", "t": "Papaya half.jpg", "u": "https://commons.wikimedia.org/wiki/File:Papaya_half.jpg", "l": "CC BY-SA 4.0", "a": "OKJaguar"}, "p9": {"f": "p9.jpg", "t": "Chicken eggs in tray.jpg", "u": "https://commons.wikimedia.org/wiki/File:Chicken_eggs_in_tray.jpg", "l": "CC BY-SA 4.0", "a": "Maksym Kozlenko"}, "p10": {"f": "p10.jpg", "t": "Chickens in market.jpg", "u": "https://commons.wikimedia.org/wiki/File:Chickens_in_market.jpg", "l": "CC BY-SA 3.0", "a": "Tomás Castelazo"}, "p11": {"f": "p11.jpg", "t": "Tubers of Yam on Display After Harvest.jpg", "u": "https://commons.wikimedia.org/wiki/File:Tubers_of_Yam_on_Display_After_Harvest.jpg", "l": "CC BY-SA 4.0", "a": "Airypedia"}, "p12": {"f": "p12.jpg", "t": "Cassava Flakes (garri).jpg", "u": "https://commons.wikimedia.org/wiki/File:Cassava_Flakes_(garri).jpg", "l": "CC BY-SA 4.0", "a": "Zeerun"}, "p13": {"f": "p13.jpg", "t": "Brown Beans at Bakin Dogo Market Kaduna North.jpg", "u": "https://commons.wikimedia.org/wiki/File:Brown_Beans_at_Bakin_Dogo_Market_Kaduna_North.jpg", "l": "CC BY-SA 4.0", "a": "JoabJacob"}, "p14": {"f": "p14.jpg", "t": "Tricolor brown rice.jpg", "u": "https://commons.wikimedia.org/wiki/File:Tricolor_brown_rice.jpg", "l": "CC0", "a": "Fumikas Sagisavas"}, "p15": {"f": "p15.jpg", "t": "Palm Oil 0.jpg", "u": "https://commons.wikimedia.org/wiki/File:Palm_Oil_0.jpg", "l": "CC BY-SA 4.0", "a": "Amuzujoe"}, "p16": {"f": "p16.jpg", "t": "Gafftopsail catfish ( Bagre marinus).jpg", "u": "https://commons.wikimedia.org/wiki/File:Gafftopsail_catfish_(_Bagre_marinus).jpg", "l": "CC0", "a": "Sannidhishetty"}, "p17": {"f": "p17.jpg", "t": "Texture de poisson fumé au bénin.jpg", "u": "https://commons.wikimedia.org/wiki/File:Texture_de_poisson_fum%C3%A9_au_b%C3%A9nin.jpg", "l": "Public domain", "a": "Adoscam"}, "x2": {"f": "x2.jpg", "t": "Four pears.jpg", "u": "https://commons.wikimedia.org/wiki/File:Four_pears.jpg", "l": "CC BY-SA 4.0", "a": "Rhododendrites"}, "x3": {"f": "x3.jpg", "t": "Cucurbita moschata Butternut 2012 G2.jpg", "u": "https://commons.wikimedia.org/wiki/File:Cucurbita_moschata_Butternut_2012_G2.jpg", "l": "Public domain", "a": "George Chernilevsky"}, "x7": {"f": "x7.jpg", "t": "African Garden Egg Plant.jpg", "u": "https://commons.wikimedia.org/wiki/File:African_Garden_Egg_Plant.jpg", "l": "CC BY-SA 4.0", "a": "Mr. Snatch"}, "x9": {"f": "x9.jpg", "t": "Mangos - single and halved.jpg", "u": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg", "l": "CC BY-SA 4.0", "a": "Ivar Leidus"}, "x1": {"f": "x1.jpg", "t": "Red Apple.jpg", "u": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg", "l": "CC BY 2.0", "a": "Abhijit Tembhekar from Mumbai, India"}, "x8": {"f": "x8.jpg", "t": "An entire cluster of plantains.jpg", "u": "https://commons.wikimedia.org/wiki/File:An_entire_cluster_of_plantains.jpg", "l": "CC BY-SA 3.0", "a": "Thamizhpparithi Maari"}};
 const PHOTO_POS = {p6:'center 35%', p11:'center 40%'};
-function photo(p, cls){ const ph = PHOTOS[p.ph || p.id]; if(!ph) return p.e;
-  return `<img src="img/${ph.f}" alt="${esc(p.name)}" loading="lazy" ${cls ? `class="${cls}"` : ''} style="object-position:${PHOTO_POS[p.ph || p.id] || 'center'}" onerror="this.replaceWith(document.createTextNode('${p.e}'))">`; }
+function noImg(p, cls){ return `<span class="noimg ${cls || ''}" role="img" aria-label="${esc(p.name)}">${esc((p.name || '?').trim().charAt(0).toUpperCase())}</span>`; }
+function photo(p, cls){ const ph = PHOTOS[p.ph || p.id]; if(!ph) return noImg(p, cls);
+  return `<img src="img/${ph.f}" alt="${esc(p.name)}" loading="lazy" ${cls ? `class="${cls}"` : ''} style="object-position:${PHOTO_POS[p.ph || p.id] || 'center'}" onerror="this.outerHTML=this.dataset.fb" data-fb="${esc(noImg(p, cls))}">`; }
+function farmPhoto(f){ const p = PRODUCTS.find(x => x.farm === f.id && PHOTOS[x.ph || x.id]); return p ? 'img/' + PHOTOS[p.ph || p.id].f : ''; }
 
 /* ---------- Countries, flags and languages ---------- */
 const COUNTRIES = [
@@ -1051,7 +1060,7 @@ function renderGrid(){
 function farmCard(f, wide){
   const n = PRODUCTS.filter(p => p.farm === f.id && p.stock > 0).length;
   return `<button class="farm-card" data-action="farm" data-id="${f.id}">
-    <div class="farm-cover ${f.tint}"><span aria-hidden="true">${f.emoji}</span><span class="badge">${f.km} km</span></div>
+    <div class="farm-cover ${f.tint}${farmPhoto(f) ? ' has-ph' : ''}" ${farmPhoto(f) ? `style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.45)),url('${farmPhoto(f)}')"` : ''}><span></span><span class="badge">${f.km} km</span></div>
     <div class="farm-info">
       <h3>${esc(f.name)}</h3>
       <div class="farm-meta"><span><span class="stars">★ ${f.rating}</span> (${f.reviews})</span><span>${esc(f.place)}</span><span>${n} items</span></div>
@@ -1059,7 +1068,7 @@ function farmCard(f, wide){
     </div></button>`;
 }
 const BANNER_BG = ['var(--b1)', 'var(--b2)', 'var(--b3)'];
-const slides = () => productsHere().filter(p => p.was).slice(0, 3).map((p, i) => ({p:p.id, eb:F(p.farm).place, bg:BANNER_BG[i % 3], r:p.e}));
+const slides = () => productsHere().filter(p => p.was).slice(0, 3).map((p, i) => ({p:p.id, eb:F(p.farm).place, bg:BANNER_BG[i % 3]}));
 function bannerHTML(){
   const ss = slides(); if(!ss.length) return ''; if(S.slide >= ss.length) S.slide = 0;
   const sl = ss[S.slide], p = P(sl.p);
@@ -1071,7 +1080,7 @@ function bannerHTML(){
         <div class="row"><span>${esc(p.unit)}</span><span>·</span><span>${t('now')} ${fmt(p.price)}</span>${p.was ? `<s>${fmt(p.was)}</s>` : ''}</div>
         <button class="btn-add" data-action="add-banner" data-id="${p.id}">${t('add_basket')}</button>
       </div>
-      <div class="art r" aria-hidden="true">${sl.r}</div>
+      <div class="art r" aria-hidden="true"></div>
     </div>
     <button class="car-arrow prev" data-action="slide" data-n="-1" aria-label="Previous deal">‹</button>
     <button class="car-arrow next" data-action="slide" data-n="1" aria-label="Next deal">›</button>
@@ -1235,7 +1244,7 @@ function viewOrders(){
         <span class="status ${done ? 'done' : 'wait'}">${STEPS[o.status]}</span>
       </div>
       ${tracker(o.status)}
-      <div class="order-items">${o.items.map(([id,q]) => `<span class="pill">${P(id).e} ${q} × ${esc(P(id).name)}</span>`).join('')}</div>
+      <div class="order-items">${o.items.map(([id,q]) => `<span class="pill">${q} × ${esc(P(id).name)}</span>`).join('')}</div>
       <div class="order-foot">
         <strong class="num">${fmt(orderTotal(o))}</strong>
         ${done ? `<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
@@ -1278,7 +1287,7 @@ function renderModal(){
   m.innerHTML = `
     <div class="modal-cover ${f.tint}">
       <button class="icon-btn" data-action="close-all" aria-label="Close">✕</button>
-      <span class="emoji" aria-hidden="true">${f.emoji}</span>
+      ${farmPhoto(f) ? `<span class="cover-ph" aria-hidden="true" style="background-image:url('${farmPhoto(f)}')"></span>` : ''}
       <h2>${esc(f.name)}</h2>
       <div class="farm-meta"><span><span class="stars">★ ${f.rating}</span> ${f.reviews} reviews</span><span>${esc(f.place)} · ${f.km} km</span><span>Farming since ${f.since}</span></div>
     </div>
@@ -1315,7 +1324,7 @@ function renderSheet(){
   const lines = cartLines(), tt = cartTotals();
   if(!lines.length){
     sh.innerHTML = `<div class="sheet-head"><h2>${t('your_basket')}</h2><button class="icon-btn" data-action="close-all" aria-label="Close">✕</button></div>
-      <div class="sheet-body"><div class="empty"><div style="font-size:40px">🧺</div><p style="margin-top:8px">${t('empty')}</p><p class="hint">${t('empty_hint')}</p></div></div>
+      <div class="sheet-body"><div class="empty"><div class="empty-ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/></svg></div><p style="margin-top:8px">${t('empty')}</p><p class="hint">${t('empty_hint')}</p></div></div>
       <div class="sheet-foot"><button class="btn block" data-action="close-all">${t('browse')}</button></div>`;
     return;
   }
@@ -1399,7 +1408,7 @@ function viewFarmer(){
         return `<div class="pack ${done ? 'done' : ''}">
           <div class="pack-top"><div><strong>${o.id}</strong> <span class="hint">· ${esc(o.customer)} · ${esc(slotLabel(o.slot).split(' · ')[0])}</span></div>
             <button class="btn sm ${done ? 'ghost' : ''}" data-action="pack" data-id="${o.id}">${done ? 'Packed ✓' : 'Mark packed'}</button></div>
-          <div class="pack-items">${mineItems(o).map(([id,q]) => `${P(id).e} ${q} × ${esc(P(id).name)}`).join(' · ')}</div>
+          <div class="pack-items">${mineItems(o).map(([id,q]) => `${q} × ${esc(P(id).name)}`).join(' · ')}</div>
         </div>`;}).join('') || `<div class="empty">No orders to pack yet.</div>`}
     </div>
     <div class="panel">
@@ -1416,7 +1425,7 @@ function viewFarmer(){
       <div class="table-wrap"><table>
         <thead><tr><th>Product</th><th>Price</th><th>Stock this week</th><th>Status</th></tr></thead>
         <tbody>${PRODUCTS.filter(p => p.farm === f.id).map(p => `<tr>
-          <td><strong>${p.e} ${esc(p.name)}</strong><div class="hint">${esc(p.unit)}${p.organic ? ' · Organic' : ''}</div></td>
+          <td><strong>${esc(p.name)}</strong><div class="hint">${esc(p.unit)}${p.organic ? ' · Organic' : ''}</div></td>
           <td class="num">${fmt(p.price)}</td>
           <td><div class="stepper"><button data-action="stock-dec" data-id="${p.id}" aria-label="Lower stock">−</button><span class="num">${p.stock}</span><button data-action="stock-inc" data-id="${p.id}" aria-label="Raise stock">+</button></div></td>
           <td>${p.stock === 0 ? '<span class="badge out">Sold out</span>' : p.stock <= 7 ? '<span class="badge low">Running low</span>' : '<span class="badge org">Listed</span>'}</td></tr>`).join('')}
@@ -1653,8 +1662,7 @@ document.addEventListener('submit', e => {
   const name = $('#np-name').value.trim(), cat = $('#np-cat').value, unit = $('#np-unit').value.trim();
   const price = parseFloat($('#np-price').value), stock = parseInt($('#np-stock').value, 10);
   if(!name || !unit || !(price > 0) || !(stock > 0)){ toast('Fill in every field to add a listing'); return; }
-  const icons = {'Vegetables':'🥦','Fruit':'🍌','Tubers & Grains':'🌽','Eggs & Poultry':'🥚','Fish':'🦐','Oils & Pantry':'🥜'};
-  PRODUCTS.push({id:'n' + Date.now(), name, farm:S.farmerId, cat, e:icons[cat], price, ngn:price / cur().rate, unit, stock, organic:true, harvest:'Mon'});
+  PRODUCTS.push({id:'n' + Date.now(), name, farm:S.farmerId, cat, price, ngn:price / cur().rate, unit, stock, organic:true, harvest:'Mon'});
   toast(`${name} is now listed in the shop`); renderView();
 });
 document.addEventListener('keydown', e => { const cm = $('#country-menu'); if(e.key === 'Escape' && cm && !cm.hidden){ cm.hidden = true; const b = document.querySelector('.country-btn'); if(b){ b.setAttribute('aria-expanded', 'false'); b.focus(); } return; } if(e.key === 'Escape' && (S.sheet || S.modal)){ S.sheet = null; S.modal = null; overlays(); } });
